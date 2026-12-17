@@ -9,12 +9,14 @@ public final class HuaJinChecks {
     private static void hits(int marked, int damage, int hits, int successes) {
         HuaJinCounter counter = new HuaJinCounter();
         counter.armDraw();
+        counter.gain(marked);
         int rewards = 0;
         for (int i = 0; i < hits; i++) {
-            int absorbed = Math.min(marked, damage);
-            if (counter.resolveHit(damage, absorbed)) rewards++;
-            marked -= absorbed;
+            counter.beginHit(damage);
+            counter.spend(damage);
+            if (counter.finishHit()) rewards++;
         }
+        check(counter.remaining() == Math.max(0, marked - damage * hits), "status amount");
         check(counter.current() == successes, "wrong count for " + damage + " x " + hits);
         check(rewards == Math.min(1, successes), "draw cap");
         counter.nextTurn();
@@ -32,6 +34,15 @@ public final class HuaJinChecks {
         hits(0, 4, 2, 0);
         hits(9, 0, 1, 0);
         HuaJinCounter c = new HuaJinCounter();
+        c.gain(6);
+        c.gain(3);
+        c.spend(2);
+        check(c.remaining() == 7 && c.current() == 0, "loss outside a hit");
+        c.beginHit(0);
+        c.spend(2);
+        check(!c.finishHit() && c.remaining() == 5 && c.current() == 0, "non-attack damage");
+        c.spend(999);
+        check(c.remaining() == 0, "turn start loss");
         c.armDraw();
         check(!c.resolveHit(0, 3), "non-attack");
         check(!c.resolveHit(9, 6), "partial block");

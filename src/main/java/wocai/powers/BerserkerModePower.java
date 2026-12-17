@@ -7,6 +7,10 @@ import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.powers.*;
 
+import com.megacrit.cardcrawl.core.Settings;
+import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.stances.WrathStance;
+import com.megacrit.cardcrawl.vfx.stance.StanceChangeParticleGenerator;
 import java.util.Arrays;
 import java.util.List;
 
@@ -16,6 +20,23 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
             WeakPower.POWER_ID, VulnerablePower.POWER_ID, FrailPower.POWER_ID);
     private final int costPerStack;
     private boolean settled;
+    private WrathStance animation;
+
+    // Only the first active copy drives visuals. Never change the player's stance.
+    private boolean showAura() {
+        if (Settings.DISABLE_EFFECTS || owner != AbstractDungeon.player || owner.isDead
+                || AbstractDungeon.player.stance instanceof WrathStance) return false;
+        for (AbstractPower power : owner.powers) {
+            if (power instanceof BerserkerModePower) return power == this;
+        }
+        return false;
+    }
+
+    @Override public void updateParticles() {
+        if (!showAura()) return;
+        if (animation == null) animation = new WrathStance();
+        animation.updateAnimation();
+    }
 
     public BerserkerModePower(AbstractCreature player, int maxHpCost) {
         owner = player;
@@ -30,6 +51,10 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
     }
 
     @Override public void onInitialApplication() {
+        if (showAura()) {
+            AbstractDungeon.effectsQueue.add(new StanceChangeParticleGenerator(
+                    owner.hb.cX, owner.hb.cY, WrathStance.STANCE_ID));
+        }
         for (String id : IMMUNITIES) {
             if (owner.hasPower(id)) addToTop(new RemoveSpecificPowerAction(owner, owner, id));
         }

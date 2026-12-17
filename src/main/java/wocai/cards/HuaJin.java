@@ -1,8 +1,6 @@
 package wocai.cards;
 
 import basemod.abstracts.CustomCard;
-import com.evacipated.cardcrawl.mod.stslib.actions.common.GainCustomBlockAction;
-import com.evacipated.cardcrawl.mod.stslib.blockmods.BlockModContainer;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
@@ -24,7 +22,7 @@ public class HuaJin extends CustomCard {
     @Override
     public void use(AbstractPlayer player, AbstractMonster target) {
         addToBot(new ApplyPowerAction(player, player, new HuaJinPower(player), 1));
-        addToBot(new GainCustomBlockAction(new BlockModContainer(this, new HuaJinBlock()), player, block));
+        addToBot(new HuaJinBlock(player, block));
     }
 
     @Override
