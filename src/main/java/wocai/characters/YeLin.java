@@ -59,23 +59,10 @@ public class YeLin extends CustomPlayer {
     @Override
     public ArrayList<String> getStartingDeck() {
         ArrayList<String> retVal = new ArrayList<>();
-        // 5张打击 (假设你叫 Strike_YeLin，没写就用原版 Strike_R)
-        retVal.add("wocai:Strike_YeLin");
-        retVal.add("wocai:Strike_YeLin");
-        retVal.add("wocai:Strike_YeLin");
-        retVal.add("wocai:Strike_YeLin");
-        retVal.add("wocai:Strike_YeLin");
-
-        // 5张防御 (暂时用战士的防御占位)
-        retVal.add("Defend_R");
-        retVal.add("Defend_R");
-        retVal.add("Defend_R");
-        retVal.add("Defend_R");
-        retVal.add("Defend_R");
-
-        // 【王牌登场】：把化劲加入初始卡组！
-        retVal.add("wocai:HuaJin");
-
+        for (int i = 0; i < 5; i++) retVal.add(wocai.cards.Strike_YeLin.ID);
+        for (int i = 0; i < 5; i++) retVal.add("Defend_R");
+        retVal.add(wocai.cards.HuaJin.ID);
+        retVal.add(wocai.cards.BerserkerMode.ID);
         return retVal;
     }
 

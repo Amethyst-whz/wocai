@@ -293,6 +293,7 @@ public class WocaiMod implements
         basemod.BaseMod.addCard(new wocai.cards.Strike_YeLin());
         // 加上这一行：注册化劲！
         basemod.BaseMod.addCard(new wocai.cards.HuaJin());
+        BaseMod.addCard(new wocai.cards.BerserkerMode());
     }
 
     @Override

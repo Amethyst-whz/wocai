@@ -3,10 +3,12 @@
     "NAME": "叶麟打击",
     "DESCRIPTION": "造成 !D! 点伤害。"
   },
-
   "wocai:HuaJin": {
     "NAME": "化劲",
-    "DESCRIPTION": "保留 。 NL 获得 !M! 层 wocai:化劲 。 NL 消耗 。",
-    "UPGRADE_DESCRIPTION": "保留 。 NL 获得 !M! 层 wocai:化劲 。 NL 消耗 。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲格挡 。 NL 本回合首次成功化劲时，下回合额外抽 1 张牌。"
+  },
+  "wocai:BerserkerMode": {
+    "NAME": "狂战士模式",
+    "DESCRIPTION": "移除并免疫 虚弱 、 易伤 和 脆弱 。 NL 回合开始时获得 1 点 力量 。 NL 战斗结束时失去 !M! 点最大生命。"
   }
 }

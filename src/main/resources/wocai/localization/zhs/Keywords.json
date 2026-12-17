@@ -1,10 +1,10 @@
 [
   {
     "ID": "huajin",
-    "PROPER_NAME": "化劲",
+    "PROPER_NAME": "化劲格挡",
     "NAMES": [
-      "化劲"
+      "化劲格挡"
     ],
-    "DESCRIPTION": "每层抵消一次伤害，回合结束时消失。"
+    "DESCRIPTION": "优先消耗。仅凭化劲格挡完全挡住一段敌人攻击时，成功化劲一次。"
   }
 ]

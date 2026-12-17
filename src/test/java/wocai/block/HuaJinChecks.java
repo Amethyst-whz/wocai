@@ -1,0 +1,48 @@
+package wocai.block;
+
+/** Standalone checks without a game window. See README for the command. */
+public final class HuaJinChecks {
+    private static void check(boolean result, String label) {
+        if (!result) throw new AssertionError(label);
+    }
+
+    private static void hits(int marked, int damage, int hits, int successes) {
+        HuaJinCounter counter = new HuaJinCounter();
+        counter.armDraw();
+        int rewards = 0;
+        for (int i = 0; i < hits; i++) {
+            int absorbed = Math.min(marked, damage);
+            if (counter.resolveHit(damage, absorbed)) rewards++;
+            marked -= absorbed;
+        }
+        check(counter.current() == successes, "wrong count for " + damage + " x " + hits);
+        check(rewards == Math.min(1, successes), "draw cap");
+        counter.nextTurn();
+        check(counter.current() == 0 && counter.previous() == successes, "rollover");
+        counter.nextTurn();
+        check(counter.previous() == 0, "stale previous turn");
+    }
+
+    public static void main(String[] args) {
+        hits(6, 8, 1, 0); // ordinary block may cover the rest, but does not count
+        hits(6, 6, 1, 1);
+        hits(6, 3, 2, 2);
+        hits(9, 4, 3, 2);
+        hits(12, 2, 7, 6);
+        hits(0, 4, 2, 0);
+        hits(9, 0, 1, 0);
+        HuaJinCounter c = new HuaJinCounter();
+        c.armDraw();
+        check(!c.resolveHit(0, 3), "non-attack");
+        check(!c.resolveHit(9, 6), "partial block");
+        check(c.resolveHit(2, 2), "first full block");
+        c.armDraw();
+        check(!c.resolveHit(2, 2) && c.current() == 2, "duplicate starter");
+        c.nextTurn();
+        check(!c.resolveHit(1, 1) && c.current() == 1, "unarmed success");
+        c.nextTurn();
+        c.armDraw();
+        check(c.resolveHit(3, 3), "reward available again");
+        System.out.println("HuaJin checks passed");
+    }
+}
