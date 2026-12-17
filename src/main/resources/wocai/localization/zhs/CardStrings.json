@@ -1,0 +1,12 @@
+{
+  "wocai:Strike_YeLin": {
+    "NAME": "叶麟打击",
+    "DESCRIPTION": "造成 !D! 点伤害。"
+  },
+
+  "wocai:HuaJin": {
+    "NAME": "化劲",
+    "DESCRIPTION": "保留 。 NL 获得 !M! 层 wocai:化劲 。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "保留 。 NL 获得 !M! 层 wocai:化劲 。 NL 消耗 。"
+  }
+}

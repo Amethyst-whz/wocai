@@ -1,0 +1,20 @@
+package wocai.enums;
+
+import com.evacipated.cardcrawl.modthespire.lib.SpireEnum;
+import com.megacrit.cardcrawl.cards.AbstractCard;
+import com.megacrit.cardcrawl.characters.AbstractPlayer;
+import com.megacrit.cardcrawl.helpers.CardLibrary; // 新增了图鉴的包
+
+public class YeLinEnums {
+    // 1. 角色职业 ID
+    @SpireEnum
+    public static AbstractPlayer.PlayerClass YELIN;
+
+    // 2. 卡牌颜色 ID
+    @SpireEnum(name = "YELIN_RED_COLOR")
+    public static AbstractCard.CardColor YELIN_RED;
+
+    // 3. 图鉴分类 ID（解决报错的核心！必须和上面颜色的名字一模一样）
+    @SpireEnum(name = "YELIN_RED_COLOR")
+    public static CardLibrary.LibraryType YELIN_LIBRARY;
+}

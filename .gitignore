@@ -1,3 +1,8 @@
-# Project exclude paths
 /target/
 /.idea/
+*.iml
+/.mvn/maven.config
+*.log
+*.jar
+.DS_Store
+Thumbs.db
