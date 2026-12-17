@@ -42,7 +42,8 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
         return false;
     }
 
-    @Override public void atStartOfTurn() {
+    @Override public void atEndOfTurn(boolean isPlayer) {
+        if (!isPlayer) return;
         flash();
         addToBot(new ApplyPowerAction(owner, owner, new StrengthPower(owner, amount), amount));
     }
