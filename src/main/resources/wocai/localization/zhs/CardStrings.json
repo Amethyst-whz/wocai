@@ -1,4 +1,48 @@
 {
+  "wocai:AmyCommission": {
+    "NAME": "艾米的委托",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合此前每打出 1 张 技能牌 ，获得 5 金币，最多 15 金币。 NL 消耗 。"
+  },
+  "wocai:PentosStrike": {
+    "NAME": "彭透斯，动手！",
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL 接下来主动打出的 2 张牌必须是 技能牌 。最迟在你的下回合结束时解除。"
+  },
+  "wocai:JustATip": {
+    "NAME": "这是小费！",
+    "DESCRIPTION": "抽 !M! 张牌。 NL 若打出时能量为 0，获得 [R] 。 NL 消耗 。"
+  },
+  "wocai:BloodBluff": {
+    "NAME": "吐血给你们看",
+    "DESCRIPTION": "失去 2 点生命。 NL 给予所有敌人 !M! 层 虚弱 。 NL 消耗 。"
+  },
+  "wocai:RunawayMelon": {
+    "NAME": "西瓜别跑",
+    "DESCRIPTION": "消耗 1 张手牌。 NL 有 50% 的概率对自己造成 1 点伤害。 NL 对敌人造成 !D! 点伤害。"
+  },
+  "wocai:Backdoor": {
+    "NAME": "后门",
+    "DESCRIPTION": "预见 !M! 。 NL 若以此法弃掉 状态牌 或 诅咒牌 ，或本回合打出过舒莎牌，抽 1 张牌。"
+  },
+  "wocai:SleeveDarts": {
+    "NAME": "袖中飞镖",
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。"
+  },
+  "wocai:HugPillow": {
+    "NAME": "抱枕？！",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 移除所有负面效果。 NL 消耗 。"
+  },
+  "wocai:BeefStew": {
+    "NAME": "土豆炖牛肉",
+    "DESCRIPTION": "回复 !M! 点生命。 NL 获得 2 点最大生命。 NL 消耗 。"
+  },
+  "wocai:NamelessBullet": {
+    "NAME": "无名的子弹",
+    "DESCRIPTION": "阻止下一次致命伤害，对攻击者造成 !M! 点伤害。 NL 若无攻击者，改为命中随机敌人。"
+  },
+  "wocai:FlyingStone": {
+    "NAME": "飞石脱手",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若目标意图攻击，本回合使其失去 !M! 点 力量 。"
+  },
   "wocai:Strike_YeLin": {
     "NAME": "叶麟打击",
     "DESCRIPTION": "造成 !D! 点伤害。"

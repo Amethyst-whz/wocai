@@ -64,6 +64,18 @@ public class WocaiMod implements
 
     @Override
     public void receivePostInitialize() {
+        BaseMod.addSaveField("wocai:CreditAccount", new wocai.credit.CreditSave());
+        BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
+                wocai.events.ActivityFund.ID, wocai.events.ActivityFund.class)
+                .playerClass(wocai.enums.YeLinEnums.YELIN)
+                .dungeonID(com.megacrit.cardcrawl.dungeons.Exordium.ID)
+                .spawnCondition(wocai.events.ActivityFund::available)
+                .create());
+        BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
+                wocai.events.ShuShaDinner.ID, wocai.events.ShuShaDinner.class)
+                .playerClass(wocai.enums.YeLinEnums.YELIN)
+                .dungeonID(com.megacrit.cardcrawl.dungeons.TheCity.ID)
+                .create());
         //This loads the image used as an icon in the in-game mods menu.
         Texture badgeTexture = TextureLoader.getTexture(imagePath("badge.png"));
         //Set up the mod information displayed in the in-game mods menu.
@@ -294,11 +306,23 @@ public class WocaiMod implements
         // 加上这一行：注册化劲！
         basemod.BaseMod.addCard(new wocai.cards.HuaJin());
         BaseMod.addCard(new wocai.cards.BerserkerMode());
+        BaseMod.addCard(new wocai.cards.NamelessBullet());
+        BaseMod.addCard(new wocai.cards.FlyingStone());
+        BaseMod.addCard(new wocai.cards.SleeveDarts());
+        BaseMod.addCard(new wocai.cards.HugPillow());
+        BaseMod.addCard(new wocai.cards.BeefStew());
+        BaseMod.addCard(new wocai.cards.BloodBluff());
+        BaseMod.addCard(new wocai.cards.RunawayMelon());
+        BaseMod.addCard(new wocai.cards.AmyCommission());
+        BaseMod.addCard(new wocai.cards.PentosStrike());
+        BaseMod.addCard(new wocai.cards.JustATip());
+        BaseMod.addCard(new wocai.cards.Backdoor());
     }
 
     @Override
     public void receiveEditRelics() {
         // 告诉游戏把这个遗物加进池子里（设为 SHARED 通用池，防止因为职业颜色问题报错）
+        BaseMod.addRelic(new wocai.relics.BlackGoldCard(), basemod.helpers.RelicType.SHARED);
         basemod.BaseMod.addRelic(new wocai.relics.YeLin_Relic(), basemod.helpers.RelicType.SHARED);
     }
 }

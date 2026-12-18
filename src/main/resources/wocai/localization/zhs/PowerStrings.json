@@ -1,4 +1,20 @@
 {
+  "wocai:CalmAmy": {
+    "NAME": "哄哄艾米",
+    "DESCRIPTIONS": [
+      "接下来你主动打出的 #b",
+      " 张牌必须是技能牌。 NL 最迟在你的下回合结束时解除。",
+      " 张牌必须是技能牌。 NL 最迟在本回合结束时解除。"
+    ]
+  },
+  "wocai:NamelessBullet": {
+    "NAME": "无名的子弹",
+    "DESCRIPTIONS": [
+      "阻止下一次致命伤害，对造成伤害的敌人造成 #b",
+      " 点伤害。若没有对应敌人，改为随机选择一名敌人。 NL 剩余 #b",
+      " 次。"
+    ]
+  },
   "wocai:HuaJinPower": {
     "NAME": "化劲",
     "DESCRIPTIONS": [
