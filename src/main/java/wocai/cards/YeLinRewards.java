@@ -65,7 +65,7 @@ public class YeLinRewards {
         return null;
     }
 
-    // Vanilla rerolls duplicates within a fixed rarity. A second rare would loop forever.
+    // Fallback when a pick would exhaust a rarity, including expanded reward screens.
     static CardRarity available(CardRarity requested, List<AbstractCard> offered) {
         if (unused(offered, requested) != null) return requested;
         if (unused(offered, UNCOMMON) != null) return UNCOMMON;

@@ -19,10 +19,8 @@ public final class HuaJinChecks {
         check(counter.remaining() == Math.max(0, marked - damage * hits), "status amount");
         check(counter.current() == successes, "wrong count for " + damage + " x " + hits);
         check(rewards == Math.min(1, successes), "draw cap");
-        counter.nextTurn();
-        check(counter.current() == 0 && counter.previous() == successes, "rollover");
-        counter.nextTurn();
-        check(counter.previous() == 0, "stale previous turn");
+        check(counter.nextTurn() == successes * damage, "convert fully absorbed damage");
+        check(counter.current() == 0 && counter.nextTurn() == 0, "no carry");
     }
 
     public static void main(String[] args) {
@@ -40,8 +38,22 @@ public final class HuaJinChecks {
             check(refill.finishHit() == (i == 0), "depletion must not rearm draw");
             check(refill.remaining() == 0, "no empty shield");
         }
-        refill.nextTurn();
-        check(refill.previous() == 2, "depleted shield retained both successes");
+        check(refill.nextTurn() == 12, "depleted shield retained both successes");
+        hits(12, 10, 1, 1);
+        hits(12, 6, 2, 2);
+        hits(12, 7, 2, 1);
+        hits(12, 15, 1, 0);
+        check(HuaJinCounter.payment(5, 6) == 0, "insufficient keeps balance");
+        check(HuaJinCounter.payment(6, 6) == 6, "exact payment");
+        check(HuaJinCounter.payment(12, 10) == 10, "remainder");
+        HuaJinCounter retained = new HuaJinCounter();
+        retained.gain(12);
+        retained.beginHit(10);
+        retained.spend(10);
+        check(!retained.finishHit() && retained.nextTurn() == 10, "non-starter earns without draw");
+        check(retained.remaining() == 2 && retained.turnStartLoss(7, 7) == 5, "ordinary only");
+        check(retained.turnStartLoss(30, 15) == 15, "Calipers");
+        check(retained.turnStartLoss(2, 15) == 0, "all Hua Jin");
         hits(9, 4, 3, 2);
         hits(12, 2, 7, 6);
         hits(0, 4, 2, 0);

@@ -37,6 +37,6 @@ public class HuaJinPower extends TaijiPower {
     @Override public void updateDescription() {
         amount = counter.remaining();
         String[] text = CardCrawlGame.languagePack.getPowerStrings(ID).DESCRIPTIONS;
-        description = text[0] + text[1] + amount + text[2] + counter.current() + text[3];
+        description = text[0] + text[1] + amount + text[2] + counter.earned() + text[3];
     }
 }

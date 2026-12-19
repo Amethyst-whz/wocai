@@ -41,8 +41,11 @@ public class HuaJinBlock extends GainBlockAction {
         if (power instanceof HuaJinPower) ((HuaJinPower) power).refreshAfterLoss();
     }
 
-    public HuaJinBlock(AbstractPlayer target, int amount) {
+    private final boolean grantsDraw;
+
+    public HuaJinBlock(AbstractPlayer target, int amount, boolean grantsDraw) {
         super(target, target, amount);
+        this.grantsDraw = grantsDraw;
     }
 
     @Override public void update() {
@@ -56,7 +59,7 @@ public class HuaJinBlock extends GainBlockAction {
             counter = new HuaJinCounter();
             Fields.history.set(target, counter);
         }
-        counter.armDraw();
+        if (grantsDraw) counter.armDraw();
         counter.gain(gained);
         AbstractPower power = target.getPower(HuaJinPower.POWER_ID);
         if (power == null) {
@@ -98,7 +101,7 @@ public class HuaJinBlock extends GainBlockAction {
     public static class Loss {
         public static void Postfix(AbstractCreature creature, int amount, boolean animate) {
             HuaJinCounter counter = history(creature);
-            if (counter == null || counter.remaining() == 0) return;
+            if (counter == null || counter.clearingOrdinary || counter.remaining() == 0) return;
             counter.spend(amount);
             AbstractPower power = creature.getPower(HuaJinPower.POWER_ID);
             if (power instanceof HuaJinPower) ((HuaJinPower) power).refreshAfterLoss();
@@ -111,12 +114,12 @@ public class HuaJinBlock extends GainBlockAction {
         public static void Postfix(AbstractCreature creature) {
             HuaJinCounter counter = history(creature);
             if (counter == null) return;
-            counter.nextTurn();
+            int points = counter.nextTurn();
             AbstractPower shield = creature.getPower(HuaJinPower.POWER_ID);
             if (shield != null) shield.updateDescription();
-            if (counter.previous() > 0) {
+            if (points > 0) {
                 AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(creature, creature,
-                        new FaJinCountPower(creature, counter.previous()), counter.previous()));
+                        new FaJinCountPower(creature, points), points));
             }
         }
     }

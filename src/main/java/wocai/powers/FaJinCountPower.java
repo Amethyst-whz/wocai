@@ -3,20 +3,40 @@ package wocai.powers;
 import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
+import com.megacrit.cardcrawl.powers.AbstractPower;
+import wocai.block.HuaJinCounter;
 
-/** Display only. Does not grant attacks, damage multipliers or a stance. */
+/** A single spendable balance for the player turn following a successful defense. */
 public class FaJinCountPower extends TaijiPower {
     public static final String POWER_ID = "wocai:FaJinCount";
 
-    public FaJinCountPower(AbstractCreature player, int previous) {
+    public FaJinCountPower(AbstractCreature player, int points) {
         owner = player;
         ID = POWER_ID;
         type = PowerType.BUFF;
         isTurnBased = true;
-        amount = previous;
+        amount = points;
         name = CardCrawlGame.languagePack.getPowerStrings(ID).NAME;
         loadTaiji("fajin", 150f);
         updateDescription();
+    }
+
+    public static int balance(AbstractCreature player) {
+        AbstractPower power = player == null ? null : player.getPower(POWER_ID);
+        return power == null ? 0 : power.amount;
+    }
+
+    // Deduct synchronously so a replay cannot spend the same points twice.
+    public static boolean spend(AbstractCreature player, int cost) {
+        AbstractPower power = player.getPower(POWER_ID);
+        if (!(power instanceof FaJinCountPower)) return false;
+        int paid = HuaJinCounter.payment(power.amount, cost);
+        if (paid == 0) return false;
+        power.flash();
+        power.amount -= paid;
+        power.updateDescription();
+        if (power.amount == 0) ((FaJinCountPower) power).expire();
+        return true;
     }
 
     @Override public void updateDescription() {
@@ -24,7 +44,12 @@ public class FaJinCountPower extends TaijiPower {
         description = text[0] + amount + text[1];
     }
 
+    private void expire() {
+        amount = 0;
+        addToTop(new RemoveSpecificPowerAction(owner, owner, this));
+    }
+
     @Override public void atEndOfTurn(boolean isPlayer) {
-        if (isPlayer) addToBot(new RemoveSpecificPowerAction(owner, owner, ID));
+        if (isPlayer && amount > 0) expire();
     }
 }

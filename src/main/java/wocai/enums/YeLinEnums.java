@@ -6,6 +6,12 @@ import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.helpers.CardLibrary; // 新增了图鉴的包
 
 public class YeLinEnums {
+    @SpireEnum(name = "WOCAI_YE_LIN")
+    public static AbstractCard.CardTags YE_LIN;
+
+    @SpireEnum(name = "WOCAI_XIAO_QIN")
+    public static AbstractCard.CardTags XIAO_QIN;
+
     @SpireEnum(name = "WOCAI_AMY")
     public static AbstractCard.CardTags AMY;
 

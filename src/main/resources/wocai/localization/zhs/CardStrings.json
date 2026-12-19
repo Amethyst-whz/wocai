@@ -49,8 +49,10 @@
   },
   "wocai:HuaJin": {
     "NAME": "化劲",
-    "DESCRIPTION": "wocai:化劲 NL 获得 !B! 点 wocai:化劲格挡 。 NL 本回合首次成功化劲时，下回合额外抽 1 张牌。",
-    "EXTENDED_DESCRIPTION": ["狂战士达到 3 层，无法化劲。"]
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合首次化劲成功时，下回合额外抽 1 张牌。",
+    "EXTENDED_DESCRIPTION": [
+      "狂战士达到 3 层，无法化劲。"
+    ]
   },
   "wocai:BerserkerMode": {
     "NAME": "狂战士模式",
@@ -63,5 +65,115 @@
   "wocai:DefendYeLin": {
     "NAME": "防御",
     "DESCRIPTION": "获得 !B! 点 格挡 。"
+  },
+  "wocai:Uppercut": {
+    "NAME": "上勾拳",
+    "DESCRIPTION": "造成 !D! 点伤害。"
+  },
+  "wocai:Lawnmower": {
+    "NAME": "除草机之刑",
+    "DESCRIPTION": "对一名敌人造成 !D! 点伤害 X 次。"
+  },
+  "wocai:IronShoulder": {
+    "NAME": "铁山靠",
+    "DESCRIPTION": "移除目标的所有 格挡 。 NL 造成 !D! 点伤害3次。"
+  },
+  "wocai:BoneBreakingKick": {
+    "NAME": "断骨飞踢",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 给予2层 易伤 。"
+  },
+  "wocai:KneeStrike": {
+    "NAME": "膝撞",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若本回合失去过生命，伤害增加6点。"
+  },
+  "wocai:BackTraining": {
+    "NAME": "背肌特训",
+    "DESCRIPTION": "获得 !B! 点 格挡 。"
+  },
+  "wocai:ReadMoves": {
+    "NAME": "看清拳路",
+    "DESCRIPTION": "预见 2。 NL 抽 !M! 张牌。"
+  },
+  "wocai:OpeningGambit": {
+    "NAME": "卖个破绽",
+    "DESCRIPTION": "失去2点生命。 NL 造成 !D! 点伤害。"
+  },
+  "wocai:HeadOn": {
+    "NAME": "硬碰硬",
+    "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 造成 !D! 点伤害。若目标意图攻击，伤害增加 !M! 点。"
+  },
+  "wocai:SeaOfBlood": {
+    "NAME": "血海尸山",
+    "DESCRIPTION": "失去 !M! 点生命。 NL 获得2层 wocai:狂战士 。 NL 消耗 。"
+  },
+  "wocai:NumbPain": {
+    "NAME": "无痛无惧",
+    "DESCRIPTION": "仅在 wocai:狂战士 模式下可打出。 NL 获得 !B! 点 格挡 。 NL 下回合开始时失去3点生命。",
+    "EXTENDED_DESCRIPTION": [
+      "需要先进入狂战士模式。"
+    ]
+  },
+  "wocai:Unstoppable": {
+    "NAME": "挡我者死",
+    "DESCRIPTION": "每回合打出的第一张攻击牌使你获得 !M! 点 格挡 。 NL wocai:狂战士 达到3层时，前两张均可触发。"
+  },
+  "wocai:LightParry": {
+    "NAME": "轻轻一拨",
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。"
+  },
+  "wocai:RedirectForce": {
+    "NAME": "顺水推舟",
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。"
+  },
+  "wocai:DisarmCounter": {
+    "NAME": "反手夺械",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合使一名敌人失去2点 力量 。"
+  },
+  "wocai:BorrowForce": {
+    "NAME": "借力打力",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 6，伤害增加6点。",
+    "EXTENDED_DESCRIPTION": [
+      "狂战士达到2层，无法发劲。"
+    ]
+  },
+  "wocai:CollateralDamage": {
+    "NAME": "殃及池鱼",
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 10，伤害增加6点。",
+    "EXTENDED_DESCRIPTION": [
+      "狂战士达到2层，无法发劲。"
+    ]
+  },
+  "wocai:Instinct": {
+    "NAME": "融入本能",
+    "DESCRIPTION": "回合开始时，不再失去 wocai:化劲 。"
+  },
+  "wocai:Sparring": {
+    "NAME": "陪练",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合下一张化劲牌额外提供4点 wocai:化劲 。"
+  },
+  "wocai:JointLock": {
+    "NAME": "分筋错骨手",
+    "DESCRIPTION": "使一名敌人失去 !M! 点 力量 。 NL 消耗 。"
+  },
+  "wocai:QuickChop": {
+    "NAME": "抢先一记手刀",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若这是本回合打出的第一张牌，抽1张牌。"
+  },
+  "wocai:Diversion": {
+    "NAME": "祸水东引",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 若场上至少有两名敌人，对目标造成 !D! 点伤害。"
+  },
+  "wocai:DiaryHero": {
+    "NAME": "日记侠",
+    "DESCRIPTION": "对目标造成 !D! 点伤害，对其他敌人各造成 !M! 点伤害。"
+  },
+  "wocai:PincerAttack": {
+    "NAME": "前后夹击",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若本回合上一张打出的是叶麟牌，再造成5点伤害。"
+  },
+  "wocai:LifelongRival": {
+    "NAME": "一生的宿敌",
+    "DESCRIPTION": "每回合首次连续打出叶麟牌和小芹牌时，抽1张牌，获得 [R] 。顺序不限。",
+    "UPGRADE_DESCRIPTION": "固有 。 NL 每回合首次连续打出叶麟牌和小芹牌时，抽1张牌，获得 [R] 。顺序不限。"
   }
 }

@@ -6,6 +6,8 @@ public final class HuaJinCounter {
     private int beforeHit;
     private int incoming;
     private int successes;
+    private int earned;
+    boolean clearingOrdinary;
 
     public int remaining() { return marked; }
     public void gain(int gained) { marked += Math.max(0, gained); }
@@ -21,7 +23,7 @@ public final class HuaJinCounter {
         incoming = 0;
         return resolveHit(hit, beforeHit - marked);
     }
-    private int previous;
+
     private boolean drawArmed;
 
     public void armDraw() {
@@ -31,17 +33,28 @@ public final class HuaJinCounter {
     public boolean resolveHit(int incoming, int absorbed) {
         if (incoming <= 0 || absorbed != incoming) return false;
         successes++;
+        earned += incoming;
         boolean reward = drawArmed;
         drawArmed = false;
         return reward;
     }
 
-    public void nextTurn() {
-        previous = successes;
+    public int nextTurn() {
+        int points = earned;
+        earned = 0;
         successes = 0;
         drawArmed = false;
+        return points;
     }
 
     public int current() { return successes; }
-    public int previous() { return previous; }
+    public int earned() { return earned; }
+
+    public int turnStartLoss(int totalBlock, int requested) {
+        return Math.min(requested, Math.max(0, totalBlock - marked));
+    }
+
+    public static int payment(int balance, int cost) {
+        return cost > 0 && balance >= cost ? cost : 0;
+    }
 }

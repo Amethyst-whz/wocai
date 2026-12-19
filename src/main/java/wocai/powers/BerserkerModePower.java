@@ -15,6 +15,7 @@ import com.megacrit.cardcrawl.stances.WrathStance;
 import com.megacrit.cardcrawl.vfx.stance.StanceChangeParticleGenerator;
 import wocai.block.HuaJinBlock;
 import wocai.cards.OpeningStrike;
+import wocai.cards.HeadOn;
 import wocai.enums.YeLinEnums;
 
 public class BerserkerModePower extends AbstractPower implements OnReceivePowerPower {
@@ -95,7 +96,7 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
 
     @Override public float atDamageFinalGive(float damage, DamageInfo.DamageType type, AbstractCard card) {
         // OpeningStrike's inherent modifier already priced the upcoming layer, including the first.
-        return card instanceof OpeningStrike ? damage : atDamageFinalGive(damage, type);
+        return card instanceof OpeningStrike || card instanceof HeadOn ? damage : atDamageFinalGive(damage, type);
     }
 
     @Override public void onVictory() {

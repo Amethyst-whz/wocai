@@ -18,10 +18,10 @@
   "wocai:HuaJinPower": {
     "NAME": "化劲",
     "DESCRIPTIONS": [
-      "优先消耗化劲格挡。仅凭它完全挡住一段攻击，计为一次成功。",
+      "化劲计入格挡并优先消耗。独立挡下一整段攻击时，积蓄等量发劲。",
       " NL 剩余 #b",
-      " 点化劲格挡。本回合成功 #b",
-      " 次。"
+      " 点化劲。本轮已积蓄 #b",
+      " 点发劲。"
     ]
   },
   "wocai:BerserkerMode": {
@@ -38,10 +38,43 @@
     ]
   },
   "wocai:FaJinCount": {
-    "NAME": "化劲成功",
+    "NAME": "发劲",
     "DESCRIPTIONS": [
-      "上回合成功化劲 #b",
-      " 次。 NL 每完整挡住一段攻击记一次。本回合结束时清除。"
+      "本回合可用 #b",
+      " 点发劲。点数足够时自动消耗并强化对应牌，不足时保留点数。 NL 回合结束时清零。"
+    ]
+  },
+  "wocai:Instinct": {
+    "NAME": "融入本能",
+    "DESCRIPTIONS": [
+      "回合开始时不失去化劲。普通格挡照常结算。"
+    ]
+  },
+  "wocai:Sparring": {
+    "NAME": "陪练",
+    "DESCRIPTIONS": [
+      "本回合下一张化劲牌额外提供 #b",
+      " 点化劲。"
+    ]
+  },
+  "wocai:DelayedPain": {
+    "NAME": "迟来的疼痛",
+    "DESCRIPTIONS": [
+      "下回合开始时失去 #b",
+      " 点生命。"
+    ]
+  },
+  "wocai:Unstoppable": {
+    "NAME": "挡我者死",
+    "DESCRIPTIONS": [
+      "每回合打出的第一张攻击牌使你获得 #b",
+      " 点格挡。狂战士达到3层时，前两张均可触发。"
+    ]
+  },
+  "wocai:LifelongRival": {
+    "NAME": "一生的宿敌",
+    "DESCRIPTIONS": [
+      "每回合首次连续打出叶麟牌和小芹牌时，抽1张牌，获得 [R] 。顺序不限。本牌不参与连携。"
     ]
   }
 }

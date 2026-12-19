@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我才 · 叶麟与小芹的 25 张候选牌</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#203936;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1110px,94%);margin:auto;padding:34px 0}header{border-left:5px solid #bc562f;padding-left:20px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Noto Serif SC",serif}h1{font-size:clamp(23px,4vw,38px)}h2{margin-top:28px;font-size:22px}
+small,.sub{font-size:14px;color:#526661}strong,summary{color:#a24223}summary{cursor:pointer}details{margin:14px 0}
+nav{background:#f7f5ee;position:sticky;z-index:1;top:0;border-bottom:1px solid #acbcb4;display:flex;align-items:center;flex-wrap:wrap;padding:10px 0;gap:8px}
+button,select,textarea{font:inherit;border:1px solid #acbcb4;background:white;border-radius:6px;color:#203936;padding:6px 11px}button,select,label{cursor:pointer}button{background:#19544b;color:white;border:0}nav b{margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px;margin-top:10px}
+article{background:#fffefa;border:1px solid #d7dacf;border-radius:9px;padding:15px;display:flex;gap:8px;flex-direction:column}
+article.on{border-color:#207569;background:#eef8f3;box-shadow:inset 0 0 0 1px #207569}
+label{display:flex;gap:7px;align-items:center;font-size:18px;font-weight:bold}input{width:19px;height:19px;accent-color:#19544b;margin:0}
+label .jin{margin-left:auto;background:#ffdf98;color:#512f1e;border:1px solid #cb983a;border-radius:16px;width:auto;min-width:60px;font-size:16px}label span{flex-shrink:0;border-radius:50%;background:#19544b;color:white;font-size:15px;width:30px;height:30px;text-align:center;line-height:30px}
+article small{margin-top:auto}textarea{width:100%;font-size:14px;resize:vertical;padding:6px}
+dialog{border:1px solid #acbcb4;border-radius:12px;width:min(540px,94vw)}dialog::backdrop{background:#132c28aa}
+[hidden]{display:none!important}@media print{nav,textarea,dialog{display:none}article{break-inside:avoid}.grid{display:block}article{margin:6px 0}}
+.tryout{margin:10px 0;padding:14px;border-radius:8px;background:#fffefa;border:1px solid #d7dacf}.controls{display:flex;gap:12px;flex-wrap:wrap}.tryout label{font-size:15px;flex-wrap:wrap}.tryout input{width:66px;height:auto;padding:6px;border:1px solid #acbcb4;border-radius:5px;font:inherit;color:inherit}.tryout select{max-width:100%}.tryout p{margin:8px 0}#flow{color:#13685a;font-weight:bold}#spend{color:#914413}
+</style>
+<main>
+<header><strong>我才　/　第一轮选牌存档　·　25 张已实装</strong><h1>叶麟与小芹的 25 张候选牌</h1>
+<p>18 张叶麟牌，7 张小芹牌。全部加入常规奖励池。括号内为升级值，左上角为能量，右上角金色太极为强化效果所需的发劲。</p>
+<p class="sub">此页保留旧批注和攻防试算。当前效果见<a href="card-review.html">卡牌校对页</a>，测试可用<a href="console.html">控制台指令</a>。</p></header>
+<p class="sub"><strong>实装说明</strong>　按挡下的伤害蓄劲。15 号「反手夺械」使用基础方案。下方花费 4 发劲的防守备选未实装。</p>
+<details open><summary>阴阳散手 · 同一份发劲可用于进攻或防守（试算）</summary>
+<p>青色太极显示剩余化劲。仅用化劲完整挡住一段敌方普通攻击时，金色太极积蓄等同该段伤害的发劲。普通盾不能补差。每段仍可判定初始卡的抽牌，但不再攒一份可消费的次数。</p>
+<p><strong>发劲只保留到下个玩家回合结束。</strong>同一敌方回合内获得的发劲相加。暂按整笔支付试算，够数时自动扣除并强化，不足时只结算基础效果，余额仍可用于本回合其他牌。仍遵守能量和狂战士层数限制。</p>
+<div class="tryout">
+<div class="controls">
+<label>化劲 <input id="shield" type="number" min="0" max="999" value="12"></label>
+<label>每段伤害 <input id="hit" type="number" min="1" max="999" value="10"></label>
+<label>段数 <input id="hits" type="number" min="1" max="99" value="1"></label>
+<label>本轮其他攻击已积蓄的发劲 <input id="stock" type="number" min="0" max="999" value="0"></label>
+</div>
+<p id="flow" aria-live="polite"></p>
+<label>下回合出牌顺序 <select id="order"><option value="single">借力打力 → 反手夺械（备选）</option><option value="guard">反手夺械（备选）→ 借力打力</option><option value="group">殃及池鱼 → 借力打力</option></select></label>
+<p id="spend" aria-live="polite"></p>
+<small>按未升级、无其他修正、能量充足试算。反手夺械的备选效果为花 4 发劲多得 4 普通格挡。输入 8 点化劲挡 8 点伤害，切换出牌顺序即可比较取舍。</small>
+</div>
+<p>融入本能只保留剩余的化劲。例如 12 点化劲挡下 10 点伤害，剩下的 2 点可留到下回合。没有这张能力时，2 点照常清除。两种情况下，10 点发劲都只能在接下来的玩家回合使用，结束时剩余点数清零。</p></details>
+<details><summary>第 16 至 18 张旧案与其他试算</summary>
+<p>原 16 借力打力每段成功加 4 伤害，原 17 殃及池鱼自动反击，原 18 融入本能达标回 1 费。保留旧案作对照，避免同一段化劲同时带来增伤、反击和回费。</p>
+<p>例二　先发制人 → 前后夹击。从常态升到一层，逐段向下取整，共打 7＋9＋6＝22。若已铺好一生的宿敌，再抽 1 回 1。拟将打击、防御、先发制人、化劲和狂战士模式计为叶麟牌，其他伙伴会打断连续。</p>
+<p>例三　除草机之刑。无其他修正，3 费常态打 24（33），二层打 30（42），三层打 36（48），五层打 48（66）。若本回合花 1 费从常态升到一层，剩 2 费只打 18（26）。</p>
+<p>数值为纸面试算。章号指取材处，牌名和机制包含改编。普、罕、稀分别为普通、罕见、稀有。</p></details>
+<nav><b id="total" aria-live="polite"></b><select aria-label="筛选" id="filter"><option>全部</option><option>已选或批注</option><option>叶麟</option><option>小芹</option><option>攻击</option><option>技能</option><option>能力</option></select><button id="make">整理选择</button></nav>
+<small id="save"></small><div id="list"></div>
+<dialog id="result"><h2>选牌与修改意见</h2><textarea id="out" rows="11" readonly aria-label="选牌结果"></textarea>
+<button id="copy">复制</button> <button id="back">继续挑选</button> <small id="msg"></small></dialog>
+</main>
+<script>
+const cards=[["上勾拳","普","攻",1,"造成9（12）点伤害。","34","江桥下擦过下巴。给第一幕一张不用等条件的攻击。"],
+["除草机之刑","罕","攻","X","对同一名敌人造成8（11）点伤害X次。","34、107","叶麟对鸭舌帽用的招，灵感来自小时候被小芹拖下草坡。按出牌时的剩余能量打，0费0段，打倒后不转火。"],
+["铁山靠","罕","攻",2,"移除目标的所有格挡。造成5（7）点伤害3次。","34","把对方压在桥墩上连撞三次。破盾是玩法改编，三次攻击保留原文节奏。"],
+["断骨飞踢","罕","攻",2,"造成13（17）点伤害。给予2层易伤。","1356","偷学任阿姨的招式。先打伤害再上易伤，留给后手或下回合。"],
+["膝撞","普","攻",1,"造成8（11）点伤害。若本回合已失去过生命，额外造成6点伤害。","947","脚腕受制时的反击。自伤也算，额外伤害并入同一击。"],
+["背肌特训","普","技",1,"获得8（11）点格挡。","169","背部经过特别锻炼，硬扛了一棍。普通格挡，三层狂战士照用。"],
+["看清拳路","罕","技",1,"预见2。抽2（3）张牌。","337","看清徐少馆主的连续进攻。先整理牌顶，再决定这一手攻守。"],
+["卖个破绽","普","攻",0,"失去2点生命。造成9（12）点伤害。","169","故意把背后让给李老二。拿生命换出手，主动触发膝撞。"],
+["硬碰硬","普","攻",2,"获得1层狂战士。造成14（18）点伤害。若目标意图攻击，改为造成18（23）点伤害。","337","迎着横踢打膝盖。先升层，伤害只结算一段。打出前应能预览跨层后的伤害。"],
+["血海尸山","罕","技",1,"失去3（1）点生命。获得2层狂战士。消耗。","34","自我催眠时想象的场景。能从常态直达二层，也可能跨过三层的代价线。"],
+["无痛无惧","罕","技",0,"仅在狂战士模式下可打出。获得11（15）点格挡。下回合开始时失去3点生命。","336～337、545","打的时候感觉不到疼，过后才察觉。下回合失去生命无视格挡，可触发膝撞。若当回合结束战斗则无需支付。"],
+["挡我者死","稀","能",1,"每回合首次打出攻击牌后，获得4（6）点格挡。若狂战士达到3层，前两张攻击牌均可触发。","337、1356","取攻敌之必救的打法和终局喊话。按牌触发，除草机打再多段也只算一次。"],
+["轻轻一拨","普","技",0,"获得3（5）点化劲。","169","手背拨开下劈的钢管。补齐一段的缺口，不附送抽牌。"],
+["顺水推舟","普","技",2,"获得14（18）点化劲。","145～146","引李二愣冲过头。把费用留给足以化掉重击的一张大盾。"],
+["反手夺械","罕","技",1,"获得5（8）点格挡。本回合使一名敌人失去2点力量。","169","夺钢管。给普通格挡，靠降低每段伤害帮助化劲，三层也能打。另可试验花 4 发劲多得 4 普通格挡，若选此版本请写在批注里。"],
+["借力打力","普","攻",1,"造成8（11）点伤害。发劲 6：伤害增加6点。","146、1037～1038","借对手的力还一拳。发劲足够时合为一击，造成14（17）点伤害。",6],
+["殃及池鱼","罕","攻",0,"对所有敌人造成3（5）点伤害。发劲 10：伤害增加6点。","1037～1038","与陈顾先交手时波及旁人。全场只支付一次，强化后对每名敌人造成9（11）点伤害。",10],
+["融入本能","稀","能","2→1","回合开始时，不再失去化劲。","854","升级后耗能降至 1。只保留剩余化劲，普通格挡照常清除，发劲按时失效。叠加同名能力不会翻倍。"],
+["陪练","普","技",0,"获得3（5）点格挡。本回合下一张化劲牌额外提供4点化劲。","145","叶麟请小芹出拳。前半是普通盾，后半才计化劲。奖励先打陪练。"],
+["分筋错骨手","罕","技",1,"使一名敌人失去2（3）点力量。消耗。","304、1008","小芹的擒拿。力量降低持续整场，和反手夺械的临时降力分工。"],
+["抢先一记手刀","普","攻",0,"造成4（6）点伤害。若这是本回合打出的第一张牌，抽1张牌。","1117","抢在对手施展拳法前出手。抢先抽牌和先打叶麟牌需要取舍。"],
+["祸水东引","罕","技",1,"获得7（10）点格挡。若场上至少有两名敌人，对一名自选敌人造成10（14）点伤害。","508～509","小芹把模型塞给赵光头，引开迪云。直接指定倒霉的那个人，不改变敌人行动。单敌仍能防。"],
+["日记侠","罕","攻",2,"对目标造成12（16）点伤害，对其余敌人各造成6（8）点伤害。","1138","黑虎掏心接两记手刀，先放倒领头者。主目标只受一次伤害。"],
+["前后夹击","普","攻",1,"造成8（11）点伤害。若本回合上一张打出的是叶麟牌，再造成5点伤害。","1271","小芹用椅子牵制蟒蛇，叶麟从另一侧夹击。第二段独立结算。"],
+["一生的宿敌","稀","能",1,"每回合首次连续打出叶麟牌和小芹牌时，抽1张牌并获得1点能量。顺序不限。升级后固有。","1、107、1271","青梅竹马从对手到并肩作战。两种顺序均可，不跨回合，本牌自身不参与。给未来塑料戒指留下攻防收益。"]];
+const el=id=>document.getElementById(id);
+function resolveShield(shield,hit,hits,stock){
+ const earned=Math.min(hits,Math.floor(shield/hit))*hit;
+ return {left:Math.max(0,shield-hit*hits),earned,total:stock+earned};
+}
+function playSequence(total,order){
+ const outcomes=[];
+ const use=(cost,base,extra,unit,name)=>{
+  const boost=total>=cost;
+  if(boost)total-=cost;
+  outcomes.push(name+' '+(base+(boost?extra:0))+unit+'（耗 '+(boost?cost:0)+'）');
+ };
+ const single=()=>use(6,8,6,' 伤害','借力打力');
+ const guard=()=>use(4,5,4,' 格挡，目标本回合失去 2 力量','反手夺械');
+ if(order==='guard'){guard();single()}
+ else if(order==='group'){use(10,3,6,' 群伤','殃及池鱼');single()}
+ else{single();guard()}
+ return outcomes.join(' → ')+ '。出牌后剩余 '+total+' 发劲，'+(total?'还可用于本回合其他牌。若现在结束回合，清除剩余 '+total+' 点。':'没有余量可结转。');
+}
+function preview(){
+ const read=(id,lo,hi=999)=>Math.min(hi,Math.max(lo,Math.floor(Number(el(id).value)||0)));
+ const result=resolveShield(read('shield',0),read('hit',1),read('hits',1,99),read('stock',0));
+ el('flow').textContent='受击后剩余 '+result.left+' 化劲，积蓄 '+result.earned+' 发劲，共有 '+result.total+' 发劲。';
+ el('spend').textContent=playSequence(result.total,el('order').value);
+}
+for(const id of ['shield','hit','hits','stock','order'])el(id).oninput=preview;
+preview();
+const key='wocai-yl-xq-pick-01', groups={1:'江桥与街头 · 叶麟',8:'狂战士模式 · 叶麟',13:'阴阳散手 · 叶麟',19:'小霸王与日记侠 · 任小芹'};
+let data={},box;
+try{data=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const titles={普:'普通',罕:'罕见',稀:'稀有',攻:'攻击',技:'技能',能:'能力'};
+const rows=cards.map(([name,rank,type,cost,txt,ref,note,jin],i)=>{
+ const n=i+1,id=String(n).padStart(2,'0'),who=n<19?'叶麟':'小芹';
+ if(groups[n]){box=document.createElement('section');box.innerHTML='<h2>'+groups[n]+'</h2><div class="grid"></div>';el('list').append(box)}
+ const a=document.createElement('article');
+ a.innerHTML='<label><span title="能量" style="width:auto;min-width:30px;padding:0 5px">'+cost+'</span><input type="checkbox"><small>'+id+'</small>'+name+(jin?'<span class="jin" title="强化所需发劲，点数不足仍可打出基础效果">☯ '+jin+'</span>':'')+'</label><div class="sub">'+titles[rank]+' · '+titles[type]+'　/　第 '+ref+' 章</div><p>'+txt+'</p><small>'+note+'</small><textarea rows="1" aria-label="'+name+'的批注" placeholder="改费用、数值或效果…"></textarea>';
+ const check=a.querySelector('input'),memo=a.querySelector('textarea');
+ check.checked=!!data[id]?.pick;memo.value=data[id]?.memo||'';
+ check.onchange=()=>update(true);memo.oninput=()=>update(true);
+ box.lastElementChild.append(a);
+ return {id,who,name,type:titles[type],a,check,memo};
+});
+function update(save){
+ const f=el('filter').value;let count=0;
+ for(const r of rows){
+ const pick=r.check.checked,memo=r.memo.value;
+ data[r.id]={pick,memo};if(pick)count++;
+ r.a.classList.toggle('on',pick);
+ r.a.hidden=!(f==='全部'||f===r.who||f===r.type||(f==='已选或批注'&&(pick||memo.trim())));
+ }
+ for(const s of el('list').children)s.hidden=!s.querySelector('article:not([hidden])');
+ el('total').textContent='已选 '+count+' / 25';
+ if(save)try{localStorage.setItem(key,JSON.stringify(data));el('save').textContent='已在当前浏览器暂存，建议复制保存。'}catch{el('save').textContent='无法暂存，关闭前请复制选牌结果。'}
+}
+el('filter').onchange=()=>update(false);
+el('make').onclick=()=>{
+ const picked=rows.filter(r=>r.check.checked).map(r=>r.id+' '+r.name);
+ const notes=rows.filter(r=>r.memo.value.trim()).map(r=>r.id+' '+r.name+'　'+r.memo.value.trim());
+ el('out').value=['叶麟与小芹 · 第一轮（按伤害蓄劲版）','选中　'+(picked.join('、')||'暂无'),...notes].join('\n');
+ el('msg').textContent='';el('result').showModal();el('out').select();
+};
+el('copy').onclick=async()=>{el('out').select();try{await navigator.clipboard.writeText(el('out').value);el('msg').textContent='已复制'}catch{el('msg').textContent='请按 Ctrl+C 复制'}};
+el('back').onclick=()=>el('result').close();
+update(false);
+</script></html>
