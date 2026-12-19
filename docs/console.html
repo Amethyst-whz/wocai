@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我才 · 叶麟｜实机测试指令</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111624;color:#f3efe7;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:950px;margin:auto;padding:36px 22px 72px}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,36px);letter-spacing:1px}
+h2{font-size:20px;color:#ffdc8b;margin:28px 0 8px}
+p,li,small{color:#c1cbdf}small{font-size:13px;display:block}
+header{display:flex;align-items:center;gap:18px;border-bottom:1px solid #394057;padding:0 0 18px;margin-bottom:16px}
+header img{width:85px;height:85px}header small{color:#dfbf78;letter-spacing:2px}
+strong{color:#f6dda1}kbd,code{font:15px Consolas,monospace;color:#b7f0e4}kbd{border:1px solid #526079;border-radius:5px;padding:1px 5px}
+.controls{position:sticky;top:0;background:#111624f7;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #38445e;z-index:2}
+label{cursor:pointer}input{accent-color:#eac77d}button,select{background:#28344d;color:#e6efff;border:1px solid #4b5e80;border-radius:7px;padding:7px 12px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible{background:#354767;border-color:#edce83}button{font-size:14px}
+.row{display:grid;grid-template-columns:minmax(175px,1fr) minmax(260px,1.65fr) auto;gap:5px 15px;align-items:center;border-bottom:1px solid #30394d;padding:10px 6px}
+code{overflow-wrap:anywhere;user-select:all}
+.group{color:#91a7c7;font-size:14px;padding:12px 6px 4px}
+article{border-left:3px solid #cfab58;background:#1b2437;margin:24px 0 0;padding:15px 20px}
+article h2{margin-top:0}ol{margin:0;padding-left:22px}li+li{margin-top:6px}
+#notice{color:#8be4cd;font-size:14px}
+@media(max-width:650px){.row{grid-template-columns:1fr auto}.row div{grid-column:1/-1}main{padding:22px 14px 42px}.controls{gap:8px}header img{width:54px;height:54px}button{padding:6px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../src/main/resources/wocai/images/relics/blackGold.png" alt="运通黑卡"><div><small>我才 · 叶麟　/　SLAY THE SPIRE Ⅰ</small><h1>实机测试指令</h1></div></header>
+<p>用叶麟开测试局。按 <kbd>&#96;</kbd> 打开 BaseMod 控制台，按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴一条命令，按 <kbd>Enter</kbd> 执行。切换房间或幕会中断当前流程。</p>
+<h2>卡牌</h2>
+<p>战斗中选「手牌」可以立即试用。选「牌组」会把牌加入本局永久牌组。升级版命令末尾的两个 1 分别表示一张、升级一次。</p>
+<div class="controls">
+<select id="target" aria-label="添加位置"><option value="hand">加入手牌</option><option value="deck">加入牌组</option></select>
+<label><input id="upgrade" type="checkbox"> 升级版</label>
+<span id="notice" role="status"></span>
+</div>
+<section id="cards"></section>
+<h2>遗物</h2>
+<section id="relics"></section>
+<h2>事件</h2>
+<p>生成地图后再用。建议在战斗结束、奖励领完后执行。强制进入事件会替换当前房间。</p>
+<section id="events"></section>
+<article><h2>断义酒 · 第二幕离场快测</h2>
+<ol>
+<li>第一幕用 <code>event wocai:ActivityFund</code> 接卡，或用 <code>relic add wocai:BlackGoldCard</code> 直接拿卡，两种选一种。</li>
+<li>用 <code>gold lose 9999</code> 清空现款，再到商店购买商品产生欠款。直接扣金币无法透支。若只测未借款分支，跳过这一步。</li>
+<li>在第一幕输入 <code>act TheCity</code>，等第二幕地图生成后再输入 <code>act boss</code>。已经在第二幕就只用后一条。首领战开始后可用 <code>kill all</code> 快速结束。</li>
+<li>正常领战斗奖励，选择或跳过首领遗物，再领附带奖励。「小屋子」的 50 金要实际领取才计入。<strong>离开首领宝箱房时</strong>才结算。不要直接跳第三幕。</li>
+<li>余额为 0 或正数可以继续。仍欠钱会触发「五百万美元」并结束本局。想测试还清路线，可在离场前用 <code>gold add 50</code> 补款，数量可改。灵体外质会阻止获得金币。</li>
+</ol></article>
+<h2>辅助指令</h2>
+<section id="extra"></section>
+<script>
+const groups = [
+ ['初始牌', [['打击','wocai:Strike_YeLin'],['防御','wocai:DefendYeLin'],['化劲','wocai:HuaJin'],['先发制人','wocai:OpeningStrike']]],
+ ['遗物生成', [['狂战士模式','wocai:BerserkerMode']]],
+ ['舒莎', [['飞石脱手','wocai:FlyingStone'],['袖中飞镖','wocai:SleeveDarts'],['抱枕？！','wocai:HugPillow'],['无名的子弹','wocai:NamelessBullet'],['土豆炖牛肉（事件牌）','wocai:BeefStew']]],
+ ['庄妮', [['吐血给你们看','wocai:BloodBluff'],['西瓜别跑','wocai:RunawayMelon'],['后门','wocai:Backdoor']]],
+ ['艾米与彭透斯', [['艾米的委托','wocai:AmyCommission'],['彭透斯，动手！','wocai:PentosStrike'],['这是小费！','wocai:JustATip']]]
+];
+const get=id=>document.getElementById(id);
+async function copy(text,btn){
+ let ok=false;
+ try{ await navigator.clipboard.writeText(text);ok=true }catch(e){
+  const area=document.createElement('textarea');area.value=text;area.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(area);area.select();
+  try{ok=document.execCommand('copy')}catch(e){}area.remove();
+ }
+ btn.textContent=ok?'已复制':'请手动复制';get('notice').textContent=ok?'已复制 '+text:'请选中指令后按 Ctrl+C';setTimeout(()=>btn.textContent='复制',1600)
+}
+function row(id,name,command,note){
+ const wrap=document.createElement('div');wrap.className='row';
+ const title=document.createElement('div');title.textContent=name;
+ if(note){const n=document.createElement('small');n.textContent=note;title.appendChild(n)}
+ const code=document.createElement('code');code.textContent=command||'随离幕流程自动触发';wrap.append(title,code);
+ if(command){const btn=document.createElement('button');btn.textContent='复制';btn.setAttribute('aria-label','复制'+name+'指令');btn.onclick=()=>copy(command,btn);wrap.appendChild(btn)}
+ get(id).appendChild(wrap)
+}
+function render(){
+ get('cards').replaceChildren();get('notice').textContent='';
+ for(const [title,list] of groups){
+ const label=document.createElement('div');label.className='group';label.textContent=title;get('cards').appendChild(label);
+ for(const [name,id] of list)row('cards',name,get('target').value+' add '+id+(get('upgrade').checked?' 1 1':''))
+ }
+}
+get('target').onchange=get('upgrade').onchange=render;render();
+row('relics','借相之法','relic add wocai:BorrowedImage','叶麟开局自带，无需重复拿');
+row('relics','擎天柱大哥','relic add wocai:YeLin_Relic','旧遗物，第一幕小芹事件待做');
+row('relics','运通黑卡','relic add wocai:BlackGoldCard','建议第一幕或第二幕使用');
+row('events','活动基金','event wocai:ActivityFund','第一幕，尚未持卡或开账');
+row('events','班长留的那一碗','event wocai:ShuShaDinner','正常出现在第二幕');
+row('events','断义酒',null,'专用结算事件，没有独立 event 命令');
+for(const [name,cmd] of [['增加 50 金币','gold add 50'],['最多扣除 9999 现款','gold lose 9999'],['获得 3 点能量','energy add 3'],['扣除 3 点能量，测试小费','energy lose 3'],['查看当前幕数','act num'],['跳到第二幕','act TheCity'],['进入本幕首领战','act boss'],['消灭当前战斗的敌人','kill all']])row('extra',name,cmd)
+</script>
+</main></body></html>

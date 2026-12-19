@@ -15,7 +15,7 @@ public class FaJinCountPower extends TaijiPower {
         isTurnBased = true;
         amount = previous;
         name = CardCrawlGame.languagePack.getPowerStrings(ID).NAME;
-        loadTaiji("fajin");
+        loadTaiji("fajin", 150f);
         updateDescription();
     }
 

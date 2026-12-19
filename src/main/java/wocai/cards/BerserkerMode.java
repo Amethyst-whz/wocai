@@ -13,23 +13,24 @@ public class BerserkerMode extends CustomCard {
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public BerserkerMode() {
-        super(ID, TEXT.NAME, "wocai/images/cards/power/default.png", 2, TEXT.DESCRIPTION,
-                CardType.POWER, CardColor.RED, CardRarity.BASIC, CardTarget.SELF);
-        baseMagicNumber = magicNumber = 3;
+        super(ID, TEXT.NAME, "wocai/images/cards/skill/default.png", 1, TEXT.DESCRIPTION,
+                CardType.SKILL, CardColor.RED, CardRarity.SPECIAL, CardTarget.SELF);
+        selfRetain = true;
+        exhaust = true;
     }
 
-    @Override
-    public void use(AbstractPlayer player, AbstractMonster target) {
-        addToBot(new ApplyPowerAction(player, player, new BerserkerModePower(player, magicNumber), 1));
+    static ApplyPowerAction gain(AbstractPlayer player) {
+        return new ApplyPowerAction(player, player, new BerserkerModePower(player), 1);
     }
 
-    @Override
-    public void upgrade() {
+    @Override public void use(AbstractPlayer player, AbstractMonster target) {
+        addToBot(gain(player));
+    }
+
+    @Override public void upgrade() {
         if (!upgraded) {
             upgradeName();
-            upgradeBaseCost(1);
-            upgradeMagicNumber(-1);
-            initializeDescription();
+            upgradeBaseCost(0);
         }
     }
 }

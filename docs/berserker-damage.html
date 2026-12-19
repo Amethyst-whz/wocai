@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我才 · 狂战士伤害对照</title>
+<style>
+:root{color-scheme:dark;--sea:#83e1cc;--sun:#ffc577;--line:#354549}
+*{box-sizing:border-box}body{margin:0;background:#0e181c;color:#edf5f3;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:28px auto 70px;padding:0 20px}h1,h2{font-family:serif;line-height:1.3;margin:10px 0 12px}h1{font-size:clamp(26px,4vw,40px)}h2{font-size:24px;margin-top:32px}small{color:var(--sea);letter-spacing:.16em}p{color:#bcd1d3;margin:8px 0 12px}b{color:var(--sun)}
+.box,section{background:#17262b;border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:auto}
+.box{padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}label{display:flex;align-items:center;gap:8px;line-height:2}
+input,select{background:#0c191e;border:1px solid #55696d;border-radius:5px;accent-color:var(--sea);font-size:15px;padding:6px}
+input[type=range]{width:135px}input[type=number]{width:76px}output{font-weight:700;color:var(--sea)}
+table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:10px 14px}th{font-weight:500;color:#abc4c9}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#17262b}tr:last-child td{border:0}tbody tr:hover td{background-color:#263b40}
+#cards td:nth-child(5),#progress td:nth-child(3){color:var(--sun)}#cards td:nth-child(7),#progress td:nth-child(4){color:var(--sea);font-weight:700}
+#progress td span{display:block;padding:0 3px;background:linear-gradient(to right,var(--tone) var(--w),transparent var(--w))}
+.notes{font-size:14px;border-left:3px solid var(--sea);padding:4px 12px}
+#rates{display:flex;flex-wrap:wrap;gap:12px}#rates label{flex-direction:column;color:#b6ccca;gap:2px;font-size:13px}
+button{font:inherit;border-radius:6px;border:none;padding:7px 12px;color:#17262b;background:#a7e4d6;cursor:pointer}
+@media(max-width:650px){main{padding:0 10px}.box{gap:12px;padding:12px}td,th{padding:8px 9px}#rates{gap:9px}}
+</style>
+</head>
+<body>
+<main>
+<small>我才　／　叶麟　·　设计试算</small>
+<h1>狂战士每升一层，能多打多少？</h1>
+<p>比较每层 1 力量、每层增伤 10% 和自定义倍率。先看同一张牌在不同层数的伤害，再算叠到五层花掉的能量。此页不读取游戏或存档。</p>
+<div class="box"><div id="rates"></div><button id="reset" type="button">重置增伤</button></div>
+<p id="state" class="notes"></p>
+<h2>一张攻击牌的伤害</h2>
+<div class="box">
+<label>层数<input type="range" min="0" max="7" step="1" value="5" id="tier"><output id="tierText"></output></label>
+<label>额外力量<input type="number" min="0" max="50" step="1" value="0" id="str"></label>
+<label><input type="checkbox" id="vuln">敌人易伤</label>
+<label><input type="checkbox" id="weak">玩家虚弱</label>
+</div>
+<section><table id="cards"><thead><tr><th>攻击</th><th>基础</th><th>常态</th><th>燃烧+</th><th id="flatHead"></th><th id="tenHead"></th><th id="pctHead"></th><th>愤怒</th></tr></thead><tbody id="rows"></tbody></table></section>
+<p>各列互相独立。额外力量作用于所有列，重刃+ 按 5 倍力量计算。三层起三种狂战士方案都免疫虚弱。多段攻击逐段向下取整，群攻看单个敌人，飞剑回旋镖按单敌总伤。只算普通攻击，不计格挡和特殊遗物。</p>
+<h2>叠层过程的累计伤害</h2>
+<div class="box">
+<label>每张攻击基础伤害<select id="base"><option>6</option><option>9</option><option>10</option><option>12</option></select></label>
+<label>每回合能量<select id="energy"><option>3</option><option>4</option><option>2</option></select></label>
+<label>用攻击额外升层<select id="plan"><option value="0">从不</option><option value="1">第 1 回合</option><option value="2" selected>第 1、3 回合</option></select></label>
+</div>
+<p id="finding" class="notes" aria-live="polite"></p>
+<section><table id="progress"><thead><tr><th>回合</th><th>层数</th><th>每层 1 力</th><th>自定义增伤</th><th>燃烧+</th><th>暴怒+</th><th>纯攻击</th></tr></thead><tbody id="turns"></tbody></table></section>
+<p>只比较能量成本。假设每回合都有足够的 1 费单段攻击，敌人不还手。每回合先花 1 费升 1 层，到五层就停止。指定回合的第一张攻击可额外先升 1 层，基础伤害与其他攻击相同。对照组首回合花 1 费打出燃烧+ 或暴怒+，后者先打 9 再进入愤怒并一直保持。纯攻击组把所有能量用于攻击。</p>
+<p>下表独立于上方的额外力量与减益选项，沿用自定义倍率。没有考虑抽牌、留费防御、退姿、敌方伤害、战后上限损失及卡牌获取。达到相同倍率只表示从那一拳起伤害相同。</p>
+</main>
+<script>
+// 仅模拟普通攻击。使用整数分子，力量先于倍率，逐段向下取整。
+const cards = [
+  ['飞石脱手',3,1,1],['打击',6,1,1],['袖中飞镖',8,1,1],['打击+',9,1,1],
+  ['对照攻击',10,1,1],['彭透斯，动手！',14,1,1],['重锤',32,1,1],
+  ['双重打击',5,2,1],['飞剑回旋镖',3,3,1],['重刃+',14,1,5]
+];
+const testCurve = [0,20,35,50,75,100,110,120];
+function hit(base,n,strFactor,other,add,pct,vuln=false,weak=false) {
+  const raw = Math.max(0,base+(other+add)*strFactor);
+  return n*Math.floor(raw*(100+pct)*(vuln?3:2)*(weak?3:4)/800);
+}
+function strikes(card,layer,curve,other,vuln,weak) {
+  const [,b,n,k] = card;
+  function attack(flat,pct,suppressed) {
+    return hit(b,n,k,other,flat,pct,vuln,weak && !suppressed);
+  }
+  return [
+    attack(0,0,false),attack(3,0,false),attack(layer,0,layer>=3),
+    attack(0,10*layer,layer>=3),attack(0,curve[layer],layer>=3),attack(0,100,false)
+  ];
+}
+// 只给一段 1 费攻击；每回合开始可使用一次 1 费升层技能。
+// 升层攻击先升层再出伤，花费和伤害模型均与替代的普通攻击相同。
+function race(base,turns,energy,attackTurns,curve) {
+  let layer = 0;
+  const totals = Array(5).fill(0);
+  const timeline = [];
+  for(let turn=1;turn<=turns;turn++){
+    const row = [0,0,0,0,0];
+    const useSkill = layer<5;
+    if(useSkill)layer++;
+    for(let i=0;i<energy-Number(useSkill);i++){
+      if(i===0 && layer<5 && attackTurns.includes(turn)) layer++;
+      row[0]+=base+layer;
+      row[1]+=hit(base,1,1,0,0,curve[layer]);
+    }
+    row[2]=(energy-Number(turn===1))*(base+3);
+    row[3]=(turn===1?9:0)+(energy-Number(turn===1))*2*base;
+    row[4]=energy*base;
+    row.forEach((value,i)=>{totals[i]+=value;});
+    timeline.push({turn,layer,row,totals:totals.slice()});
+  }
+  return timeline;
+}
+function catchTurn(base,energy,attacks,curve,index) {
+  const trace = race(base,60,energy,attacks,curve);
+  const lastBehind = trace.reduce((t,r)=>r.totals[index]<r.totals[2]?r.turn:t,0);
+  return lastBehind === trace.length ? '60 回合内未追平' : '第 '+(lastBehind+1)+' 回合';
+}
+const el = key=>document.getElementById(key);
+const numberOf = (key,limit)=>Math.max(0,Math.min(limit,Math.floor(+el(key).value || 0)));
+function render() {
+  const curve = testCurve.map((rate,i)=>i ? numberOf('rate'+i,300) : 0);
+  const level = +el('tier').value;
+  el('tierText').textContent = level;
+  el('flatHead').textContent = '+'+level+' 力量';
+  el('tenHead').textContent = '+'+(level*10)+'%';
+  el('pctHead').textContent = '自定 +'+curve[level]+'%';
+  const mode = level===0?'常态，可化劲和发劲':level===1?'可化劲和发劲':level===2?'可化劲与特定发劲，免疫脆弱':'禁用化劲和发劲，免疫脆弱及虚弱';
+  el('state').textContent = level+' 层　｜　'+mode+'　｜　若按结算层数每超二层扣 1，战后失去 '+Math.min(5,Math.max(0,level-2))+' 点最大生命（代价公式待定）';
+  el('rows').innerHTML = cards.map(c=>{
+    const data=strikes(c,level,curve,numberOf('str',50),el('vuln').checked,el('weak').checked);
+    return '<tr><td>'+c[0]+'</td><td>'+c[1]+(c[2]>1?' × '+c[2]:'')+'</td>'+data.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  }).join('');
+  const base=+el('base').value, energy=+el('energy').value, attacks=[[],[1],[1,3]][+el('plan').value];
+  const trace=race(base,12,energy,attacks,curve);
+  const five=trace[4].totals;
+  el('finding').textContent='前五回合累计　自定 '+five[1]+'　／　力量 '+five[0]+'　／　燃烧+ '+five[2]+
+    '。按相同顺序继续打，自定、力量两组累计伤害追平或超过燃烧+ 并保持领先或持平的时间分别为 '+catchTurn(base,energy,attacks,curve,1)+'、'+catchTurn(base,energy,attacks,curve,0)+'。';
+  el('turns').innerHTML=trace.map(r=>{
+    const max=Math.max(...r.totals);
+    return '<tr><td>'+r.turn+'</td><td>'+r.layer+'</td>'+r.totals.map((x,i)=>{
+      const tone=['#59412b','#215550','#33434b','#33434b','#33434b'][i];
+      return '<td><span style="--tone:'+tone+';--w:'+(100*x/max)+'%" title="本回合 '+r.row[i]+'">'+x+'</span></td>';
+    }).join('')+'</tr>';
+  }).join('');
+}
+el('rates').innerHTML=testCurve.slice(1).map((v,i)=>'<label>'+(i+1)+' 层增伤 %<input type="number" id="rate'+(i+1)+'" value="'+v+'" min="0" max="300" step="1"></label>').join('');
+el('reset').onclick=()=>{testCurve.slice(1).forEach((v,i)=>el('rate'+(i+1)).value=v);render();};
+document.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

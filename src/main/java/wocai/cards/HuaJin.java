@@ -1,13 +1,13 @@
 package wocai.cards;
 
 import basemod.abstracts.CustomCard;
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.block.HuaJinBlock;
-import wocai.powers.HuaJinPower;
+import wocai.powers.BerserkerModePower;
+import wocai.powers.BerserkerRules;
 
 public class HuaJin extends CustomCard {
     public static final String ID = "wocai:HuaJin";
@@ -20,8 +20,17 @@ public class HuaJin extends CustomCard {
     }
 
     @Override
+    public boolean canUse(AbstractPlayer player, AbstractMonster target) {
+        if (!BerserkerRules.canDeflect(BerserkerModePower.level(player))) {
+            cantUseMessage = TEXT.EXTENDED_DESCRIPTION[0];
+            return false;
+        }
+        return super.canUse(player, target);
+    }
+
+    @Override
     public void use(AbstractPlayer player, AbstractMonster target) {
-        addToBot(new ApplyPowerAction(player, player, new HuaJinPower(player), 1));
+        if (!BerserkerRules.canDeflect(BerserkerModePower.level(player))) return;
         addToBot(new HuaJinBlock(player, block));
     }
 

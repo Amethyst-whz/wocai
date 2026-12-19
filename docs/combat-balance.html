@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我才 · 猛攻与散手试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191d;color:#e7f1ee;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1130px;margin:auto;padding:32px 22px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+small,summary{color:#94ded2}small{letter-spacing:2px}h1{font:600 clamp(25px,4vw,38px)/1.4 serif;margin:6px 0}p{margin:8px 0 14px;color:#bed1d1}b{color:#ffd299}
+form,.panel,details{background:#18272c;border:1px solid #34484d;border-radius:12px;padding:16px;margin:16px 0}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{font-size:13px;color:#bed1d1;display:grid;gap:5px}
+select,input,button{background:#10191d;color:#e7f1ee;font:inherit;font-size:14px;padding:9px;border:1px solid #43595d;border-radius:6px;min-height:40px}
+select,summary,button{cursor:pointer}input{width:78px}button{background:#91dbcb;border-color:transparent;color:#0b2623;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:#22363b;color:#cee3e0}nav [aria-pressed=true]{background:#f6c589;color:#301e09}
+.panel{overflow:auto;padding:0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:12px 11px;border-bottom:1px solid #324248}th{color:#b6cbcd;font-weight:500}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#18272c}
+td:first-child{color:#faf4e6}tbody tr:hover td{background-color:#243b40}
+td span{display:block;padding:2px 4px;border-radius:3px;background:linear-gradient(to right,var(--tone) var(--w),transparent var(--w))}
+.note,details{font-size:14px}#guide{border-left:3px solid #f6c589;padding-left:12px;margin-top:18px}summary{font-weight:bold}
+@media(max-width:650px){main{padding:16px 10px}form{padding:12px;gap:9px}td,th{padding:10px 7px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>我才　/　叶麟　 ·　战斗设计草案</small><h1>狂战士模式与阴阳散手</h1></div><small>单敌试算　/　每行 3,000 场</small></header>
+<p>把同一批起手牌交给不同打法。试试把 <b>12 × 1</b> 换成 <b>6 × 2</b>，再看化劲成功段数和发劲加成。所有数据在本地计算。</p>
+<form id="controls">
+<label>假想敌<select id="preset"></select></label>
+<label>敌人生命<input id="hp" type="number" required min="1" max="250"></label>
+<label>每段伤害<input id="hit" type="number" required min="1" max="50"></label>
+<label>攻击段数<input id="count" type="number" required min="1" max="15"></label>
+<label>行动循环<select id="cycle"><option value="0">每回合攻击</option><option value="1">空过 → 攻 → 攻</option><option value="2">三减益 → 攻 → 攻</option></select></label>
+<label>出牌偏好<select id="threshold"><option value="3">可卖 2 血换一拳</option><option value="1">优先全防</option><option value="6">可卖 5 血换一拳</option></select></label>
+<button type="submit">重新试算</button>
+</form>
+<nav id="tabs" aria-label="对照实验"></nav>
+<p id="guide"></p>
+<div class="panel"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="status" role="status"></p>
+<p class="note">橙色条表示受到的攻击伤害，青色条表示战斗回合数。条越短数值越低。均值只统计胜场，生命上限损失另列。出现败局时请先看胜率。</p>
+<details><summary>试算规则与局限</summary>
+<p>75 血，3 费，每回合抽 5，起始 5 打 5 防、化劲、狂战士模式，回合末 4 金属化。不开模式时仍会抽到它。选择开模式时，若手牌已能击杀则先击杀，否则第一次抽到就开。现版模式回合末加 1 力量。未升级花 2 费，升级花 1 费。受伤版见上方独立说明，抽到模式优先开启，不会抢先出化劲。</p>
+<p>优先斩杀，否则先出化劲再出防御，剩余能量先发劲再打击。尚有攻击可打时，按偏好允许少量漏血。只要一段完全由化劲挡住就记一次成功，下回合仅多抽 1。回合结束弃手牌，抽牌堆用尽时只洗弃牌堆。三减益只影响紧接着的一个回合，虚弱与脆弱乘 0.75，易伤乘 1.5，逐项向下取整。</p>
+<p>同一行用种子 1 至 3000，共用各组相同的初始牌序。后续因抽牌、移出能力牌等行为分叉。每战最多 60 回合。达到上限仍未击杀计失败。没有其他卡、药水、遗物、额外怪物或地图收益。仅比较固定策略，不代表实机胜率或最优解。</p>
+</details>
+</main>
+<script>
+// 仅比较自定义假想战斗。每组共用同一批首轮洗牌，后续抽牌顺序随出牌分叉。
+function randomFor(seed) {
+  return function () {
+    let x = seed = (seed + 0x6D2B79F5) | 0;
+    x = Math.imul(x ^ x >>> 15, x | 1);
+    x ^= x + Math.imul(x ^ x >>> 7, x | 61);
+    return ((x ^ x >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(cards, random) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+function resolve(marked, hit, count, other) {
+  const gold = hit > 0 ? Math.min(count, Math.floor(marked / hit)) : 0;
+  return {gold, lost: Math.max(0, hit * count - marked - other)};
+}
+function fight(s, build, seed) {
+  const random = randomFor(seed);
+  const {mode = 0, hua = 6, fa = 'none', immunity = 'full', stop = 0} = build;
+  let pile = shuffled([fa === 'none' ? 'S' : 'F', ...'SSSSDDDDDHB'], random);
+  let discard = [], hp = s.hp, lost = 0, ticks = 0, active = false, opened = false;
+  let gold = 0, triggers = 0, parries = 0, segments = 0, debuff = false, fatigue = false;
+  for (let turn = 1; turn <= 60; turn++) {
+    const setup = s.cycle && turn % 3 === 1;
+    const count = setup ? 0 : s.count;
+    let hand = [];
+    for (let i = 0; i < (gold ? 6 : 5); i++) {
+      if (!pile.length) {
+        pile = shuffled(discard, random);
+        discard = [];
+      }
+      if (!pile.length) break;
+      hand.push(pile.pop());
+    }
+    // 升层发生在敌人出手后，先前成功的化劲仍能兑现多抽。
+    const unrestrained = !build.staged || ticks > 0;
+    const entry = (build.entry || 0) + (build.staged && ticks > 0 ? (build.extra || 0) : 0);
+    const strikes = hand.filter(c => c === 'S').length;
+    const hasF = hand.includes('F');
+    const hasH = hand.includes('H');
+    const bonus = hasF && gold && fa !== 'plain';
+    function attack(energy) {
+      const str = active ? ticks + entry : 0;
+      const hit = base => Math.floor((base + str) * (debuff || fatigue ? .75 : 1));
+      let dmg = 0;
+      if (energy && hasF) {
+        dmg = bonus && fa === 'split' ? hit(9) + hit(6) : hit(9 + (bonus ? (fa === 'count' ? 3 * Math.min(gold, 2) : 6) : 0));
+        energy--;
+      }
+      if (active && unrestrained && build.flip && hasH && energy) {
+        dmg += hit(hua + build.flip);
+        energy--;
+      }
+      return dmg + hit(6) * Math.min(energy, strikes);
+    }
+    let energy = 3;
+    if (mode && hand.includes('B') && attack(energy) < hp) {
+      opened = active = true;
+      energy -= mode;
+      hand.splice(hand.indexOf('B'), 1);
+      if (immunity !== 'none') debuff = false;
+    }
+    const incoming = Math.floor(s.hit * (debuff ? 1.5 : 1));
+    const block = n => Math.floor(n * (debuff || fatigue ? .75 : 1));
+    // 模拟在本回合打完攻击后、回合结束前退出。预先留出劝停给的普通格挡。
+    const leaving = active && stop && ticks >= stop;
+    let marked = 0, ordinary = s.metal + (leaving ? (build.guard || 0) : 0);
+    if (attack(energy) < hp) {
+      const shields = (hasH && !(active && unrestrained && build.flip) ? ['H'] : []).concat(hand.filter(c => c === 'D'));
+      for (const card of shields) {
+        const gap = incoming * count - marked - ordinary;
+        if (!energy || gap <= 0) break;
+        if (gap < s.threshold && energy <= strikes + Number(hasF) + Number(!!(active && hasH && build.flip))) break;
+        if (card === 'H') marked += block(hua);
+        else ordinary += block(5);
+        energy--;
+      }
+    }
+    if (bonus && energy) triggers++;
+    hp -= attack(energy);
+    if (hp <= 0) return {turn, lost, ticks, opened, triggers, parries, segments,
+      entered: Number(!!build.staged && ticks > 0),
+      perfect: Number(lost === 0), strength: ticks + (opened ? entry : 0)};
+    discard.push(...hand);
+    fatigue = false;
+    if (leaving) {
+      active = false;
+      fatigue = !build.noFatigue;
+    }
+    if (active && !build.pain) ticks++;
+    const result = resolve(marked, incoming, count, ordinary);
+    lost += result.lost;
+    if (active && build.pain && result.lost > 0) ticks++;
+    gold = active && unrestrained && build.lock ? 0 : result.gold;
+    segments += gold;
+    if (gold) {
+      parries++;
+      if (fa === 'top' && discard.includes('F')) {
+        discard.splice(discard.indexOf('F'), 1);
+        pile.push('F');
+      }
+    }
+    debuff = !!(setup && s.debuff && !(active && (immunity === 'full' || (immunity === 'turn' && ticks === 1))));
+    if (lost >= 75) break;
+  }
+  return null;
+}
+function study(s, build, n = 3000) {
+  const total = {turn:0, lost:0, ticks:0, opened:0, triggers:0, parries:0, segments:0, perfect:0, entered:0, strength:0,
+    now:0, linear:0, step:0, any:0, wins:0};
+  for (let seed = 1; seed <= n; seed++) {
+    const r = fight(s, build, seed);
+    if (!r) continue;
+    total.wins++;
+    for (const k of Object.keys(r)) total[k] += Number(r[k]);
+    total.any += Number(r.triggers > 0);
+    if (r.opened) {
+      total.now += build.mode === 1 ? 2 : 3;
+      total.linear += 2 + r.ticks;
+      total.step += r.ticks >= 4 ? 5 : 3;
+    }
+  }
+  const wins = total.wins;
+  for (const k of Object.keys(total)) total[k] = wins ? total[k] / wins : null;
+  total.wins = wins / n;
+  return total;
+}
+const scenes = [
+  ['短战 · 重击',48,10,1], ['短战 · 连击',48,5,2],
+  ['长战 · 重击',120,12,1], ['长战 · 连击',120,6,2],
+  ['长战 · 快拳',120,3,4], ['升级门槛',120,7,2],
+  ['蓄力后连击',120,6,2,true], ['三减益后连击',120,6,2,true,true],
+  ['中战 · 连击',72,6,2]
+];
+function scene(index, threshold=3) {
+  const [name,hp,hit,count,cycle=false,debuff=false] = scenes[index];
+  return {name,hp,hit,count,cycle,debuff,threshold,metal:4};
+}
+const experiments = [
+  ['起始牌与升级', '先看前两行开模式是否划算，再比较第三到第五行。中间三行各用一次升级机会。最后一行用两次。不开模式时它仍留在牌堆。', [
+    ['原牌组 · 不开',{}], ['原牌组 · 开',{mode:2}], ['狂战士+ · 开',{mode:1}],
+    ['化劲+ · 不开',{hua:9}], ['化劲+ · 开',{hua:9,mode:2}], ['两张都升级 · 开',{hua:9,mode:1}]
+  ], ['turn','lost','segments','parries','ticks','now','wins']],
+  ['免疫与代价','使用未升级化劲和狂战士+。选择「三减益后连击」比较免疫窗口。三列上限代价分别按现版、开启扣 2 且每得 1 力再扣 1、开启扣 3 且得到第 4 力时再扣 2 计算。都在胜利时结算。', [
+    ['不开',{}], ['只加力量',{mode:1,immunity:'none'}], ['加力量并清除一次',{mode:1,immunity:'clean'}],
+    ['再免疫当回合',{mode:1,immunity:'turn'}], ['现版 · 全程免疫',{mode:1}]
+  ], ['turn','lost','ticks','now','linear','step','wins']],
+  ['舒莎劝停','建议选「中战 · 连击」。假设手边总有一张 0 费劝停，未占抽牌位。获得 3 力后，下个玩家回合先打完攻击，赶在第 4 次加力量前退出。撤回模式力量及免疫，默认下回合虚弱、脆弱。9 盾为普通格挡。', [
+    ['不开',{}], ['狂战士+ · 不停',{mode:1}], ['劝停 · 旧设想',{mode:1,stop:3}],
+    ['劝停 · 给 9 盾',{mode:1,stop:3,guard:9}], ['劝停 · 给 9 盾且无减益',{mode:1,stop:3,guard:9,noFatigue:true}]
+  ], ['turn','lost','ticks','now','linear','step','wins']],
+  ['发劲与混搭','除第一行外都把一张打击换成 1 费攻击。默认发劲打 9，上回合化劲成功则单段打 15，不消耗记录。「置顶」在化劲成功时将弃牌堆的发劲放回抽牌堆顶。「分段」成功时改为两拳，分别吃力量。每行只升级一张牌。', [
+    ['化劲+ · 原牌组',{hua:9}], ['化劲+ · 单纯打 9',{hua:9,fa:'plain'}],
+    ['化劲+ · 发劲',{hua:9,fa:'gold'}], ['化劲+ · 每段加 3，限 2 段',{hua:9,fa:'count'}],
+    ['化劲+ · 发劲置顶',{hua:9,fa:'top'}], ['化劲+ · 发劲并开模式',{hua:9,mode:2,fa:'gold'}],
+    ['狂战士+ · 发劲',{mode:1,fa:'gold'}], ['狂战士+ · 分段发劲',{mode:1,fa:'split'}]
+  ], ['turn','lost','segments','triggers','any','step','wins']],
+  ['受伤加力与化劲翻面','建议切到「优先全防」。受伤版统一 1 费，开模式立即加 1（2）力，未注明时只升级狂战士，每个敌方回合首次被攻击打掉血再加 1 力，无免疫。普通盾版把化劲变成同值普通盾，翻面版改成 1 费打 9（12）。全防率指整场未被敌人打掉血的胜场占比，未计算战后扣上限。', [
+    ['不开 · 化劲',{}],
+    ['现版 · 狂战士+',{mode:1}],
+    ['只去免疫 · 狂战士+',{mode:1,immunity:'none'}],
+    ['受伤加力 · 普通盾',{mode:1,pain:true,entry:2,lock:true,immunity:'none'}],
+    ['受伤加力 · 翻面',{mode:1,pain:true,entry:2,lock:true,immunity:'none',flip:3}],
+    ['不开 · 化劲+',{hua:9}],
+    ['现版 · 两张都升级',{mode:1,hua:9}],
+    ['受伤加力 · 普通盾 · 双升级',{mode:1,hua:9,pain:true,entry:2,lock:true,immunity:'none'}],
+    ['受伤加力 · 翻面 · 双升级',{mode:1,hua:9,pain:true,entry:2,lock:true,immunity:'none',flip:3}],
+    ['受伤加力 · 翻面 · 均未升级',{mode:1,pain:true,entry:1,lock:true,immunity:'none',flip:3}]
+  ], ['turn','lost','perfect','strength','parries','wins']],
+  ['一层与二层','候选模式 1 费，一层加 1 力，可化劲。首次被敌人打掉血升二层，额外加 1（2）力，化劲变成硬碰硬。此后每个敌方回合首次被打掉血再加 1 力。二层率为胜场中进入过二层的比例。切换全防与卖血，观察升层机会。', [
+    ['不开',{}],
+    ['两层 · 均未升级',{mode:1,staged:true,entry:1,pain:true,lock:true,flip:3,immunity:'none'}],
+    ['两层 · 狂战士+',{mode:1,staged:true,entry:1,extra:1,pain:true,lock:true,flip:3,immunity:'none'}],
+    ['两层 · 化劲+',{mode:1,hua:9,staged:true,entry:1,pain:true,lock:true,flip:3,immunity:'none'}],
+    ['两层 · 双升级',{mode:1,hua:9,staged:true,entry:1,extra:1,pain:true,lock:true,flip:3,immunity:'none'}]
+  ], ['turn','lost','perfect','entered','strength','parries','wins']]
+];
+const labels = {entered:'二层率',perfect:'全防率',strength:'模式总加力',turn:'回合',lost:'掉血',ticks:'累计加力',now:'现版扣上限',linear:'2 + 次数',step:'扣 3 或 5',
+  segments:'化劲段数',parries:'多抽张数',triggers:'发劲加成次数',any:'至少加成一次',wins:'胜率'};
+const el = id => document.getElementById(id);
+let tab = 5;
+function fillPreset() {
+  if (el('preset').value === 'custom') return;
+  const s = scene(Number(el('preset').value));
+  for (const key of ['hp','hit','count']) el(key).value = s[key];
+  el('cycle').value = s.debuff ? 2 : s.cycle ? 1 : 0;
+  render();
+}
+function render() {
+  if (!el('controls').reportValidity()) return;
+  const [name,guide,groups,keys] = experiments[tab];
+  const s = {metal:4,cycle:+el('cycle').value > 0,debuff:+el('cycle').value === 2};
+  for (const key of ['hp','hit','count','threshold']) s[key] = +el(key).value;
+  Array.from(el('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+  el('guide').textContent = guide;
+  el('head').innerHTML = '<tr><th>打法</th>'+keys.map(k=>'<th>'+labels[k]+'</th>').join('')+'</tr>';
+  const data = groups.map(([label,b]) => study(s,b));
+  function cell(r,k) {
+    if (r[k] === null) return '<td>—</td>';
+    if (k === 'wins' || k === 'any' || k === 'perfect' || k === 'entered') return '<td>'+(100*r[k]).toFixed(2)+'%</td>';
+    const v = r[k].toFixed(2);
+    if (k !== 'turn' && k !== 'lost') return '<td>'+v+'</td>';
+    const pct = 100*r[k]/Math.max(1,...data.map(row=>row[k]));
+    const color = k === 'turn' ? '#30665f' : '#815036';
+    return '<td><span style="--tone:'+color+';--w:'+pct+'%">'+v+'</span></td>';
+  }
+  el('rows').innerHTML = data.map((r,i)=>'<tr><td>'+groups[i][0]+'</td>'+keys.map(k=>cell(r,k)).join('')+'</tr>').join('');
+  el('status').textContent = '当前结果　'+name+'　／　敌人 '+s.hp+' 血　／　'+s.hit+' × '+s.count+'　／　'+
+    el('cycle').selectedOptions[0].textContent+'　／　'+el('threshold').selectedOptions[0].textContent;
+}
+scenes.forEach(([name],i)=>el('preset').add(new Option(name,i)));
+experiments.forEach(([name],i)=>{
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.onclick=()=>{tab=i;render();};
+  el('tabs').append(b);
+});
+el('controls').onsubmit = e=>{e.preventDefault();render();};
+el('preset').add(new Option('自定义','custom'));
+for (const id of ['hp','hit','count','cycle']) el(id).oninput=()=>{el('preset').value='custom';};
+el('preset').onchange=fillPreset;
+el('threshold').value = 1;
+el('preset').value = 8;
+fillPreset();
+</script>
+</body>
+</html>

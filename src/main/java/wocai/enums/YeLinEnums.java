@@ -15,6 +15,12 @@ public class YeLinEnums {
     @SpireEnum(name = "WOCAI_ZHUANG_NI")
     public static AbstractCard.CardTags ZHUANG_NI;
 
+    @SpireEnum(name = "WOCAI_FA_JIN")
+    public static AbstractCard.CardTags FA_JIN;
+
+    @SpireEnum(name = "WOCAI_SPECIAL_FA_JIN")
+    public static AbstractCard.CardTags SPECIAL_FA_JIN;
+
     // 1. 角色职业 ID
     @SpireEnum
     public static AbstractPlayer.PlayerClass YELIN;

@@ -29,6 +29,19 @@ public final class HuaJinChecks {
         hits(6, 8, 1, 0); // ordinary block may cover the rest, but does not count
         hits(6, 6, 1, 1);
         hits(6, 3, 2, 2);
+        hits(6, 4, 2, 1);
+        hits(6, 5, 1, 1);
+        HuaJinCounter refill = new HuaJinCounter();
+        for (int i = 0; i < 2; i++) {
+            refill.armDraw();
+            refill.gain(6);
+            refill.beginHit(6);
+            refill.spend(6);
+            check(refill.finishHit() == (i == 0), "depletion must not rearm draw");
+            check(refill.remaining() == 0, "no empty shield");
+        }
+        refill.nextTurn();
+        check(refill.previous() == 2, "depleted shield retained both successes");
         hits(9, 4, 3, 2);
         hits(12, 2, 7, 6);
         hits(0, 4, 2, 0);

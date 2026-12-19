@@ -60,9 +60,9 @@ public class YeLin extends CustomPlayer {
     public ArrayList<String> getStartingDeck() {
         ArrayList<String> retVal = new ArrayList<>();
         for (int i = 0; i < 5; i++) retVal.add(wocai.cards.Strike_YeLin.ID);
-        for (int i = 0; i < 5; i++) retVal.add("Defend_R");
+        for (int i = 0; i < 5; i++) retVal.add(wocai.cards.DefendYeLin.ID);
         retVal.add(wocai.cards.HuaJin.ID);
-        retVal.add(wocai.cards.BerserkerMode.ID);
+        retVal.add(wocai.cards.OpeningStrike.ID);
         return retVal;
     }
 
@@ -71,7 +71,7 @@ public class YeLin extends CustomPlayer {
     public ArrayList<String> getStartingRelics() {
         ArrayList<String> retVal = new ArrayList<>();
         // 关键：这里填的是你的专属遗物 ID！
-        retVal.add("wocai:YeLin_Relic");
+        retVal.add(wocai.relics.BorrowedImage.ID);
         return retVal;
     }
 

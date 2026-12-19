@@ -1,57 +1,37 @@
 package wocai.powers;
 
-import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
+import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.core.AbstractCreature;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.powers.DrawCardNextTurnPower;
 import wocai.block.HuaJinCounter;
 
 public class HuaJinPower extends TaijiPower {
     public static final String POWER_ID = "wocai:HuaJinPower";
-    private final HuaJinCounter counter = new HuaJinCounter();
+    private final HuaJinCounter counter;
 
-    public HuaJinPower(AbstractCreature player) {
+    public HuaJinPower(AbstractCreature player, HuaJinCounter counter) {
         owner = player;
         ID = POWER_ID;
+        this.counter = counter;
         name = CardCrawlGame.languagePack.getPowerStrings(ID).NAME;
         type = PowerType.BUFF;
-        loadTaiji("huajin");
-        counter.armDraw();
+        loadTaiji("huajin", -55f);
         updateDescription();
     }
 
-    @Override public void stackPower(int ignored) {
-        counter.armDraw();
+    public void refreshAfterLoss() {
         updateDescription();
-    }
-
-    public void gain(int gained) {
-        counter.gain(gained);
-        updateDescription();
-    }
-
-    public void spend(int lost) {
-        counter.spend(lost);
-        updateDescription();
-    }
-
-    public void beginHit(int damage) { counter.beginHit(damage); }
-
-    public void finishHit() {
-        if (counter.finishHit()) {
-            flash();
-            addToBot(new ApplyPowerAction(owner, owner, new DrawCardNextTurnPower(owner, 1), 1));
-        }
-        updateDescription();
-    }
-
-    @Override public void atStartOfTurn() {
-        counter.nextTurn();
-        if (counter.previous() > 0) {
-            addToBot(new ApplyPowerAction(owner, owner,
-                    new FaJinCountPower(owner, counter.previous()), counter.previous()));
-        }
-        updateDescription();
+        if (amount != 0) return;
+        // Do not mutate the powers list in a damage callback or clear a refilled shield.
+        addToTop(new RemoveSpecificPowerAction(owner, owner, this) {
+            @Override public void update() {
+                if (counter.remaining() > 0 || owner.getPower(POWER_ID) != HuaJinPower.this) {
+                    isDone = true;
+                    return;
+                }
+                super.update();
+            }
+        });
     }
 
     @Override public void updateDescription() {

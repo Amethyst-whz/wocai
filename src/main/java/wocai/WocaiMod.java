@@ -5,6 +5,7 @@ import basemod.interfaces.AddAudioSubscriber;
 import basemod.interfaces.EditKeywordsSubscriber;
 import basemod.interfaces.EditStringsSubscriber;
 import basemod.interfaces.PostInitializeSubscriber;
+import wocai.cards.YeLinRewards;
 import wocai.util.GeneralUtils;
 import wocai.util.KeywordInfo;
 import wocai.util.Sounds;
@@ -306,23 +307,26 @@ public class WocaiMod implements
         // 加上这一行：注册化劲！
         basemod.BaseMod.addCard(new wocai.cards.HuaJin());
         BaseMod.addCard(new wocai.cards.BerserkerMode());
-        BaseMod.addCard(new wocai.cards.NamelessBullet());
-        BaseMod.addCard(new wocai.cards.FlyingStone());
-        BaseMod.addCard(new wocai.cards.SleeveDarts());
-        BaseMod.addCard(new wocai.cards.HugPillow());
+        BaseMod.addCard(new wocai.cards.OpeningStrike());
+        BaseMod.addCard(new wocai.cards.DefendYeLin());
+        YeLinRewards.register(new wocai.cards.NamelessBullet());
+        YeLinRewards.register(new wocai.cards.FlyingStone());
+        YeLinRewards.register(new wocai.cards.SleeveDarts());
+        YeLinRewards.register(new wocai.cards.HugPillow());
         BaseMod.addCard(new wocai.cards.BeefStew());
-        BaseMod.addCard(new wocai.cards.BloodBluff());
-        BaseMod.addCard(new wocai.cards.RunawayMelon());
-        BaseMod.addCard(new wocai.cards.AmyCommission());
-        BaseMod.addCard(new wocai.cards.PentosStrike());
-        BaseMod.addCard(new wocai.cards.JustATip());
-        BaseMod.addCard(new wocai.cards.Backdoor());
+        YeLinRewards.register(new wocai.cards.BloodBluff());
+        YeLinRewards.register(new wocai.cards.RunawayMelon());
+        YeLinRewards.register(new wocai.cards.AmyCommission());
+        YeLinRewards.register(new wocai.cards.PentosStrike());
+        YeLinRewards.register(new wocai.cards.JustATip());
+        YeLinRewards.register(new wocai.cards.Backdoor());
     }
 
     @Override
     public void receiveEditRelics() {
         // 告诉游戏把这个遗物加进池子里（设为 SHARED 通用池，防止因为职业颜色问题报错）
         BaseMod.addRelic(new wocai.relics.BlackGoldCard(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.BorrowedImage(), basemod.helpers.RelicType.SHARED);
         basemod.BaseMod.addRelic(new wocai.relics.YeLin_Relic(), basemod.helpers.RelicType.SHARED);
     }
 }

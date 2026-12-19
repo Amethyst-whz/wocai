@@ -1,6 +1,7 @@
 package wocai.cards;
 
 import basemod.abstracts.CustomCard;
+import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.actions.utility.ScryAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -22,9 +23,7 @@ public class Backdoor extends CustomCard {
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        boolean playedShuSha = AbstractDungeon.actionManager.cardsPlayedThisTurn.stream()
-                .anyMatch(card -> card.hasTag(YeLinEnums.SHU_SHA));
-        addToBot(new BackdoorScry(magicNumber, playedShuSha));
+        addToBot(new BackdoorScry(magicNumber));
     }
 
     @Override public void upgrade() {
@@ -38,9 +37,8 @@ public class Backdoor extends CustomCard {
         private boolean started;
         private boolean draw;
 
-        BackdoorScry(int count, boolean playedShuSha) {
+        BackdoorScry(int count) {
             super(count);
-            draw = playedShuSha;
         }
 
         @Override public void update() {
@@ -51,7 +49,21 @@ public class Backdoor extends CustomCard {
             }
             super.update();
             started = true;
-            if (isDone && draw) addToTop(new DrawCardAction(AbstractDungeon.player, 1));
+            if (isDone && draw) addToTop(rewardDraw());
         }
+    }
+
+    // Use the vanilla follow-up so only this draw counts, including after a reshuffle.
+    // A failed draw (full hand, No Draw or empty piles) leaves drawnCards empty.
+    private static DrawCardAction rewardDraw() {
+        return new DrawCardAction(1, new AbstractGameAction() {
+            @Override public void update() {
+                isDone = true;
+                if (DrawCardAction.drawnCards.size() == 1
+                        && DrawCardAction.drawnCards.get(0).hasTag(YeLinEnums.SHU_SHA)) {
+                    addToTop(rewardDraw());
+                }
+            }
+        });
     }
 }

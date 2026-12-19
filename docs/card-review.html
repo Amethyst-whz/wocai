@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我才 · 叶麟卡牌文案校对</title>
+<style>
+:root{--fg:#182d32;--mint:#006555;--paper:#f7f6f2;--line:#d4ddd9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--fg);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1240px;margin:0 auto;padding:26px 24px 84px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:serif;margin:.25em 0}h1{font-size:clamp(26px,4vw,36px)}small,.tag{color:var(--mint);font-weight:600;letter-spacing:.09em}
+p{margin:6px 0 11px;color:#516264}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #bbc9c6;background:white;border-radius:6px;padding:7px 11px}
+button,select{cursor:pointer}button:hover{background:#eff7f4}button.active,#save{background:var(--mint);color:white;border-color:var(--mint)}
+#bar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;position:sticky;top:0;background:var(--paper);z-index:3;padding:12px 0;border-bottom:1px solid var(--line)}
+#bar input{flex:1;min-width:145px}details{margin:12px 0;padding:10px 16px;border:1px solid var(--line);background:#fff;border-radius:8px}summary{cursor:pointer;font-weight:600}
+#status{font-size:13px;color:#546864;margin:10px 0}textarea{display:block;width:100%;resize:vertical;min-height:70px;padding:8px;font-size:14px;line-height:1.55}
+label{display:block;font-weight:600}#general{margin-top:8px}article,.legend{display:grid;grid-template-columns:1fr 1.36fr 1.36fr 1.28fr;gap:20px;padding:16px}
+.legend{padding-block:9px;font-weight:600;background:#e5ece8;font-size:13px}
+article{border-bottom:1px solid var(--line);background:#fff;align-items:start}
+article.marked{box-shadow:inset 4px 0 #d18b37;background:#fffcf5}
+article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article div{overflow-wrap:anywhere;min-width:0}
+.text{white-space:pre-line}code{font:12px/1.4 monospace;color:#637373}
+.extra{grid-column:2/-1;color:#576f70;font-size:13px;margin-top:-10px}
+.raw{grid-column:2/-1;color:#66553f;background:#faf4e8;padding:6px 10px;border-radius:5px;font:13px/1.6 monospace}
+.raw[hidden]{display:none}.plus{color:var(--mint)}.draft .text{grid-column:2/4}.same{color:#6f807b;font-size:14px}
+#draftHint{color:#89541f}a{color:var(--mint)}#empty{padding:20px}
+@media(max-width:820px){main{padding:15px 10px 70px}.legend{display:none}article{grid-template-columns:1fr 1fr;gap:12px;padding:15px 10px}.meta,.note,.extra,.raw,.draft .text{grid-column:1/-1}.meta h2{display:inline;margin:0 .5em}.meta code{display:none}.text:before{content:attr(data-prefix);display:block;font-size:12px;color:#6b7976}.note textarea{min-height:52px}#bar{position:static}}
+@media print{#bar,button,details,.note,#status{display:none}article,.legend{grid-template-columns:1fr 1.4fr 1.4fr;break-inside:avoid;padding:6px}body{font-size:11px}main{padding:0}article h2{font-size:15px}}
+</style></head>
+<body>
+<main>
+<header><div><small>我才　 /　叶麟　 ·　文案校对</small><h1>卡牌原文与升级对照</h1></div><button id="save">导出修改意见 .md</button></header>
+<p>共 16 种已实装牌。下表展开了数值与换行，能量图标写作「1 点能量」。攻击数值取基础值，实战会受狂战士等效果影响。点击「原始文本」可核对游戏标记。</p>
+<details><summary>写通用规范，或查看容易混淆的效果</summary>
+<p>①「失去生命」绕过格挡。②「消耗」可能指这张牌自身，也可能指另一张手牌。③ 区分打出前、打出时和打出后，写清每回合的次数限制。④ 长句可以按动作先后拆行。</p>
+<label for="general">通用规范</label><textarea id="general" rows="3" placeholder="例如希望统一的动词、数字空格、断行和标点……"></textarea>
+</details>
+<details><summary>关键词 · 5 条</summary>
+<p><b>狂战士</b>　攻击增伤依次为 20%、35%、50%、75%、100%、110%、120%。最多 7 层。<br>2 层起免疫脆弱。3 层起还免疫虚弱，不能化劲。每超过 2 层一层，胜利时失去 1 点最大生命。</p>
+<p><b>化劲格挡</b>　优先消耗。仅凭化劲格挡完全挡住一段敌人攻击时，成功化劲一次。</p>
+<p><b>化劲</b>　狂战士模式达到 3 层时不能打出。</p>
+<p><b>发劲</b>　狂战士模式达到 2 层时不能打出（特殊情况除外）。</p>
+<p><b>命令</b>　直至下回合结束前，不完成命令无法正常出牌。</p></details>
+<div id="bar"><button id="live" class="active">已实装 16</button><button id="draft">草案与旧稿 84</button><input id="q" type="search" placeholder="搜牌名、角色、措辞或编号" aria-label="搜索"><select id="kind" aria-label="筛选"></select><button id="raw">原始文本</button><button id="marked">仅看批注</button></div>
+<p id="draftHint" hidden>这里汇总有明确牌名或效果的历史提案，括号内是升级值。部分牌已有替代方案，部分仅有机制方向。旧稿与现行规则冲突时以当前实装为准。</p>
+<div id="status" role="status"></div>
+<div class="legend" id="legend"></div><div id="cards"></div>
+<p>批注只用于校对，不会改动游戏。浏览器可能限制本地保存，离开前请导出修改意见。也可以直接在聊天里按 C01、C02 等编号告诉我改法。</p>
+</main><script>
+const live=[
+ {
+  "key": "C01",
+  "name": "打击",
+  "who": "叶麟",
+  "rarity": "初始 ×5",
+  "type": "攻击",
+  "cost": "1",
+  "id": "wocai:Strike_YeLin",
+  "desc": [
+   "造成 6 点伤害。",
+   "造成 9 点伤害。"
+  ],
+  "raw": "造成 !D! 点伤害。"
+ },
+ {
+  "key": "C02",
+  "name": "防御",
+  "who": "叶麟",
+  "rarity": "初始 ×5",
+  "type": "技能",
+  "cost": "1",
+  "id": "wocai:DefendYeLin",
+  "desc": [
+   "获得 5 点格挡。",
+   "获得 8 点格挡。"
+  ],
+  "raw": "获得 !B! 点 格挡 。"
+ },
+ {
+  "key": "C03",
+  "name": "化劲",
+  "who": "叶麟",
+  "rarity": "初始",
+  "type": "技能",
+  "cost": "1",
+  "id": "wocai:HuaJin",
+  "desc": [
+   "化劲\n获得 6 点化劲格挡。\n本回合首次成功化劲时，下回合额外抽 1 张牌。",
+   "化劲\n获得 9 点化劲格挡。\n本回合首次成功化劲时，下回合额外抽 1 张牌。"
+  ],
+  "raw": "wocai:化劲 NL 获得 !B! 点 wocai:化劲格挡 。 NL 本回合首次成功化劲时，下回合额外抽 1 张牌。",
+  "note": "狂战士模式达到 3 层时不能打出。仅完全由化劲格挡挡住的整段攻击才算成功。多张化劲每回合合计最多额外抽 1 张。"
+ },
+ {
+  "key": "C04",
+  "name": "先发制人",
+  "who": "叶麟",
+  "rarity": "初始",
+  "type": "攻击",
+  "cost": "1",
+  "id": "wocai:OpeningStrike",
+  "desc": [
+   "获得 1 层狂战士。\n造成 6 点伤害。",
+   "获得 1 层狂战士。\n造成 9 点伤害。"
+  ],
+  "raw": "获得 1 层 wocai:狂战士 。 NL 造成 !D! 点伤害。",
+  "note": "这里列基础值。牌面预览计入即将获得的新层数。从常态打出，无其他修正时为 7／10。"
+ },
+ {
+  "key": "C05",
+  "name": "狂战士模式",
+  "who": "叶麟",
+  "rarity": "遗物生成",
+  "type": "技能",
+  "cost": "1 → 0",
+  "id": "wocai:BerserkerMode",
+  "desc": [
+   "保留。\n获得 1 层狂战士。\n消耗。",
+   "保留。\n获得 1 层狂战士。\n消耗。"
+  ],
+  "raw": "保留 。 NL 获得 1 层 wocai:狂战士 。 NL 消耗 。",
+  "note": "借相之法在战斗开始时给 1 张，本场用掉不再补发。"
+ },
+ {
+  "key": "C06",
+  "name": "飞石脱手",
+  "who": "舒莎",
+  "rarity": "普通",
+  "type": "攻击",
+  "cost": "0",
+  "id": "wocai:FlyingStone",
+  "desc": [
+   "造成 3 点伤害。\n若目标意图攻击，本回合使其失去 1 点力量。",
+   "造成 5 点伤害。\n若目标意图攻击，本回合使其失去 2 点力量。"
+  ],
+  "raw": "造成 !D! 点伤害。 NL 若目标意图攻击，本回合使其失去 !M! 点 力量 。",
+  "note": "按攻击意图判定，扣力量只持续本回合。"
+ },
+ {
+  "key": "C07",
+  "name": "袖中飞镖",
+  "who": "舒莎",
+  "rarity": "普通",
+  "type": "攻击",
+  "cost": "1",
+  "id": "wocai:SleeveDarts",
+  "desc": [
+   "对所有敌人造成 8 点伤害。",
+   "对所有敌人造成 11 点伤害。"
+  ],
+  "raw": "对所有敌人造成 !D! 点伤害。"
+ },
+ {
+  "key": "C08",
+  "name": "抱枕？！",
+  "who": "舒莎",
+  "rarity": "罕见",
+  "type": "技能",
+  "cost": "2 → 1",
+  "id": "wocai:HugPillow",
+  "desc": [
+   "获得 8 点格挡。\n移除所有负面效果。\n消耗。",
+   "获得 8 点格挡。\n移除所有负面效果。\n消耗。"
+  ],
+  "raw": "获得 !B! 点 格挡 。 NL 移除所有负面效果。 NL 消耗 。",
+  "note": "先获得格挡，再解除负面效果。脆弱会影响本次格挡。"
+ },
+ {
+  "key": "C09",
+  "name": "无名的子弹",
+  "who": "舒莎",
+  "rarity": "稀有",
+  "type": "能力",
+  "cost": "1 → 0",
+  "id": "wocai:NamelessBullet",
+  "desc": [
+   "阻止下一次致命伤害，对攻击者造成 40 点伤害。\n若无攻击者，改为命中随机敌人。",
+   "阻止下一次致命伤害，对攻击者造成 50 点伤害。\n若无攻击者，改为命中随机敌人。"
+  ],
+  "raw": "阻止下一次致命伤害，对攻击者造成 !M! 点伤害。 NL 若无攻击者，改为命中随机敌人。",
+  "note": "每次拦一段致命伤害。没有存活的攻击者时随机反击，属于固定伤害。"
+ },
+ {
+  "key": "C10",
+  "name": "土豆炖牛肉",
+  "who": "舒莎",
+  "rarity": "事件 · 无色",
+  "type": "技能",
+  "cost": "1",
+  "id": "wocai:BeefStew",
+  "desc": [
+   "回复 2 点生命。\n获得 2 点最大生命。\n消耗。",
+   "回复 4 点生命。\n获得 2 点最大生命。\n消耗。"
+  ],
+  "raw": "回复 !M! 点生命。 NL 获得 2 点最大生命。 NL 消耗 。",
+  "note": "班长留的那一碗。先治疗，再提高上限。提高上限还会带来等量治疗。"
+ },
+ {
+  "key": "C11",
+  "name": "吐血给你们看",
+  "who": "庄妮",
+  "rarity": "罕见",
+  "type": "技能",
+  "cost": "0",
+  "id": "wocai:BloodBluff",
+  "desc": [
+   "失去 2 点生命。\n给予所有敌人 1 层虚弱。\n消耗。",
+   "失去 2 点生命。\n给予所有敌人 2 层虚弱。\n消耗。"
+  ],
+  "raw": "失去 2 点生命。 NL 给予所有敌人 !M! 层 虚弱 。 NL 消耗 。",
+  "note": "失去生命绕过格挡。"
+ },
+ {
+  "key": "C12",
+  "name": "西瓜别跑",
+  "who": "庄妮",
+  "rarity": "普通",
+  "type": "攻击",
+  "cost": "1",
+  "id": "wocai:RunawayMelon",
+  "desc": [
+   "消耗 1 张手牌。\n对敌人造成 14 点伤害。",
+   "消耗 1 张手牌。\n对敌人造成 18 点伤害。"
+  ],
+  "raw": "消耗 1 张手牌。 NL 对敌人造成 !D! 点伤害。",
+  "note": "消耗另一张手牌。没有其他手牌时仍可造成伤害。"
+ },
+ {
+  "key": "C13",
+  "name": "后门",
+  "who": "庄妮",
+  "rarity": "罕见",
+  "type": "技能",
+  "cost": "0",
+  "id": "wocai:Backdoor",
+  "desc": [
+   "预见 3。\n若以此法弃掉状态牌或诅咒牌，抽 1 张牌。若抽到舒莎牌，则不计数。",
+   "预见 5。\n若以此法弃掉状态牌或诅咒牌，抽 1 张牌。若抽到舒莎牌，则不计数。"
+  ],
+  "raw": "预见 !M! 。 NL 若以此法弃掉 状态牌 或 诅咒牌 ，抽 1 张牌。若抽到舒莎牌，则不计数。",
+  "note": "预见弃掉多张状态或诅咒仍只触发一次。舒莎牌入手后继续抽，直到抽到第一张非舒莎牌或不能再抽。"
+ },
+ {
+  "key": "C14",
+  "name": "艾米的委托",
+  "who": "艾米",
+  "rarity": "罕见",
+  "type": "技能",
+  "cost": "0",
+  "id": "wocai:AmyCommission",
+  "desc": [
+   "获得 4 点格挡。\n本回合此前每打出 1 张技能牌，获得 5 金币，最多 15 金币。\n消耗。",
+   "获得 7 点格挡。\n本回合此前每打出 1 张技能牌，获得 5 金币，最多 15 金币。\n消耗。"
+  ],
+  "raw": "获得 !B! 点 格挡 。 NL 本回合此前每打出 1 张 技能牌 ，获得 5 金币，最多 15 金币。 NL 消耗 。",
+  "note": "只统计此前打出的技能，不计这张牌。"
+ },
+ {
+  "key": "C15",
+  "name": "彭透斯，动手！",
+  "who": "艾米 · 彭透斯",
+  "rarity": "罕见",
+  "type": "攻击",
+  "cost": "1",
+  "id": "wocai:PentosStrike",
+  "desc": [
+   "对所有敌人造成 14 点伤害。\n命令：打出两张技能牌。",
+   "对所有敌人造成 18 点伤害。\n命令：打出两张技能牌。"
+  ],
+  "raw": "对所有敌人造成 !D! 点伤害。 NL wocai:命令 ：打出两张 技能牌 。",
+  "note": "只限制主动出牌。完成两张技能后立即解除，最迟在下回合结束时解除。自动打出的牌不占次数。"
+ },
+ {
+  "key": "C16",
+  "name": "这是小费！",
+  "who": "艾米",
+  "rarity": "普通",
+  "type": "技能",
+  "cost": "0",
+  "id": "wocai:JustATip",
+  "desc": [
+   "抽 1 张牌。\n若打出时能量为 0，获得 1 点能量。\n消耗。",
+   "抽 2 张牌。\n若打出时能量为 0，获得 1 点能量。\n消耗。"
+  ],
+  "raw": "抽 !M! 张牌。 NL 若打出时能量为 0，获得 [R] 。 NL 消耗 。",
+  "note": "以打出时的能量为准。"
+ }
+],drafts=[
+ {
+  "key": "D01",
+  "who": "叶麟",
+  "name": "一拳顿悟",
+  "t": "1 费打 9（12）。若上回合化劲成功，额外加 6，合成一击。曾考虑将一张打击转为此牌。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D02",
+  "who": "叶麟",
+  "name": "发劲",
+  "t": "旧案 1 费打 9，上回合化劲成功再打 6。也讨论过打 10 再打 8。与一拳顿悟是同一条思路。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D03",
+  "who": "叶麟",
+  "name": "腰马合一",
+  "t": "0 费。本回合下一张攻击发劲 5（8）。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D04",
+  "who": "叶麟",
+  "name": "卸力",
+  "t": "0 费。获得 3（5）点化劲格挡。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D05",
+  "who": "叶麟",
+  "name": "以柔克刚",
+  "t": "2 费。获得 15（19）点化劲格挡。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D06",
+  "who": "叶麟",
+  "name": "借力打力",
+  "t": "1 费能力。每次化劲成功，反击 3（4）。另一版改为下回合首次攻击发劲 3（4），按次数累计。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D07",
+  "who": "叶麟",
+  "name": "四两拨千斤",
+  "t": "1 费获得 7（10）点化劲格挡。本回合成功化劲至少两次，下回合获得 1 点能量。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D08",
+  "who": "叶麟",
+  "name": "听劲",
+  "t": "每回合首次化劲成功时过牌，数值待定。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D09",
+  "who": "叶麟",
+  "name": "阴阳相济",
+  "t": "每回合首次化劲成功时获得力量，数值待定。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D10",
+  "who": "叶麟",
+  "name": "连环发劲",
+  "t": "基础打 4，每次成功化劲追加一段，暂限额外 3 段。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D11",
+  "who": "叶麟",
+  "name": "浸透劲",
+  "t": "发劲条件满足时附加易伤。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D12",
+  "who": "叶麟",
+  "name": "融会贯通",
+  "t": "每回合将一部分普通格挡转为化劲格挡。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D13",
+  "who": "叶麟",
+  "name": "痛苦是我的友人",
+  "t": "旧案 0 费。失去 2 点生命，进入二层。消耗。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D14",
+  "who": "叶麟",
+  "name": "愤怒是我的双翼",
+  "t": "旧案 1 费打 8（11），每层狂战士额外打 4。另一版 0 费，处于狂战士时抽 2（3），消耗。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D15",
+  "who": "叶麟",
+  "name": "不顾一切",
+  "t": "旧案 1 费打 12（16）。二层时再打一次，否则失去 3 点生命。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D16",
+  "who": "叶麟",
+  "name": "不顾死活",
+  "t": "旧案 1 费，升层、失去 2 点生命，打 5（6）三次。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D17",
+  "who": "叶麟",
+  "name": "痛下杀手",
+  "t": "旧案 2 费，升层并打 18（24）。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D18",
+  "who": "叶麟",
+  "name": "大开杀戒",
+  "t": "2 费群攻，基础 10（14），每层狂战士额外加 2。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D19",
+  "who": "舒莎",
+  "name": "现在清醒点了吗？",
+  "t": "普通技能候选。0 费保留、消耗。降低 1（2）层狂战士。若因此退出，下回合虚弱 1。早期也试算过直接退出并给格挡的版本。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D20",
+  "who": "小芹",
+  "name": "四十五秒",
+  "t": "击杀后追击另一名敌人。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D21",
+  "who": "小芹",
+  "name": "前后夹击",
+  "t": "小芹技能后打叶麟攻击，追加追击。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D22",
+  "who": "小芹",
+  "name": "制造空当",
+  "t": "先削弱敌人，下一张攻击补伤。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D23",
+  "who": "小芹",
+  "name": "陪练",
+  "t": "增强下一张化劲，具体数值未定。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D24",
+  "who": "艾米",
+  "name": "以妹妹之名",
+  "t": "1 费能力。每回合第一次连出两张攻击时获得 1 点本回合力量和 4 点格挡。曾以「艾米的胖次」讨论。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D25",
+  "who": "艾米",
+  "name": "我只是怕打雷！",
+  "t": "特殊技能，1 费获得 7（10）点格挡。若本场战斗中失去过生命，抽 1 张牌。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D26",
+  "who": "艾米",
+  "name": "怎么连队友也挡？！",
+  "t": "特殊技能，0 费获得 12（16）点格挡，本回合不能再打出攻击牌。消耗。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D27",
+  "who": "庄妮",
+  "name": "断刃",
+  "t": "1 费打 10（13），将 1 张碎刃加入手牌。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D28",
+  "who": "庄妮",
+  "name": "碎刃",
+  "t": "由断刃生成。0 费打 5，一次性。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D29",
+  "who": "庄妮",
+  "name": "爱情魔药",
+  "t": "0 费技能。抽 2（3）张。在本回合打出另一张技能前不能打出攻击。消耗。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D30",
+  "who": "庄妮",
+  "name": "黑天使",
+  "t": "1 费技能。本回合获得 5（7）力量，下回合失去 1 能量。消耗。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D31",
+  "who": "庄妮",
+  "name": "后门 · 改版",
+  "t": "预见 3（5），可选一张舒莎牌加入手牌。若以此法弃掉状态牌或诅咒牌，抽 1 张。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D32",
+  "who": "舒莎",
+  "name": "以猫为界",
+  "t": "1 费技能。位置版获得 6（9）格挡，邻牌中有叶麟牌再得 3 盾，有舒莎牌抽 1。牌序版获得 7（10）格挡，若上张是叶麟牌，本回合下张舒莎牌触发抽 2。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D33",
+  "who": "舒莎",
+  "name": "袖中双镖",
+  "t": "1 费对目标打 4（5）两次。若其意图攻击，给予 1 层虚弱。另有打 5（7）两次的版本。已由群攻袖中飞镖取代。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D34",
+  "who": "舒莎",
+  "name": "两菜一汤",
+  "t": "1 费回复 3（5）点生命，消耗。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D35",
+  "who": "叶麟",
+  "name": "错身",
+  "t": "1 费打 7（10）。若本回合已打出过技能，获得 4 点格挡。",
+  "src": "对话草案"
+ },
+ {
+  "key": "D36",
+  "who": "叶麟",
+  "name": "上勾拳",
+  "t": "1 费打 9（12）。",
+  "src": "交手取材 · 34《江桥下的战斗》"
+ },
+ {
+  "key": "D37",
+  "who": "叶麟",
+  "name": "顺水推舟",
+  "t": "1 费获得 5（8）点化劲格挡。本回合首次化劲成功时，令攻击者获得 1 层虚弱。",
+  "src": "交手取材 · 145《实验对象》、146《斗牛士》"
+ },
+ {
+  "key": "D38",
+  "who": "叶麟",
+  "name": "反手夺械",
+  "t": "1 费获得 6（9）点普通格挡，目标本回合失去 2 点力量。",
+  "src": "交手取材 · 168《死巷》、169《怒火》"
+ },
+ {
+  "key": "D39",
+  "who": "叶麟",
+  "name": "卖个破绽",
+  "t": "0 费失去 2 点生命，造成 9（12）点伤害。",
+  "src": "交手取材 · 168《死巷》、169《怒火》"
+ },
+ {
+  "key": "D40",
+  "who": "叶麟",
+  "name": "硬碰硬",
+  "t": "2 费打 15（20），若目标意图攻击，再打 5。",
+  "src": "交手取材 · 336《为了正义》、337《惨胜》"
+ },
+ {
+  "key": "D41",
+  "who": "叶麟",
+  "name": "祸水东引",
+  "t": "1 费获得 7（10）点格挡。若有其他敌人，对另一名随机敌人造成等量伤害。",
+  "src": "交手取材 · 508《邪派高手》、509《战友阵亡》"
+ },
+ {
+  "key": "D42",
+  "who": "叶麟",
+  "name": "三段发劲（农夫三拳）",
+  "t": "2 费打 5（6）×3。若上回合化劲成功过，每段再加 1。",
+  "src": "交手取材 · 902《农夫三拳》"
+ },
+ {
+  "key": "D43",
+  "who": "叶麟",
+  "name": "膝撞",
+  "t": "1 费打 8（11），若自己有负面效果再打 4。",
+  "src": "交手取材 · 947《一个也不放过》至 950《怒意释放》"
+ },
+ {
+  "key": "D44",
+  "who": "叶麟",
+  "name": "怒意释放",
+  "t": "2 费打 18（24），狂战士模式下可选择额外失去 4 点生命再打 10，消耗。后续版曾提议强行发劲 12，先失去 4 点生命。与三层禁发劲规则的关系未定。",
+  "src": "交手取材 · 947《一个也不放过》至 950《怒意释放》"
+ },
+ {
+  "key": "D45",
+  "who": "叶麟",
+  "name": "殃及池鱼",
+  "t": "1 费能力。每回合首次化劲成功时，对攻击者以外的所有敌人造成 6（9）点伤害。若只有一个敌人，改为对它造成一半伤害。",
+  "src": "交手取材 · 1037《首战太极拳》、1038《宇宙第一》"
+ },
+ {
+  "key": "D46",
+  "who": "小芹",
+  "name": "日记侠",
+  "t": "2 费对目标打 12（16），对其余敌人各打 6（8）。",
+  "src": "交手取材 · 1138《舒哲遇险》"
+ },
+ {
+  "key": "D47",
+  "who": "叶麟",
+  "name": "肩撞",
+  "t": "2 费打 16（21）。",
+  "src": "交手取材 · 1355《生与死的证明》、1356《挡我者死》"
+ },
+ {
+  "key": "D48",
+  "who": "叶麟",
+  "name": "断骨飞踢",
+  "t": "2 费打 13（17），给予 2 层易伤。",
+  "src": "交手取材 · 1355《生与死的证明》、1356《挡我者死》"
+ },
+ {
+  "key": "D49",
+  "who": "叶麟",
+  "name": "再往上爬",
+  "t": "2 费获得 11（15）点格挡，下一回合获得 1 点能量。",
+  "src": "交手取材 · 1358《意料不到的危险》"
+ },
+ {
+  "key": "D50",
+  "who": "小芹",
+  "name": "并肩",
+  "t": "1 费技能。获得 7（10）点格挡。若本回合已打出攻击牌，对选定敌人造成 5 点伤害。首测改为攻击牌的备选方案需同步重测艾米与维尼。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D51",
+  "who": "小芹",
+  "name": "分筋错骨手",
+  "t": "1 费攻击。造成 7（10）点伤害，给予 1 层虚弱。若目标已有虚弱，改为本回合使其再失去 2 点力量。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D52",
+  "who": "舒莎",
+  "name": "短粉笔",
+  "t": "0 费攻击。对选定敌人造成 4（6）点伤害。若目标有攻击意图，使其本回合失去 1 点力量。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D53",
+  "who": "舒莎",
+  "name": "黑板擦",
+  "t": "1 费攻击。造成 9（12）点伤害。目标有虚弱时额外造成 4 点伤害。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D54",
+  "who": "艾米",
+  "name": "两人上单",
+  "t": "1 费攻击。造成 8（11）点伤害。紧邻上张也是攻击牌时再造成 4 点伤害。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D55",
+  "who": "艾米",
+  "name": "照我说的做",
+  "t": "0 费技能。抽 1 张牌。若下一张打出的是攻击牌，该攻击对首个目标额外造成 4（7）点伤害一次，限本回合。消耗。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D56",
+  "who": "熊瑶月",
+  "name": "快攻",
+  "t": "1 费攻击。造成 9（12）点伤害。替代上一版直拳，不同时进池。纯数值，靠维尼标签参与配合。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D57",
+  "who": "熊瑶月",
+  "name": "折返跑",
+  "t": "1 费攻击。造成 8（11）点伤害。紧邻上张为技能牌时抽 1 张。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D58",
+  "who": "庄妮",
+  "name": "没得商量",
+  "t": "1 费攻击。造成 16（20）点伤害。本回合无法再打出技能牌。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D59",
+  "who": "庄妮",
+  "name": "替你补位",
+  "t": "1 费技能。获得 6（9）点格挡。若本回合已经失去过生命，再获得 8 点格挡。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D60",
+  "who": "宫彩彩",
+  "name": "杀人小夜曲",
+  "t": "1 费技能。所有敌人本回合失去 3（4）点力量。自己本回合失去 2 点力量。消耗。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D61",
+  "who": "宫彩彩",
+  "name": "再来一段",
+  "t": "1 费攻击。对所有敌人造成 7（10）点伤害。将 1 张晕眩放入弃牌堆。",
+  "src": "伙伴旧稿 0.3"
+ },
+ {
+  "key": "D62",
+  "who": "小芹",
+  "name": "拉钩",
+  "t": "1 费技能。获得 6（9）点格挡。选择手中 1 张牌，本回合保留它。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D63",
+  "who": "小芹",
+  "name": "替你接住",
+  "t": "1 费技能。获得 7（10）点格挡。若上张是攻击牌，下一次受到的攻击伤害减少 4 点，限本回合。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D64",
+  "who": "舒莎",
+  "name": "清点人数",
+  "t": "0 费技能。预见 2（3），抽 1 张牌。消耗。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D65",
+  "who": "舒莎",
+  "name": "少了一张",
+  "t": "1 费技能。获得 7（10）点格挡。可将弃牌堆中 1 张牌放到抽牌堆顶。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D66",
+  "who": "艾米",
+  "name": "我守中路",
+  "t": "1 费技能。获得 8（11）点格挡。若上张也是技能牌，抽 1 张牌。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D67",
+  "who": "熊瑶月",
+  "name": "分球",
+  "t": "1 费攻击。造成 8（11）点伤害。若上张是技能牌，抽 1 张牌。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D68",
+  "who": "熊瑶月",
+  "name": "回防",
+  "t": "1 费技能。获得 8（11）点格挡。若上张是攻击牌，再获得 3 点格挡。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D69",
+  "who": "庄妮",
+  "name": "补位",
+  "t": "1 费技能。获得 7（10）点格挡。若手中没有其他技能牌，再获得 5 点格挡。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D70",
+  "who": "宫彩彩",
+  "name": "第九颗行星",
+  "t": "1 费技能。获得 7（10）点格挡。手中 1 张基础牌本回合费用变为 0。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D71",
+  "who": "宫彩彩",
+  "name": "别落下它",
+  "t": "0 费技能。从弃牌堆将 1 张基础牌拿回手中。消耗。升级后该基础牌本回合费用变为 0。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D72",
+  "who": "小茵",
+  "name": "未读消息",
+  "t": "0 费技能。查看抽牌堆顶 2（3）张牌的顺序。抽 1 张牌。消耗。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D73",
+  "who": "小茵",
+  "name": "因果猜想",
+  "t": "1 费攻击。造成 8（11）点伤害。猜测牌堆顶是攻击或技能，揭示后猜对再造成 5 点伤害。",
+  "src": "伙伴旧稿 0.2"
+ },
+ {
+  "key": "D74",
+  "who": "熊瑶月",
+  "name": "合作愉快",
+  "t": "1 费攻击。造成 8（11）点伤害。若本回合上一张牌是技能牌，再造成 5 点伤害。",
+  "src": "艾米与队友旧稿"
+ },
+ {
+  "key": "D75",
+  "who": "熊瑶月",
+  "name": "传球",
+  "t": "1 费技能。获得 6（9）点格挡。若本回合上一张牌是攻击牌，获得 1 点能量。",
+  "src": "艾米与队友旧稿"
+ },
+ {
+  "key": "D76",
+  "who": "彭透斯",
+  "name": "黑色火车头",
+  "t": "2 费攻击。造成 17（23）点伤害。",
+  "src": "艾米与队友旧稿"
+ },
+ {
+  "key": "D77",
+  "who": "基础数值",
+  "name": "直拳",
+  "t": "1 费。造成 9（12）点伤害。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D78",
+  "who": "基础数值",
+  "name": "踏步重拳",
+  "t": "2 费。造成 19（24）点伤害。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D79",
+  "who": "基础数值",
+  "name": "飞身撞击",
+  "t": "3 费。造成 30（38）点伤害。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D80",
+  "who": "基础数值",
+  "name": "弹指",
+  "t": "0 费。造成 4（6）点伤害。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D81",
+  "who": "基础数值",
+  "name": "抱架",
+  "t": "1 费。获得 9（12）点格挡。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D82",
+  "who": "基础数值",
+  "name": "扎马步",
+  "t": "2 费。获得 11（15）点格挡。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D83",
+  "who": "基础数值",
+  "name": "双臂封挡",
+  "t": "2 费。获得 17（22）点格挡。",
+  "src": "数值对照 0.2"
+ },
+ {
+  "key": "D84",
+  "who": "基础数值",
+  "name": "侧身",
+  "t": "0 费。获得 3（5）点格挡。",
+  "src": "数值对照 0.2"
+ }
+];
+const el=id=>document.getElementById(id);
+const items=live.concat(drafts), storeKey='wocai-card-comments-1';
+let comments={},showDraft=false,showRaw=false,onlyComments=false,localOK=true;
+try{comments=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}}catch{localOK=false}
+el('general').value=comments.general||'';
+function update(){
+ const count=items.filter(c=>comments[c.key]).length;
+ el('status').textContent='当前显示 '+el('cards').querySelectorAll('article').length+' 条　·　共批注 '+count+' 条　·　'+(localOK?'可在当前浏览器暂存，建议导出备份':'暂存不可用，请导出后再关闭');
+}
+function edit(key,value){
+ comments[key]=value.trim();
+ try{localStorage.setItem(storeKey,JSON.stringify(comments));localOK=true}catch{localOK=false}
+ update();
+}
+el('general').oninput=e=>edit('general',e.target.value);
+function tag(parent,kind,cls,value){
+ const node=document.createElement(kind);node.className=cls;node.textContent=value||'';parent.append(node);return node;
+}
+function switchTo(d){
+ showDraft=d;
+ el('draftHint').hidden=!d;el('raw').hidden=d;
+ el('live').classList.toggle('active',!d);el('draft').classList.toggle('active',d);
+ el('kind').replaceChildren();el('q').value='';
+ const values=d?[...new Set(drafts.map(c=>c.who))]:['初始','遗物生成','普通','罕见','稀有','事件','攻击','技能','能力','叶麟','舒莎','庄妮','艾米'];
+ for(const k of ['',...values])el('kind').add(new Option(k||'全部',k));
+ draw();
+}
+function draw(){
+ const q=el('q').value.trim().toLowerCase(),filter=el('kind').value;
+ const target=el('cards');target.replaceChildren();
+ el('legend').replaceChildren();
+ for(const title of (showDraft?['提案','旧稿效果','','你的批注']:['牌名与费用','升级前','升级后','你的批注']))tag(el('legend'),'div','',title);
+ for(const c of (showDraft?drafts:live)){
+   if(onlyComments&&!comments[c.key])continue;
+   if(filter&&![c.who,c.rarity,c.type].some(val=>val&&val.includes(filter)))continue;
+   if(q&&!Object.values(c).join(' ').toLowerCase().includes(q))continue;
+   const row=tag(target,'article',showDraft?'draft':'');row.id=c.key;
+   row.classList.toggle('marked',!!comments[c.key]);
+   const meta=tag(row,'div','meta');
+   tag(meta,'small','',c.key+'　'+c.who);
+   tag(meta,'h2','',c.name);
+   tag(meta,'div','',showDraft?c.src:c.cost+' 费 · '+c.type+' · '+c.rarity);
+   if(!showDraft)tag(meta,'code','',c.id);
+   const main=tag(row,'div','text',showDraft?c.t:c.desc[0]);main.dataset.prefix=showDraft?'提案':'升级前';
+   if(!showDraft){
+     const equal=c.desc[0]===c.desc[1];
+     const plus=tag(row,'div',equal?'text same':'text plus',equal?'效果不变，仅费用降低。':c.desc[1]);
+     plus.dataset.prefix='升级后';
+   }
+   const note=tag(row,'div','note');const box=tag(note,'textarea','');
+   box.placeholder='新文案或修改要求';box.value=comments[c.key]||'';box.rows=3;
+   box.setAttribute('aria-label',c.key+' '+c.name+'的修改意见');
+   box.oninput=()=>{edit(c.key,box.value);row.classList.toggle('marked',!!box.value.trim())};
+   if(c.note)tag(row,'div','extra','规则说明　'+c.note);
+   if(c.raw&&showRaw)tag(row,'div','raw',c.raw);
+ }
+ if(!target.childElementCount)tag(target,'p','','没有符合条件的条目。');
+ update();
+}
+el('q').oninput=draw;el('kind').onchange=draw;
+el('live').onclick=()=>switchTo(false);el('draft').onclick=()=>switchTo(true);
+el('raw').onclick=()=>{showRaw=!showRaw;el('raw').classList.toggle('active',showRaw);draw()};
+el('marked').onclick=()=>{onlyComments=!onlyComments;el('marked').classList.toggle('active',onlyComments);draw()};
+el('save').onclick=()=>{
+ const lines=['# 我才 · 卡牌文案校对','',comments.general||'',''];
+ for(const c of items)if(comments[c.key])lines.push('## '+c.key+' '+c.name+(c.id?'　'+c.id:'（草案）'),'',c.t||c.cost+' 费　'+c.type+'　'+c.rarity+'\n\n'+c.desc.join('\n\n升级后\n\n'),'','### 修改意见','',comments[c.key],'');
+ const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='我才-卡牌文案修改意见.md';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+switchTo(false);
+</script></body></html>

@@ -5,7 +5,7 @@
   },
   "wocai:PentosStrike": {
     "NAME": "彭透斯，动手！",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL 接下来主动打出的 2 张牌必须是 技能牌 。最迟在你的下回合结束时解除。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:命令 ：打出两张 技能牌 。"
   },
   "wocai:JustATip": {
     "NAME": "这是小费！",
@@ -17,11 +17,11 @@
   },
   "wocai:RunawayMelon": {
     "NAME": "西瓜别跑",
-    "DESCRIPTION": "消耗 1 张手牌。 NL 有 50% 的概率对自己造成 1 点伤害。 NL 对敌人造成 !D! 点伤害。"
+    "DESCRIPTION": "消耗 1 张手牌。 NL 对敌人造成 !D! 点伤害。"
   },
   "wocai:Backdoor": {
     "NAME": "后门",
-    "DESCRIPTION": "预见 !M! 。 NL 若以此法弃掉 状态牌 或 诅咒牌 ，或本回合打出过舒莎牌，抽 1 张牌。"
+    "DESCRIPTION": "预见 !M! 。 NL 若以此法弃掉 状态牌 或 诅咒牌 ，抽 1 张牌。若抽到舒莎牌，则不计数。"
   },
   "wocai:SleeveDarts": {
     "NAME": "袖中飞镖",
@@ -44,15 +44,24 @@
     "DESCRIPTION": "造成 !D! 点伤害。 NL 若目标意图攻击，本回合使其失去 !M! 点 力量 。"
   },
   "wocai:Strike_YeLin": {
-    "NAME": "叶麟打击",
+    "NAME": "打击",
     "DESCRIPTION": "造成 !D! 点伤害。"
   },
   "wocai:HuaJin": {
     "NAME": "化劲",
-    "DESCRIPTION": "获得 !B! 点 wocai:化劲格挡 。 NL 本回合首次成功化劲时，下回合额外抽 1 张牌。"
+    "DESCRIPTION": "wocai:化劲 NL 获得 !B! 点 wocai:化劲格挡 。 NL 本回合首次成功化劲时，下回合额外抽 1 张牌。",
+    "EXTENDED_DESCRIPTION": ["狂战士达到 3 层，无法化劲。"]
   },
   "wocai:BerserkerMode": {
     "NAME": "狂战士模式",
-    "DESCRIPTION": "移除并免疫 虚弱 、 易伤 和 脆弱 。 NL 你的回合结束时获得 1 点 力量 。 NL 战斗结束时失去 !M! 点最大生命。"
+    "DESCRIPTION": "保留 。 NL 获得 1 层 wocai:狂战士 。 NL 消耗 。"
+  },
+  "wocai:OpeningStrike": {
+    "NAME": "先发制人",
+    "DESCRIPTION": "获得 1 层 wocai:狂战士 。 NL 造成 !D! 点伤害。"
+  },
+  "wocai:DefendYeLin": {
+    "NAME": "防御",
+    "DESCRIPTION": "获得 !B! 点 格挡 。"
   }
 }

@@ -7,7 +7,6 @@ import com.megacrit.cardcrawl.actions.common.ExhaustAction;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
@@ -25,11 +24,6 @@ public class RunawayMelon extends CustomCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         addToBot(new ExhaustAction(1, false));
-        // Resolve the blockable mishap before the hit, even if the hit ends combat.
-        if (AbstractDungeon.cardRandomRng.randomBoolean()) {
-            addToBot(new DamageAction(player, new DamageInfo(player, 1, DamageInfo.DamageType.THORNS),
-                    AttackEffect.BLUNT_LIGHT));
-        }
         addToBot(new DamageAction(target, new DamageInfo(player, damage, damageTypeForTurn),
                 AttackEffect.BLUNT_HEAVY));
     }

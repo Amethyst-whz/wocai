@@ -1,10 +1,42 @@
 [
   {
+    "ID": "berserker",
+    "PROPER_NAME": "狂战士",
+    "NAMES": [
+      "狂战士"
+    ],
+    "DESCRIPTION": "攻击增伤依次为 20%、35%、50%、75%、100%、110%、120%。最多 7 层。 NL 2 层起免疫脆弱。3 层起还免疫虚弱，不能化劲。每超过 2 层一层，胜利时失去 1 点最大生命。"
+  },
+  {
     "ID": "huajin",
     "PROPER_NAME": "化劲格挡",
     "NAMES": [
       "化劲格挡"
     ],
     "DESCRIPTION": "优先消耗。仅凭化劲格挡完全挡住一段敌人攻击时，成功化劲一次。"
+  },
+  {
+    "ID": "deflect",
+    "PROPER_NAME": "化劲",
+    "NAMES": [
+      "化劲"
+    ],
+    "DESCRIPTION": "狂战士模式达到 3 层时不能打出。"
+  },
+  {
+    "ID": "fajin",
+    "PROPER_NAME": "发劲",
+    "NAMES": [
+      "发劲"
+    ],
+    "DESCRIPTION": "狂战士模式达到 2 层时不能打出（特殊情况除外）。"
+  },
+  {
+    "ID": "command",
+    "PROPER_NAME": "命令",
+    "NAMES": [
+      "命令"
+    ],
+    "DESCRIPTION": "直至下回合结束前，不完成命令无法正常出牌。"
   }
 ]
