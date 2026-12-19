@@ -54,7 +54,18 @@ public final class HuaJinCounter {
         return Math.min(requested, Math.max(0, totalBlock - marked));
     }
 
-    public static int payment(int balance, int cost) {
-        return cost > 0 && balance >= cost ? cost : 0;
+    public static int payment(int balance, int limit) {
+        return Math.max(0, Math.min(balance, limit));
+    }
+
+    /** Round the bonus once, before applying Strength and per-target modifiers. */
+    public static int releaseBonus(int balance, int limit, int maximum) {
+        if (limit <= 0) return 0;
+        return Math.round((float) maximum * payment(balance, limit) / limit);
+    }
+
+    /** Cycle extra points through the three punches, left-right-left. */
+    public static int punchBonus(int bonus, int index) {
+        return bonus / 3 + (index < bonus % 3 ? 1 : 0);
     }
 }

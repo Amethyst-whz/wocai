@@ -20,12 +20,12 @@ dialog{border:1px solid #acbcb4;border-radius:12px;width:min(540px,94vw)}dialog:
 </style>
 <main>
 <header><strong>我才　/　第一轮选牌存档　·　25 张已实装</strong><h1>叶麟与小芹的 25 张候选牌</h1>
-<p>18 张叶麟牌，7 张小芹牌。全部加入常规奖励池。括号内为升级值，左上角为能量，右上角金色太极为强化效果所需的发劲。</p>
+<p>18 张叶麟牌，7 张小芹牌。全部加入常规奖励池。括号内为升级值，左上角为能量，右上角金色太极为单张牌消耗发劲的上限。</p>
 <p class="sub">此页保留旧批注和攻防试算。当前效果见<a href="card-review.html">卡牌校对页</a>，测试可用<a href="console.html">控制台指令</a>。</p></header>
-<p class="sub"><strong>实装说明</strong>　按挡下的伤害蓄劲。15 号「反手夺械」使用基础方案。下方花费 4 发劲的防守备选未实装。</p>
-<details open><summary>阴阳散手 · 同一份发劲可用于进攻或防守（试算）</summary>
+<p class="sub"><strong>实装说明</strong>　按挡下的伤害蓄劲。15 号「反手夺械」使用基础方案。下方比较两张发劲攻击的出牌顺序。</p>
+<details open><summary>阴阳散手 · 按实际消耗比例增伤（试算）</summary>
 <p>青色太极显示剩余化劲。仅用化劲完整挡住一段敌方普通攻击时，金色太极积蓄等同该段伤害的发劲。普通盾不能补差。每段仍可判定初始卡的抽牌，但不再攒一份可消费的次数。</p>
-<p><strong>发劲只保留到下个玩家回合结束。</strong>同一敌方回合内获得的发劲相加。暂按整笔支付试算，够数时自动扣除并强化，不足时只结算基础效果，余额仍可用于本回合其他牌。仍遵守能量和狂战士层数限制。</p>
+<p><strong>发劲只保留到下个玩家回合结束。</strong>同一敌方回合内获得的发劲相加。每张牌自动消耗发劲，最多消耗右上角标注的点数。增伤按实际消耗占上限的比例计算，四舍五入。仍遵守能量和狂战士层数限制。</p>
 <div class="tryout">
 <div class="controls">
 <label>化劲 <input id="shield" type="number" min="0" max="999" value="12"></label>
@@ -34,15 +34,15 @@ dialog{border:1px solid #acbcb4;border-radius:12px;width:min(540px,94vw)}dialog:
 <label>本轮其他攻击已积蓄的发劲 <input id="stock" type="number" min="0" max="999" value="0"></label>
 </div>
 <p id="flow" aria-live="polite"></p>
-<label>下回合出牌顺序 <select id="order"><option value="single">借力打力 → 反手夺械（备选）</option><option value="guard">反手夺械（备选）→ 借力打力</option><option value="group">殃及池鱼 → 借力打力</option></select></label>
+<label>下回合出牌顺序 <select id="order"><option value="single">借力打力 → 殃及池鱼</option><option value="group">殃及池鱼 → 借力打力</option></select></label>
 <p id="spend" aria-live="polite"></p>
-<small>按未升级、无其他修正、能量充足试算。反手夺械的备选效果为花 4 发劲多得 4 普通格挡。输入 8 点化劲挡 8 点伤害，切换出牌顺序即可比较取舍。</small>
+<small>按未升级、无其他修正、能量充足试算。群攻伤害按每个目标显示。输入 10 点化劲挡 10 点伤害，切换出牌顺序即可比较取舍。</small>
 </div>
 <p>融入本能只保留剩余的化劲。例如 12 点化劲挡下 10 点伤害，剩下的 2 点可留到下回合。没有这张能力时，2 点照常清除。两种情况下，10 点发劲都只能在接下来的玩家回合使用，结束时剩余点数清零。</p></details>
 <details><summary>第 16 至 18 张旧案与其他试算</summary>
 <p>原 16 借力打力每段成功加 4 伤害，原 17 殃及池鱼自动反击，原 18 融入本能达标回 1 费。保留旧案作对照，避免同一段化劲同时带来增伤、反击和回费。</p>
 <p>例二　先发制人 → 前后夹击。从常态升到一层，逐段向下取整，共打 7＋9＋6＝22。若已铺好一生的宿敌，再抽 1 回 1。拟将打击、防御、先发制人、化劲和狂战士模式计为叶麟牌，其他伙伴会打断连续。</p>
-<p>例三　除草机之刑。无其他修正，3 费常态打 24（33），二层打 30（42），三层打 36（48），五层打 48（66）。若本回合花 1 费从常态升到一层，剩 2 费只打 18（26）。</p>
+<p>例三　除草机之刑。无其他修正，3 费常态打 24（33），二层打 33（45），三层打 36（51），五层打 48（66）。若本回合花 1 费从常态升到一层，剩 2 费只打 18（26）。</p>
 <p>数值为纸面试算。章号指取材处，牌名和机制包含改编。普、罕、稀分别为普通、罕见、稀有。</p></details>
 <nav><b id="total" aria-live="polite"></b><select aria-label="筛选" id="filter"><option>全部</option><option>已选或批注</option><option>叶麟</option><option>小芹</option><option>攻击</option><option>技能</option><option>能力</option></select><button id="make">整理选择</button></nav>
 <small id="save"></small><div id="list"></div>
@@ -59,14 +59,14 @@ const cards=[["上勾拳","普","攻",1,"造成9（12）点伤害。","34","江�
 ["看清拳路","罕","技",1,"预见2。抽2（3）张牌。","337","看清徐少馆主的连续进攻。先整理牌顶，再决定这一手攻守。"],
 ["卖个破绽","普","攻",0,"失去2点生命。造成9（12）点伤害。","169","故意把背后让给李老二。拿生命换出手，主动触发膝撞。"],
 ["硬碰硬","普","攻",2,"获得1层狂战士。造成14（18）点伤害。若目标意图攻击，改为造成18（23）点伤害。","337","迎着横踢打膝盖。先升层，伤害只结算一段。打出前应能预览跨层后的伤害。"],
-["血海尸山","罕","技",1,"失去3（1）点生命。获得2层狂战士。消耗。","34","自我催眠时想象的场景。能从常态直达二层，也可能跨过三层的代价线。"],
+["血海尸山","罕","技",1,"失去3（1）点生命。获得2层狂战士。消耗。","34","自我催眠时想象的场景。能从常态直达二层，胜利时按最终层数扣上限。"],
 ["无痛无惧","罕","技",0,"仅在狂战士模式下可打出。获得11（15）点格挡。下回合开始时失去3点生命。","336～337、545","打的时候感觉不到疼，过后才察觉。下回合失去生命无视格挡，可触发膝撞。若当回合结束战斗则无需支付。"],
 ["挡我者死","稀","能",1,"每回合首次打出攻击牌后，获得4（6）点格挡。若狂战士达到3层，前两张攻击牌均可触发。","337、1356","取攻敌之必救的打法和终局喊话。按牌触发，除草机打再多段也只算一次。"],
 ["轻轻一拨","普","技",0,"获得3（5）点化劲。","169","手背拨开下劈的钢管。补齐一段的缺口，不附送抽牌。"],
 ["顺水推舟","普","技",2,"获得14（18）点化劲。","145～146","引李二愣冲过头。把费用留给足以化掉重击的一张大盾。"],
 ["反手夺械","罕","技",1,"获得5（8）点格挡。本回合使一名敌人失去2点力量。","169","夺钢管。给普通格挡，靠降低每段伤害帮助化劲，三层也能打。另可试验花 4 发劲多得 4 普通格挡，若选此版本请写在批注里。"],
-["借力打力","普","攻",1,"造成8（11）点伤害。发劲 6：伤害增加6点。","146、1037～1038","借对手的力还一拳。发劲足够时合为一击，造成14（17）点伤害。",6],
-["殃及池鱼","罕","攻",0,"对所有敌人造成3（5）点伤害。发劲 10：伤害增加6点。","1037～1038","与陈顾先交手时波及旁人。全场只支付一次，强化后对每名敌人造成9（11）点伤害。",10],
+["借力打力","普","攻",1,"造成8（11）点伤害。最多消耗6点发劲，每点增加1点伤害。","146、1037～1038","借对手的力还一拳。发劲足够时合为一击，造成14（17）点伤害。",6],
+["殃及池鱼","罕","攻",0,"对所有敌人造成3（5）点伤害。最多消耗10点发劲，按比例增加最多6点伤害。","1037～1038","与陈顾先交手时波及旁人。全场只支付一次，消耗满10点时对每名敌人造成9（11）点伤害。",10],
 ["融入本能","稀","能","2→1","回合开始时，不再失去化劲。","854","升级后耗能降至 1。只保留剩余化劲，普通格挡照常清除，发劲按时失效。叠加同名能力不会翻倍。"],
 ["陪练","普","技",0,"获得3（5）点格挡。本回合下一张化劲牌额外提供4点化劲。","145","叶麟请小芹出拳。前半是普通盾，后半才计化劲。奖励先打陪练。"],
 ["分筋错骨手","罕","技",1,"使一名敌人失去2（3）点力量。消耗。","304、1008","小芹的擒拿。力量降低持续整场，和反手夺械的临时降力分工。"],
@@ -83,15 +83,14 @@ function resolveShield(shield,hit,hits,stock){
 function playSequence(total,order){
  const outcomes=[];
  const use=(cost,base,extra,unit,name)=>{
-  const boost=total>=cost;
-  if(boost)total-=cost;
-  outcomes.push(name+' '+(base+(boost?extra:0))+unit+'（耗 '+(boost?cost:0)+'）');
+  const paid=Math.min(total,cost);
+  total-=paid;
+  outcomes.push(name+' '+(base+Math.round(extra*paid/cost))+unit+'（耗 '+paid+'）');
  };
  const single=()=>use(6,8,6,' 伤害','借力打力');
- const guard=()=>use(4,5,4,' 格挡，目标本回合失去 2 力量','反手夺械');
- if(order==='guard'){guard();single()}
- else if(order==='group'){use(10,3,6,' 群伤','殃及池鱼');single()}
- else{single();guard()}
+ const group=()=>use(10,3,6,' 群伤','殃及池鱼');
+ if(order==='group'){group();single()}
+ else{single();group()}
  return outcomes.join(' → ')+ '。出牌后剩余 '+total+' 发劲，'+(total?'还可用于本回合其他牌。若现在结束回合，清除剩余 '+total+' 点。':'没有余量可结转。');
 }
 function preview(){
@@ -110,7 +109,7 @@ const rows=cards.map(([name,rank,type,cost,txt,ref,note,jin],i)=>{
  const n=i+1,id=String(n).padStart(2,'0'),who=n<19?'叶麟':'小芹';
  if(groups[n]){box=document.createElement('section');box.innerHTML='<h2>'+groups[n]+'</h2><div class="grid"></div>';el('list').append(box)}
  const a=document.createElement('article');
- a.innerHTML='<label><span title="能量" style="width:auto;min-width:30px;padding:0 5px">'+cost+'</span><input type="checkbox"><small>'+id+'</small>'+name+(jin?'<span class="jin" title="强化所需发劲，点数不足仍可打出基础效果">☯ '+jin+'</span>':'')+'</label><div class="sub">'+titles[rank]+' · '+titles[type]+'　/　第 '+ref+' 章</div><p>'+txt+'</p><small>'+note+'</small><textarea rows="1" aria-label="'+name+'的批注" placeholder="改费用、数值或效果…"></textarea>';
+ a.innerHTML='<label><span title="能量" style="width:auto;min-width:30px;padding:0 5px">'+cost+'</span><input type="checkbox"><small>'+id+'</small>'+name+(jin?'<span class="jin" title="发劲消耗上限，按实际消耗比例增伤">☯ '+jin+'</span>':'')+'</label><div class="sub">'+titles[rank]+' · '+titles[type]+'　/　第 '+ref+' 章</div><p>'+txt+'</p><small>'+note+'</small><textarea rows="1" aria-label="'+name+'的批注" placeholder="改费用、数值或效果…"></textarea>';
  const check=a.querySelector('input'),memo=a.querySelector('textarea');
  check.checked=!!data[id]?.pick;memo.value=data[id]?.memo||'';
  check.onchange=()=>update(true);memo.oninput=()=>update(true);

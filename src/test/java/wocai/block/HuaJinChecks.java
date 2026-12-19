@@ -43,7 +43,27 @@ public final class HuaJinChecks {
         hits(12, 6, 2, 2);
         hits(12, 7, 2, 1);
         hits(12, 15, 1, 0);
-        check(HuaJinCounter.payment(5, 6) == 0, "insufficient keeps balance");
+        int[] areaBonus = {0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6};
+        for (int n = 0; n <= 10; ++n) {
+            check(HuaJinCounter.payment(n, 6) == Math.min(n, 6), "single spend");
+            check(HuaJinCounter.releaseBonus(n, 6, 6) == Math.min(n, 6), "single bonus");
+            check(HuaJinCounter.payment(n, 10) == n, "area spend");
+            check(HuaJinCounter.releaseBonus(n, 10, 6) == areaBonus[n], "area bonus " + n);
+        }
+        for (int n = 0; n < 20; n++) {
+            int bonus = HuaJinCounter.releaseBonus(n, 9, 9);
+            check(HuaJinCounter.releaseBonus(n, 8, 8) == Math.min(n, 8), "retained counter");
+            int sum = 0;
+            for (int i = 0; i < 3; i++) sum += HuaJinCounter.punchBonus(bonus, i);
+            check(sum == Math.min(n, 9), "punches share one payment");
+        }
+        check(HuaJinCounter.punchBonus(4, 0) == 2 && HuaJinCounter.punchBonus(4, 1) == 1
+                && HuaJinCounter.punchBonus(4, 2) == 1, "4 points split 2/1/1");
+        int left = 10 - HuaJinCounter.payment(10, 6);
+        check(left == 4 && 3 + HuaJinCounter.releaseBonus(left, 10, 6) == 5, "single before area");
+        check(left - HuaJinCounter.payment(left, 10) == 0, "use remainder");
+        check(HuaJinCounter.releaseBonus(20, 10, 6) == 6, "no overcharge");
+        check(HuaJinCounter.releaseBonus(4, 0, 6) == 0, "invalid limit");
         check(HuaJinCounter.payment(6, 6) == 6, "exact payment");
         check(HuaJinCounter.payment(12, 10) == 10, "remainder");
         HuaJinCounter retained = new HuaJinCounter();

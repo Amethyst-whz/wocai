@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我才 · 第二轮 8 张战斗牌</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:25px 4%;color:#202f30;background:#f8f6f0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+h1,h2,p{margin:0 0 .5rem}h1{font-size:clamp(24px,4vw,33px)}h2{font-size:21px;margin-top:20px;color:#913a21}
+small{font-size:14px;color:#586567}strong{color:#9a3818}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
+article,details{padding:15px;border:1px solid #cbd4ce;border-radius:10px;background:#fffefa}
+article{display:flex;flex-direction:column;gap:7px}label{display:flex;align-items:center;gap:6px;font-weight:bold;cursor:pointer}
+article small{margin-top:auto}article:has(input:checked){background:#ecf7f3;border-color:#337569}
+b{margin-left:auto;background:#245c58;color:white;padding:1px 9px;border-radius:6px;font-weight:500}
+input{accent-color:#216c61;width:18px;height:18px}textarea,button{font:inherit;color:inherit;border:1px solid #b5c5c0;border-radius:6px;padding:6px 10px;background:white}
+textarea{width:100%;resize:vertical;font-size:15px}button{background:#245c58;color:white;cursor:pointer}summary{cursor:pointer;font-weight:bold}details{margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0;text-align:center}td,th{border-bottom:1px solid #e0e6de;padding:5px}th{background:#edf1eb}
+footer{position:sticky;bottom:0;background:#f8f6f0;padding:10px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media print{footer,textarea{display:none}article{break-inside:avoid}}
+</style>
+<strong>我才 · 战斗设计 / 第二轮 · 已实装，待实测</strong>
+<h1>升层猛攻与借力反击</h1>
+<p>括号内为升级值。勾选要反馈的牌，底部可复制批注。<a href="console.html">打开控制台指令</a></p>
+<p>每层狂战士增加 20 个百分点的攻击伤害，层数不封顶。胜利时每层失去 1 点最大生命，最多失去 5 点，至少留 1 点上限。</p>
+<p>散手牌始终可以打出。1 层起发劲不消耗、不加伤。2 层起已有及新增化劲转为普通格挡，免疫脆弱。3 层起还免疫虚弱。</p>
+<h2>狂战士 · 升层后拿到新的出牌选择</h2><section>
+
+<article><label><input type="checkbox" value="01 不管不顾">01　不管不顾<b>1 费</b></label><small style="margin:0">普通攻击</small><div>造成 8（11）点伤害。狂战士达到 2 层时，可弃 1 张手牌。若如此做，抽 1 张牌。</div><small>换走升层后收益较低的牌。没有废牌也能拿来进攻。</small><textarea rows="1" aria-label="不管不顾批注" placeholder="数值或效果调整"></textarea></article>
+
+<article><label><input type="checkbox" value="02 护住要害">02　护住要害<b>1 费</b></label><small style="margin:0">普通技能</small><div>获得 7（10）点格挡。狂战士达到 2 层时，本回合此前每打出 1 张攻击牌，额外获得 3 点格挡。</div><small>先打两张攻击再防，获得 13（16）点普通格挡。按牌计，除草机打多段也只算一张。</small><textarea rows="1" aria-label="护住要害批注" placeholder="数值或效果调整"></textarea></article>
+
+<article><label><input type="checkbox" value="03 火上浇油">03　火上浇油<b>0 费</b></label><small style="margin:0">罕见技能</small><div>获得 1 层狂战士。抽 1（2）张牌。消耗。</div><small>省下开模式的能量，当回合就能接强攻。一层起就要扣上限，打出前得考虑这场值不值。</small><textarea rows="1" aria-label="火上浇油批注" placeholder="数值或效果调整"></textarea></article>
+
+<article><label><input type="checkbox" value="04 纯粹的杀意">04　纯粹的杀意<b>2（1） 费</b></label><small style="margin:0">罕见能力</small><div>本能力生效后，狂战士首次达到 3 层时获得 1 点能量。此后每回合开始时，若仍有至少 3 层，获得 1 点能量。</div><small>取材于第 169 章死巷。打出时已有至少 3 层，立即获得首次能量。同名能力不叠加。</small><textarea rows="1" aria-label="纯粹的杀意批注" placeholder="数值或效果调整"></textarea></article>
+</section><h2 style="color:#245c58">阴阳散手 · 接住攻击，再把力打出去</h2><section>
+<article><label><input type="checkbox" value="05 卸力">05　卸力<b>1 费</b></label><small style="margin:0">普通技能</small><div>获得 8（11）点化劲。</div><small>让初始卡处理不了的单段 8 有一张常见解。抽牌仍是初始化劲的特长。</small><textarea rows="1" aria-label="卸力批注" placeholder="数值或效果调整"></textarea></article>
+
+<article><label><input type="checkbox" value="06 拆招">06　拆招<b>1 费</b></label><small style="margin:0">罕见攻击 · 小芹</small><div>造成 5（7）点伤害。获得 6（8）点化劲。</div><small>一张牌同时提供化劲、打出攻击、接上小芹连携。若并肩作战按草案每次攻击给 2 化劲，合计可挡 8（10）。</small><textarea rows="1" aria-label="拆招批注" placeholder="数值或效果调整"></textarea></article>
+
+<article><label><input type="checkbox" value="07 后发先至">07　后发先至<b>1 费</b></label><small style="margin:0">普通攻击</small><div>保留。造成 6（9）点伤害。最多消耗 8 点发劲，每点使伤害增加 1。</div><small>先抽到时留在手中等下一次化劲，满额打 14（17）。只有牌能保留，发劲照常到期。</small><textarea rows="1" aria-label="后发先至批注" placeholder="数值或效果调整"></textarea></article>
+
+<article><label><input type="checkbox" value="08 农夫三拳">08　农夫三拳<b>2 费</b></label><small style="margin:0">罕见攻击</small><div>对同一名敌人造成 5（6）点伤害 3 次。最多消耗 9 点发劲，每点使其中一拳伤害增加 1。</div><small>第 902 章，左、右、左。额外伤害从第一拳起轮流分配。4 点打 7＋6＋6，满额打 8（9）×3。分摊后再逐拳计算力量和易伤。</small><textarea rows="1" aria-label="农夫三拳批注" placeholder="数值或效果调整"></textarea></article>
+</section>
+<h2>实测反馈</h2>
+<textarea id="out" aria-label="选择结果" rows="4" readonly></textarea>
+<footer><button id="copy">复制选择与批注</button><span id="count"></span><small id="msg">关闭页面前请复制保存。</small></footer>
+<script>
+const find=id=>document.getElementById(id)
+function refresh(){
+ const chosen=[],comments=[]
+ for(const el of document.querySelectorAll("article")){
+  const card=el.querySelector("input"),note=el.querySelector("textarea").value.trim()
+  if(card.checked)chosen.push(card.value)
+  if(note)comments.push(card.value+"　"+note)
+ }
+ find('count').textContent='已选 '+chosen.length+' / 8'
+ find('out').value=['第二轮实测　'+(chosen.join('、')||'暂未选择'),...comments].join('\n')
+ find('msg').textContent='关闭页面前请复制保存。'
+}
+document.addEventListener('input',refresh)
+find('copy').onclick=async()=>{refresh();find('out').select();try{await navigator.clipboard.writeText(find('out').value);find('msg').textContent='已复制'}catch{find('msg').textContent='选好了，按 Ctrl+C 复制'}}
+refresh()
+</script></html>

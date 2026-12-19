@@ -16,7 +16,6 @@ import com.megacrit.cardcrawl.vfx.stance.StanceChangeParticleGenerator;
 import wocai.block.HuaJinBlock;
 import wocai.cards.OpeningStrike;
 import wocai.cards.HeadOn;
-import wocai.enums.YeLinEnums;
 
 public class BerserkerModePower extends AbstractPower implements OnReceivePowerPower {
     public static final String POWER_ID = "wocai:BerserkerMode";
@@ -60,7 +59,6 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
     @Override public void stackPower(int stacks) {
         int before = amount;
         super.stackPower(stacks);
-        amount = BerserkerRules.cap(amount);
         applyThresholds(before);
         updateDescription();
     }
@@ -69,14 +67,10 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
         if (BerserkerRules.canDeflect(before) && !BerserkerRules.canDeflect(amount)) {
             HuaJinBlock.stopDeflecting(owner);
         }
+        if (before < 3 && amount >= 3) KillingIntentPower.checkThreshold(owner, amount);
         for (AbstractPower power : owner.powers) {
             if (immune(power.ID)) addToTop(new RemoveSpecificPowerAction(owner, owner, power));
         }
-    }
-
-    @Override public boolean canPlayCard(AbstractCard card) {
-        boolean special = card.hasTag(YeLinEnums.SPECIAL_FA_JIN);
-        return (!special && !card.hasTag(YeLinEnums.FA_JIN)) || BerserkerRules.canRelease(amount, special);
     }
 
     private boolean immune(String id) {
@@ -95,14 +89,18 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
     }
 
     @Override public float atDamageFinalGive(float damage, DamageInfo.DamageType type, AbstractCard card) {
-        // OpeningStrike's inherent modifier already priced the upcoming layer, including the first.
+        // The inherent modifier on both level-raising attacks already priced the upcoming layer, including the first.
         return card instanceof OpeningStrike || card instanceof HeadOn ? damage : atDamageFinalGive(damage, type);
+    }
+
+    private int lossAtVictory() {
+        return Math.min(Math.max(0, owner.maxHealth - 1), BerserkerRules.cost(amount));
     }
 
     @Override public void onVictory() {
         if (settled) return;
         settled = true;
-        int loss = Math.min(owner.maxHealth - 1, BerserkerRules.cost(amount));
+        int loss = lossAtVictory();
         if (loss > 0) owner.decreaseMaxHealth(loss);
     }
 
@@ -110,6 +108,6 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
         String[] text = CardCrawlGame.languagePack.getPowerStrings(POWER_ID).DESCRIPTIONS;
         description = text[0] + amount + text[1] + BerserkerRules.bonus(amount) + text[2]
                 + text[amount >= 3 ? 5 : amount == 2 ? 4 : 3]
-                + (amount >= 3 ? text[6] + BerserkerRules.cost(amount) + text[7] : "");
+                + text[6] + lossAtVictory() + text[7];
     }
 }

@@ -13,6 +13,8 @@ import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.DrawCardNextTurnPower;
 import wocai.powers.FaJinCountPower;
 import wocai.powers.HuaJinPower;
+import wocai.powers.BerserkerModePower;
+import wocai.powers.BerserkerRules;
 
 /** Tag actual vanilla block gained. Turn history outlives the visible block power. */
 public class HuaJinBlock extends GainBlockAction {
@@ -32,7 +34,7 @@ public class HuaJinBlock extends GainBlockAction {
         return creature instanceof AbstractPlayer ? Fields.history.get(creature) : null;
     }
 
-    // Entering level three revokes the mark, not block or an already earned draw.
+    // Entering level two revokes the mark, not block or an already earned draw.
     public static void stopDeflecting(AbstractCreature creature) {
         HuaJinCounter counter = history(creature);
         if (counter == null) return;
@@ -52,7 +54,7 @@ public class HuaJinBlock extends GainBlockAction {
         int before = target.currentBlock;
         super.update();
         int gained = target.currentBlock - before;
-        if (gained <= 0) return;
+        if (gained <= 0 || !BerserkerRules.canDeflect(BerserkerModePower.level(target))) return;
 
         HuaJinCounter counter = history(target);
         if (counter == null) {

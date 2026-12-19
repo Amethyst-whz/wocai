@@ -49,10 +49,7 @@
   },
   "wocai:HuaJin": {
     "NAME": "化劲",
-    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合首次化劲成功时，下回合额外抽 1 张牌。",
-    "EXTENDED_DESCRIPTION": [
-      "狂战士达到 3 层，无法化劲。"
-    ]
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合首次化劲成功时，下回合额外抽 1 张牌。"
   },
   "wocai:BerserkerMode": {
     "NAME": "狂战士模式",
@@ -131,17 +128,11 @@
   },
   "wocai:BorrowForce": {
     "NAME": "借力打力",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 6，伤害增加6点。",
-    "EXTENDED_DESCRIPTION": [
-      "狂战士达到2层，无法发劲。"
-    ]
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 6，每消耗1点，伤害增加1点。"
   },
   "wocai:CollateralDamage": {
     "NAME": "殃及池鱼",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 10，伤害增加6点。",
-    "EXTENDED_DESCRIPTION": [
-      "狂战士达到2层，无法发劲。"
-    ]
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 10，按比例增加最多6点伤害。"
   },
   "wocai:Instinct": {
     "NAME": "融入本能",
@@ -175,5 +166,43 @@
     "NAME": "一生的宿敌",
     "DESCRIPTION": "每回合首次连续打出叶麟牌和小芹牌时，抽1张牌，获得 [R] 。顺序不限。",
     "UPGRADE_DESCRIPTION": "固有 。 NL 每回合首次连续打出叶麟牌和小芹牌时，抽1张牌，获得 [R] 。顺序不限。"
+  },
+  "wocai:RecklessRush": {
+    "NAME": "不管不顾",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:狂战士 达到2层时，可弃1张牌。若如此做，抽1张牌。",
+    "EXTENDED_DESCRIPTION": [
+      "弃掉以抽1张牌，也可直接确认"
+    ]
+  },
+  "wocai:GuardVitals": {
+    "NAME": "护住要害",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 达到2层时，本回合此前每打出1张攻击牌，额外获得3点 格挡 。"
+  },
+  "wocai:FanTheFlames": {
+    "NAME": "火上浇油",
+    "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 抽 !M! 张牌。 NL 消耗 。"
+  },
+  "wocai:KillingIntent": {
+    "NAME": "纯粹的杀意",
+    "DESCRIPTION": "wocai:狂战士 首次达到或已达3层时，获得 [R] 。 NL 此后每回合开始时，若仍有至少3层，获得 [R] 。不叠加。"
+  },
+  "wocai:YieldForce": {
+    "NAME": "卸力",
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。"
+  },
+  "wocai:CounterMove": {
+    "NAME": "拆招",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 获得 !B! 点 wocai:化劲 。"
+  },
+  "wocai:DelayedCounter": {
+    "NAME": "后发先至",
+    "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL wocai:发劲 8，每消耗1点，伤害增加1点。"
+  },
+  "wocai:FarmersFists": {
+    "NAME": "农夫三拳",
+    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 9，每消耗1点，依次使一拳伤害增加1点。",
+    "EXTENDED_DESCRIPTION": [
+      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 9，每消耗1点，依次使一拳伤害增加1点。"
+    ]
   }
 }

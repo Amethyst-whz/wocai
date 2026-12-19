@@ -346,6 +346,14 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.DiaryHero());
         YeLinRewards.register(new wocai.cards.PincerAttack());
         YeLinRewards.register(new wocai.cards.LifelongRival());
+        YeLinRewards.register(new wocai.cards.RecklessRush());
+        YeLinRewards.register(new wocai.cards.GuardVitals());
+        YeLinRewards.register(new wocai.cards.FanTheFlames());
+        YeLinRewards.register(new wocai.cards.KillingIntent());
+        YeLinRewards.register(new wocai.cards.YieldForce());
+        YeLinRewards.register(new wocai.cards.CounterMove());
+        YeLinRewards.register(new wocai.cards.DelayedCounter());
+        YeLinRewards.register(new wocai.cards.FarmersFists());
     }
 
     @Override

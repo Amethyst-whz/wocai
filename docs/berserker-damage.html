@@ -24,12 +24,12 @@ button{font:inherit;border-radius:6px;border:none;padding:7px 12px;color:#17262b
 <main>
 <small>我才　／　叶麟　·　设计试算</small>
 <h1>狂战士每升一层，能多打多少？</h1>
-<p>比较每层 1 力量、每层增伤 10% 和自定义倍率。先看同一张牌在不同层数的伤害，再算叠到五层花掉的能量。此页不读取游戏或存档。</p>
+<p>比较每层 1 力量、每层增伤 10% 和自定义倍率。先看同一张牌在不同层数的伤害，再算叠到五层花掉的能量。默认每层加 20 个百分点。试算展示到十层，游戏不封顶。</p>
 <div class="box"><div id="rates"></div><button id="reset" type="button">重置增伤</button></div>
 <p id="state" class="notes"></p>
 <h2>一张攻击牌的伤害</h2>
 <div class="box">
-<label>层数<input type="range" min="0" max="7" step="1" value="5" id="tier"><output id="tierText"></output></label>
+<label>层数<input type="range" min="0" max="10" step="1" value="5" id="tier"><output id="tierText"></output></label>
 <label>额外力量<input type="number" min="0" max="50" step="1" value="0" id="str"></label>
 <label><input type="checkbox" id="vuln">敌人易伤</label>
 <label><input type="checkbox" id="weak">玩家虚弱</label>
@@ -54,7 +54,7 @@ const cards = [
   ['对照攻击',10,1,1],['彭透斯，动手！',14,1,1],['重锤',32,1,1],
   ['双重打击',5,2,1],['飞剑回旋镖',3,3,1],['重刃+',14,1,5]
 ];
-const testCurve = [0,20,35,50,75,100,110,120];
+const testCurve = [0,20,40,60,80,100,120,140,160,180,200];
 function hit(base,n,strFactor,other,add,pct,vuln=false,weak=false) {
   const raw = Math.max(0,base+(other+add)*strFactor);
   return n*Math.floor(raw*(100+pct)*(vuln?3:2)*(weak?3:4)/800);
@@ -106,8 +106,8 @@ function render() {
   el('flatHead').textContent = '+'+level+' 力量';
   el('tenHead').textContent = '+'+(level*10)+'%';
   el('pctHead').textContent = '自定 +'+curve[level]+'%';
-  const mode = level===0?'常态，可化劲和发劲':level===1?'可化劲和发劲':level===2?'可化劲与特定发劲，免疫脆弱':'禁用化劲和发劲，免疫脆弱及虚弱';
-  el('state').textContent = level+' 层　｜　'+mode+'　｜　若按结算层数每超二层扣 1，战后失去 '+Math.min(5,Math.max(0,level-2))+' 点最大生命（代价公式待定）';
+  const mode = level===0?'常态，可化劲和发劲':level===1?'可化劲，发劲无加伤':level===2?'化劲转格挡，发劲无加伤，免疫脆弱':'化劲转格挡，发劲无加伤，免疫脆弱及虚弱';
+  el('state').textContent = level+' 层　｜　'+mode+'　｜　胜利时失去 '+Math.min(5,level)+' 点最大生命（至少留 1 点上限）';
   el('rows').innerHTML = cards.map(c=>{
     const data=strikes(c,level,curve,numberOf('str',50),el('vuln').checked,el('weak').checked);
     return '<tr><td>'+c[0]+'</td><td>'+c[1]+(c[2]>1?' × '+c[2]:'')+'</td>'+data.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
