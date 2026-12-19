@@ -224,5 +224,50 @@
   "wocai:SideBySide": {
     "NAME": "并肩作战",
     "DESCRIPTION": "每打出1张攻击牌，获得2点 wocai:化劲 。 NL 每打出1张提供 格挡 或 wocai:化劲 的技能牌，对随机敌人造成3点伤害。"
+  },
+  "wocai:MayICapture": {
+    "NAME": "我能吃掉这个子吗？",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若以此击杀敌人，获得 [R] 并抽1张牌。"
+  },
+  "wocai:KillerSerenade": {
+    "NAME": "杀人小夜曲",
+    "DESCRIPTION": "所有敌人本回合失去 !M! 点 力量 ，并获得1层 虚弱 。 NL 消耗 。"
+  },
+  "wocai:BalanceTraining": {
+    "NAME": "头顶万物",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 选择弃牌堆中的1张牌，放到抽牌堆顶。"
+  },
+  "wocai:CopyHomework": {
+    "NAME": "作业借我抄一下",
+    "DESCRIPTION": "选择手中1张不同名的技能牌。 NL 下回合开始时获得其 复制品 ，具有 虚无 和 消耗 。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "选择要抄的技能牌。",
+      "没有其他可抄的技能牌。"
+    ]
+  },
+  "wocai:NinthPlanet": {
+    "NAME": "第九颗行星",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 选择手中1张基础牌，本回合其费用变为0。",
+    "EXTENDED_DESCRIPTION": [
+      "选择1张基础牌，本回合费用变为0。"
+    ]
+  },
+  "wocai:TakeCover": {
+    "NAME": "躲到身后",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 若本回合上一张牌为技能牌，额外获得4点 格挡 。"
+  },
+  "wocai:QuietPrayer": {
+    "NAME": "虔诚祈祷",
+    "DESCRIPTION": "预见 2。 NL 将1张 *吸引力定律 洗入抽牌堆。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "预见 2。 NL 将1张 *吸引力定律+ 洗入抽牌堆。 NL 消耗 。"
+  },
+  "wocai:LawOfAttraction": {
+    "NAME": "吸引力定律",
+    "DESCRIPTION": "将1张 *心愿成真 洗入抽牌堆。 NL 抽2张牌。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "将1张 *心愿成真+ 洗入抽牌堆。 NL 抽2张牌。 NL 消耗 。"
+  },
+  "wocai:WishGranted": {
+    "NAME": "心愿成真",
+    "DESCRIPTION": "回复 !M! 点生命。 NL 消耗 。"
   }
 }

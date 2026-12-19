@@ -4,7 +4,8 @@ const assert = require("node:assert/strict")
 const pools = [
   {label:"首轮 35", sizes:[15,16,4], shield:[2,0,0], release:[1,1,0], raise:[1,1,0], deep:[0,0,1]},
   {label:"第二轮 43", sizes:[19,20,4], shield:[3,1,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
-  {label:"当前 48", sizes:[20,23,5], shield:[5,3,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
+  {label:"散手 48", sizes:[20,23,5], shield:[5,3,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
+  {label:"当前 55", sizes:[24,25,6], shield:[5,3,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
   {label:"只扩到 71，关键牌不增加", sizes:[19,35,17], shield:[2,0,0], release:[1,1,0], raise:[1,1,0], deep:[0,0,1]}
 ]
 const clamp = x => Math.max(0,Math.min(100,x))

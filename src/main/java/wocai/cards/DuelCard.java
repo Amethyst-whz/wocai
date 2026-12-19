@@ -15,13 +15,17 @@ import wocai.enums.YeLinEnums;
 import java.util.List;
 import java.util.Locale;
 
-/** Shared presentation and turn history for Ye Lin and Ren Xiaoqin. */
+/** Shared presentation and turn history for Ye Lin and partners. */
 public abstract class DuelCard extends CustomCard {
     protected DuelCard(String id, CardType type, CardRarity rarity, CardTarget target, int cost, boolean xiaoqin) {
+        this(id, type, rarity, target, cost, xiaoqin ? YeLinEnums.XIAO_QIN : YeLinEnums.YE_LIN);
+    }
+
+    protected DuelCard(String id, CardType type, CardRarity rarity, CardTarget target, int cost, CardTags character) {
         super(id, CardCrawlGame.languagePack.getCardStrings(id).NAME,
                 "wocai/images/cards/" + type.name().toLowerCase(Locale.ROOT) + "/default.png",
                 cost, CardCrawlGame.languagePack.getCardStrings(id).DESCRIPTION, type, CardColor.RED, rarity, target);
-        tags.add(xiaoqin ? YeLinEnums.XIAO_QIN : YeLinEnums.YE_LIN);
+        tags.add(character);
     }
 
     protected int secondaryDamage(AbstractMonster enemy, int base) {
