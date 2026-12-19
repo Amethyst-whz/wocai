@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我才 · 卡牌取材索引</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#213c3b;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1380px;margin:auto;padding:30px 4vw}header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1{font:700 31px/1.3 "Songti SC",SimSun,serif;letter-spacing:.04em;margin:3px 0 8px}small,.muted{color:#566865;font-size:13px}b,th{font-weight:600}a{color:#00695f}header small{color:#916040;letter-spacing:.13em}p{margin:6px 0 12px}button,input,select{font:inherit;font-size:14px;color:inherit;border:1px solid #c7d2cc;background:#fffefa;border-radius:7px;padding:7px 10px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:#00796b;color:#00695f}button.primary{background:#185550;color:white;border-color:#185550}input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #268c84;outline-offset:1px}
+.tools{position:sticky;top:0;background:#f5f3ed;z-index:1;border-bottom:2px solid #346c63;padding:12px 0 9px}.bar{display:flex;flex-wrap:wrap;gap:8px}#q{flex:1 1 235px}.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;margin-top:8px}#count{font-weight:bold}table{width:100%;border-collapse:collapse;background:#fffefa}th{font-size:13px;text-align:left;background:#e5eee9;color:#3f5e59}td,th{padding:13px 14px;vertical-align:top;border-bottom:1px solid #dce1dc}td:first-child{width:20%}td:nth-child(2){width:25%}td:last-child{width:31%}td:first-child{width:16%}td:nth-child(2){width:21%}.ref{display:block;font-weight:600;font-size:14px;margin:3px 0}.memo{font-size:14px;margin:4px 0 8px}.line{font-variant-numeric:tabular-nums;color:#745137;margin-top:5px}.借图,.改编{background:#faebd7;color:#784511}.未到,.番外,.待核{background:#ebe9f5;color:#535083}summary{color:#00695f;cursor:pointer}details{margin-bottom:12px}tr:hover td{background:#f4faf7}td input{width:100%}td b{font-size:16px}td small{display:block}code{font-size:12px;color:#667774;overflow-wrap:anywhere}.badge{white-space:nowrap;display:inline-block;background:#dff1e9;color:#1b6455;border-radius:4px;font-size:12px;padding:1px 6px;margin:3px 6px 2px 0}.改{background:#faebd7;color:#85511e}.配{background:#ebe9f5;color:#585086}.chapter{font-size:14px;border:0;background:none;padding:0;color:#096358;text-align:left;font-weight:bold}.chapter:hover{text-decoration:underline}.also{color:#607671;display:block;font-size:13px;font-weight:400}.key{font-size:13px;color:#835228;display:block;margin-bottom:3px}.quick{background:#eae7dc;padding:10px 14px;border-radius:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.quick button{padding:3px 8px}#empty{text-align:center;padding:20px}footer{padding:14px 0}#state{color:#6e5b3b}
+@media(max-width:850px){main{padding:18px 12px}.tools{position:static}thead{display:none}table,tbody,tr,td{display:block}tr{padding:12px 0;border-bottom:1px solid #bfcfc9}td,td:first-child,td:nth-child(2),td:last-child{width:100%;padding:3px 12px;border:none}.also{display:inline-block;margin-left:8px}td small{display:inline;margin-left:9px}code{display:block}}
+@media print{.tools,button.primary,.quick,footer,td input,details{display:none}tr{break-inside:avoid}body{font-size:12px}}
+</style>
+<main>
+<header><div><small>我才　／　叶麟　·　素材手册</small><h1>卡牌取材索引</h1></div><button class="primary" id="export">导出全部记录 CSV</button></header>
+<p id="summary"></p>
+<p class="muted">小说行号按本地带番外 TXT 从第 1 行起算，换版本请用章名和短词查找。点章名看相关卡，点漫画链接打开对应话。页码按瓜子阅读器计，含封面。</p>
+<p><span class="badge">原著场面</span>有对应动作或情节　<span class="badge 改">设定改编</span>提取设定或合并情节　<span class="badge 配">配图建议</span>玩法先行，推荐相近画面</p>
+<details><summary>如何看漫画标记与原著差异</summary>
+<p>同场已核指漫画能找到所述场面，漫画改编指情节可定位但关键动作有变化或被略去。仅借构图的链接不对应原动作，可能来自另一场战斗。未到指当前目录正篇进度，番外未见指目录未找到对应篇目。未到和番外栏若有链接，只指其他参考画面。</p>
+<p>核对范围为<a href="https://www.guazimanhua.com/comic.php?id=23018" target="_blank" rel="noopener">瓜子漫画目录</a>。编号正篇末条<a href="https://www.guazimanhua.com/chapter.php?id=1312178" target="_blank" rel="noopener">第743话《可怕的人机恋》</a>对应小说第959章附近。西游篇另计。小说和漫画会跳章、改序，不能按固定比例换算。第336至337章徐少馆主一战在漫画第210至217话附近未定位，这批牌给出其他可参考画面。</p>
+</details>
+<div class="quick" id="quick">按场景找图</div>
+<div class="tools"><div class="bar">
+<input id="q" type="search" placeholder="查牌名、动作、145章、56话或备注" aria-label="搜索卡牌和章节">
+<select id="who" aria-label="角色"><option value="">全部角色</option></select>
+<select id="kind" aria-label="出处"><option value="">全部出处</option></select>
+<select id="scope" aria-label="获取方式"><option value="">现行牌</option><option value="全部">包含旧档</option></select>
+<select id="status" aria-label="漫画状态"><option value="">全部漫画状态</option><option value="补图">需按文字补图</option></select>
+<select id="order" aria-label="排序"><option value="">按牌组</option><option value="book">按首选章号</option><option value="comic">按漫画话数</option><option value="missing">需补图在前</option></select>
+<button id="reset">重置筛选</button></div>
+<div class="info"><span id="count" aria-live="polite"></span><span id="state">备注仅保存在当前浏览器，请定期导出备份。</span></div></div>
+<table><thead><tr><th>卡牌 · 取材人物</th><th>小说首选章 / 补充章</th><th>章内检索词 · 画面线索</th><th>漫画 · 位置与差异 / 私人备注</th></tr></thead><tbody id="list"></tbody></table>
+<div id="empty" hidden>没有匹配的牌。试试重置筛选，或者把范围切到「包含旧档」。</div>
+<footer class="muted">番外指《猎枪与恶狼》。取材人物方便找图，不代表代码内的连携判定。“画面线索”包含构图建议，具体动作以标注的版本为准。<br>牌名和范围按项目注册表核对。新增卡牌时同步更新本页。　<a href="console.html">实测指令</a>　<a href="decisions.md">设计决策</a></footer>
+</main>
+<script id="issues" type="application/json">
+{"1":["小霸王归来",1289649],
+"12":["艾米的委托",1289986],
+"13":["战斗模式",1290010],
+"29":["不战而屈人之兵",1290365],
+"35":["迟来的决斗",1290508],
+"52":["班长的宣判",1290860],
+"55":["阴阳散手",1290918],
+"56":["实验对象",1290943],
+"57":["不可描述的实验室",1290964],
+"81":["怒火",1291539],
+"82":["苦涩滋味",1291555],
+"188":["逼男为女",1294140],
+"197":["再度发病",1294334],
+"265":["虚惊一场",1295835],
+"288":["传说中的秦姐",1296401],
+"360":["温玉在怀",1298022],
+"390":["为她而战",1298883],
+"398":["杀人小提琴",1299126],
+"435":["恶魔附体",1300530],
+"442":["愤怒的发劲",1300882],
+"449":["正能量宗教",1301250],
+"474":["庄妮的技能",1302265],
+"492":["暴露了",1302833],
+"653":["初夜保住了",1308518],
+"656":["自告奋勇的小芹",1308640],
+"658":["嗜血反杀",1308712],
+"673":["教师节礼物",1309354],
+"674":["教友你好",1309405],
+"691":["尘埃落定",1310248],
+"735":["怒意释放",1311812],
+"724":["上门求婚",1311458],
+"732":["妹控之怒",1311735]}
+</script>
+<script id="data" type="application/json">
+[["打击","Strike_YeLin","叶麟","初始","配图建议",[["34","江桥下的战斗"]],"上勾拳","江桥下近身出拳，取拳已挥出、尚未碰到下巴的侧面。基础牌没有固定出处。",{"line":6634,"state":"借图","issue":55,"page":"7","memo":"下格叶麟迎面挥拳，适合基础牌。江桥战斗第13话改用机甲幻想，未见同款上勾拳。"}]
+,["防御","DefendYeLin","叶麟","初始","配图建议",[["336","为了正义"]],"肩膀","徐少馆主第三脚来不及躲，叶麟耸肩硬接。优先截肩臂护头的半身。",{"line":50794,"state":"借图","issue":35,"page":"2","memo":"叶麟抬臂挡住小芹的高踢。徐少馆主一战在第210至217话附近未定位，原文是用肩硬接。"}]
+,["化劲","HuaJin","叶麟","初始","原著场面",[["145","实验对象"],["144","用身体去感悟"]],"拳头侧面","小芹出拳，叶麟掌心错开拳锋、沿拳侧旋推。上一章有任老爷子示范。",{"line":26219,"state":"改编","issue":56,"page":"6","memo":"中格小芹出拳，下格叶麟的手擦过胸前。漫画侧重失手，掌沿拳侧旋推的方向按小说补。"}]
+,["先发制人","OpeningStrike","叶麟","初始","设定改编",[["336","为了正义"]],"先下手为强","叶麟面对徐少馆主，决定抢先动手。原文是内心决定，找起势或前冲。",{"line":50744,"state":"借图","issue":55,"page":"7–8","memo":"叶麟主动向任老爷子出拳，先取起手。与徐少馆主的交锋未定位。"}]
+,["狂战士模式","BerserkerMode","叶麟","生成","原著场面",[["34","江桥下的战斗"],["169","怒火"]],"借相之法","江桥下自我催眠，取进入状态前后的眼神变化。把血海幻象留给另一张牌。",{"line":6560,"state":"同场","issue":13,"page":"15–16","memo":"双手交扣，闭眼再睁眼，模式切换有明确字样。第17页开始进入幻想。"}]
+,["上勾拳","Uppercut","叶麟","奖励","原著场面",[["34","江桥下的战斗"],["1355","生与死的证明"]],"上勾拳","拳锋从下往上擦过下巴，对手翻白眼。取接触瞬间，与打击错开。",{"line":6634,"state":"借图","issue":442,"page":"10–11","memo":"铁仙一战有从下向上打中下巴的近景。江桥第13话省略了现实中的这记拳。"}]
+,["除草机之刑","Lawnmower","叶麟","奖励","原著场面",[["34","江桥下的战斗"],["107","不平静的早晨"]],"除草机","叶麟揪住鸭舌帽的后脑，将他沿草坡向下拖。画面留出斜坡和草屑。",{"line":6696,"state":"改编","issue":13,"page":"17–22","memo":"同场改成机甲幻想，未见拖行。按原文画叶麟俯身单手按住鸭舌帽，沿草坡向下疾跑，草屑向后飞。"}]
+,["铁山靠","IronShoulder","叶麟","奖励","原著场面",[["34","江桥下的战斗"]],"铁山靠","江桥桥墩旁，侧身连撞对手后背三次。保留水泥柱辨认地点。",{"line":6788,"state":"改编","issue":13,"page":"17–22","memo":"同场只见幻想和战后全景。原文第6782至6788行，桥墩在前，叶麟侧身合肩撞向背对自己的对手。"}]
+,["断骨飞踢","BoneBreakingKick","叶麟","奖励","原著场面",[["1356","挡我者死"]],"断骨飞踢","终局对克林格施展从任阿姨处偷学的飞踢，找腾空出腿的全身。",{"line":187830,"state":"未到","issue":null,"page":"","memo":"第187824至187834行。克林格背靠储物柜，叶麟扔掉失灵的手枪，蹬地飞踢对方腹部。侧面全身，留出起跳方向。"}]
+,["膝撞","KneeStrike","叶麟","奖励","原著场面",[["947","一个也不放过"],["34","江桥下的战斗"]],"膝撞","何俊达拽住叶麟左脚腕，叶麟近身反击。早期可取江桥下回拉抬膝。",{"line":139007,"state":"改编","issue":732,"page":"1–2","memo":"第1页抓脚腕，第2页改为小芹飞踢解围。小说是叶麟自己抬膝，别把两版的出手人混在一起。"}]
+,["背肌特训","BackTraining","叶麟","奖励","设定改编",[["169","怒火"]],"特别锻炼","李老二一棍打在后背，叶麟提起背肌练过。找受击的背影，原文此处只提到练过。",{"line":30227,"state":"借图","issue":81,"page":"12","memo":"中格可取叶麟背影，漫画中他已持棍。按原文补后方李老二的钢管落在西服背部，身体仍朝向前敌。"}]
+,["看清拳路","ReadMoves","叶麟","奖励","原著场面",[["337","惨胜"]],"电光石火","徐少馆主连招，叶麟能看清每个动作。找视线与对手连续攻势同框。",{"line":50919,"state":"借图","issue":35,"page":"3–4","memo":"用小芹连击和叶麟眼睛特写参考视线。徐少馆主的连续踢击仍按文字表现。"}]
+,["卖个破绽","OpeningGambit","叶麟","奖励","原著场面",[["169","怒火"]],"后背卖给他","叶麟抓住赵光头的钢管，半转身把背留给李老二。取第二棍落下之前。",{"line":30223,"state":"借图","issue":81,"page":"7–8","memo":"仅借巷内三人的位置。叶麟半转身把背留给李老二，前跨一步，左肘指向赵光头，后方的棍还没落。"}]
+,["硬碰硬","HeadOn","叶麟","奖励","原著场面",[["337","惨胜"]],"膝盖","迎着徐少馆主的踢击一拳打在膝盖上。取拳膝相撞。",{"line":50861,"state":"借图","issue":35,"page":"2","memo":"只借踢击的角度。叶麟沉腰出拳撞上徐少馆主膝盖，画面中心是拳与膝，漫画此处实际画的是手臂挡脚。"}]
+,["血海尸山","SeaOfBlood","叶麟","奖励","原著场面",[["34","江桥下的战斗"]],"血海尸山","借相时想象的血海、刀剑和狂风。优先找大幅幻象背景。",{"line":6562,"state":"改编","issue":13,"page":"16–21","memo":"漫画用机甲代替血海。若还原原著，画风中倾斜的刀剑和无边暗红地平线，叶麟的剪影压在前景。"}]
+,["无痛无惧","NumbPain","叶麟","奖励","设定改编",[["337","惨胜"],["545","封印"]],"丝毫疼痛","叶麟出拳迎向膝盖，右拳撞击后却没有痛感。用收拳视角表现反差。",{"line":50863,"state":"借图","issue":82,"page":"4","memo":"上格只借握拳近景。原著是右拳撞膝后毫无痛觉，手背绷紧，神态平静，背景留退开的腿。"}]
+,["挡我者死","Unstoppable","叶麟","奖励","原著场面",[["1356","挡我者死"]],"挡我者死","决战突围时的喊话，留叶麟迎着拦路者往前闯的气势。",{"line":187780,"state":"未到","issue":null,"page":"","memo":"第187778至187782行。叶麟推开穆勒后夺枪，高喊着朝前突围。取侧前方机位，保留推开的手、向前的视线和手枪。"}]
+,["轻轻一拨","LightParry","叶麟","奖励","原著场面",[["169","怒火"]],"轻轻往旁边一拨","死巷里右手手背把下劈的钢管拨偏。取刚碰到管壁的瞬间。",{"line":30215,"state":"借图","issue":81,"page":"5–8","memo":"能看到举棍与还击，没见手背拨管特写。按原文让右手背擦过管侧，钢管沿西服袖子滑向一旁。"}]
+,["顺水推舟","RedirectForce","叶麟","奖励","原著场面",[["146","斗牛士"]],"顺水推舟","沙坑旁闪开李二愣的冲撞，双掌从背后推他腾空。",{"line":26376,"state":"改编","issue":57,"page":"2–3","memo":"叶麟招手、闪让，李二愣冲过头摔倒。漫画场地是球场，小说沙坑旁双掌助推要另画。"}]
+,["反手夺械","DisarmCounter","叶麟","奖励","原著场面",[["169","怒火"]],"反手一抓","拨开后五指扣住赵光头的钢管，争夺后夺下。和轻轻一拨选不同格。",{"line":30219,"state":"改编","issue":81,"page":"8","memo":"中格钢管已经易手，未见反手扣管的过程。取双手争夺同一根钢管，叶麟在近端反手紧扣。"}]
+,["借力打力","BorrowForce","叶麟","奖励","原著场面",[["857","做客警察局"],["146","斗牛士"]],"借力打力","抓住抢劫犯胳膊、半转身一推，对方翻进喷泉。早期可找沙坑助推。",{"line":127973,"state":"同场","issue":656,"page":"4–5","memo":"第4页下格推背，第5页上格对手翻入水池。取落水前的倾斜身体和喷泉。"}]
+,["殃及池鱼","CollateralDamage","叶麟","奖励","原著场面",[["1037","首战太极拳"],["1038","宇宙第一"]],"啤酒罐","陈顾先的拳被引到孙羽脸旁，啤酒罐被打扁。下一章轮到歪脖子树遭殃。",{"line":149625,"state":"未到","issue":null,"page":"","memo":"第149615至149625行。叶麟双手缠住陈顾先手腕，引拳打向旁边的孙羽。孙羽举啤酒罐挡脸，拳头把罐身挤扁。第336话同名，剧情不同。"}]
+,["融入本能","Instinct","叶麟","奖励","设定改编",[["854","好消息"],["145","实验对象"]],"条件反射","艾米质疑卡路里读数，叶麟解释日常动作已融入化劲。可取手臂轨迹，保留效果是改编。",{"line":127518,"state":"同场","issue":653,"page":"6–8","memo":"叶麟请艾米测卡路里，第7页挥拍，第8页小芹看出他在用化劲。可用球路表现手臂省力的轨迹。"}]
+,["陪练","Sparring","任小芹","奖励","原著场面",[["145","实验对象"]],"看招","小芹攥起拳头先提醒叶麟，出拳却轻飘飘。找两人面对面、还未接触的画面。",{"line":26217,"state":"同场","issue":56,"page":"6","memo":"中格横向构图，叶麟胸前留空，拳还未触身。第2页另有小芹朝镜头出拳。"}]
+,["分筋错骨手","JointLock","任小芹","奖励","原著场面",[["1265","意外伤害"],["14","叵测的未来"],["304","心中的那条线"],["1008","为了作弊做准备"]],"分筋错骨手","小芹和叶麟扳手腕，眼神由不服输变成得意，适合取两只手和手背压痕。",{"line":176979,"state":"未到","issue":188,"page":"8–9","memo":"第176975至176985行。两人隔桌扳腕，小芹指尖压入叶麟手背，舒莎发现指甲印。链接只对应补充章304的舒哲受制，不能当成扳腕。"}]
+,["抢先一记手刀","QuickChop","任小芹","奖励","原著场面",[["1117","四杀"]],"手刀","虎六还没使出虎鹤双形拳，小芹手刀已到胸前天突穴。",{"line":158959,"state":"未到","issue":null,"page":"","memo":"第158955至158959行。饭店包房，灰白帽衫的小芹突然贴近，虎六刚摆开马步，掌缘已至胸口，旁边留一张木椅。"}]
+,["祸水东引","Diversion","任小芹","奖励","原著场面",[["509","战友阵亡"],["508","邪派高手"]],"裤兜","小芹把迪云的宝贝模型塞进赵光头裤兜，找模型露出一半、迪云转头的画面。",{"line":77581,"state":"改编","issue":390,"page":"10–13","memo":"漫画改成院内短战，未见模型。按第77575至77589行画小芹追上赵光头，模型双脚露在裤兜外，迪云扭头。"}]
+,["日记侠","DiaryHero","任小芹","奖励","原著场面",[["1138","舒哲遇险"]],"黑虎掏心","兜帽小芹救舒哲，先放倒领头人再接两记手刀。优先保留兜帽轮廓。",{"line":161658,"state":"未到","issue":null,"page":"","memo":"第161658至161660行。兜帽遮脸的小芹从三人间穿过，舒哲获救。可取她落在舒莎身前、右手比出两指的收势。"}]
+,["前后夹击","PincerAttack","任小芹","奖励","设定改编",[["1271","非洲最大"]],"前后夹击","小芹用椅子牵制蟒蛇，舒莎挡在宫彩彩身前。可用俯视构图交代三人和蛇的位置。",{"line":177783,"state":"未到","issue":null,"page":"","memo":"第177783至177791行。受伤的舒莎护着宫彩彩，小芹隔着蟒蛇以椅子牵制。叶麟持剑赶到后小芹才撤开，若画叶麟联手需标改编。"}]
+,["一生的宿敌","LifelongRival","任小芹","奖励","设定改编",[["1","我一生的宿敌"],["107","不平静的早晨"],["1271","非洲最大"]],"挑战信","叶麟给昔日的小霸王寄出挑战信。可取童年对峙或长大后在树下重逢。",{"line":45,"state":"同场","issue":1,"page":"11–13","memo":"树丛后重逢，第13页两人对视。第2至5页可补童年冲突，寄信动作未核到。"}]
+,["不管不顾","RecklessRush","叶麟","奖励","配图建议",[["337","惨胜"],["169","怒火"]],"不闪不避","取迎着踢击冲上去的全身，或死巷中放任背后攻击。弃抽机制是游戏设计。",{"line":50861,"state":"借图","issue":55,"page":"8","memo":"取上格叶麟前冲的全身和速度线。原文对徐少馆主的横踢不闪不避，此处对手是任老爷子。"}]
+,["护住要害","GuardVitals","叶麟","奖励","配图建议",[["336","为了正义"],["1265","意外伤害"]],"耸起肩膀","耸肩避开要害。若防御已用这格，可取1265叶麟转身替小芹挡碎片的背影。",{"line":50794,"state":"借图","issue":35,"page":"3–4","memo":"叶麟偏头避招，手从眼前掠过。原文收下巴、耸肩避开第三脚，和防御的正面格挡构图区分。"}]
+,["火上浇油","FanTheFlames","叶麟","奖励","配图建议",[["169","怒火"],["950","怒意释放"]],"怒意","死巷中情绪再度失控，找眼神或握拳特写。也可用郑唯尊激怒叶麟时的反应。",{"line":30247,"state":"同场","issue":81,"page":"10–12","memo":"回忆刚哥受伤后暴怒。第11页下格表情，第12页上格颤抖的手。另可看第735话第9页红焰。"}]
+,["纯粹的杀意","KillingIntent","叶麟","奖励","原著场面",[["169","怒火"]],"纯粹的杀意","叶麟气息骤变，连身后的舒莎都退了一步。保留两人的前后位置。",{"line":30207,"state":"改编","issue":81,"page":"11–12","memo":"叶麟持棍回头，舒莎在后方制止。漫画把杀气集中到听见刚哥消息之后，小说先有气息变化。"}]
+,["扫堂腿","LegSweep","叶麟","奖励","原著场面",[["337","惨胜"]],"扫堂腿","徐少馆主动作一慢，叶麟低身扫腿，背包从对方肩膀甩落。",{"line":50947,"state":"借图","issue":35,"page":"2","memo":"第210～217话未定位该场。第35话是小芹踢击、叶麟招架，仅借双人侧面站位。原著要取脚踝和飞出的背包。"}]
+,["人肉盾牌","HumanShield","叶麟","奖励","原著场面",[["1356","挡我者死"]],"人肉盾牌","潜艇走道里叶麟把卫兵拎在身前挡子弹。",{"line":187760,"state":"未到","issue":null,"page":"","memo":"漫画正篇截至743话，未到终局。构图取走道纵深，两人一前一后，叶麟从肩侧探头，远处有开枪者。最近击杀是游戏改编。"}]
+,["断片","Blackout","叶麟","奖励","设定改编",[["545","封印"],["544","怒气突然而至"]],"毁损记忆","失控后的叶麟回过神，已被彭透斯拖到擂台柱旁。",{"line":82941,"state":"改编","issue":435,"page":"5–7","memo":"第5页彭透斯介入，第6页阻止叶麟，第7页叶麟低头。取恢复意识时的表情。丢弃非攻击牌借用记忆受损设定。"}]
+,["残血反杀","LastStand","叶麟","奖励","原著场面",[["861","残血反杀"]],"第四次","庄妮在背后以钢琴线勒住叶麟，叶麟带着她向后撞排污管。",{"line":128579,"state":"改编","issue":658,"page":"3–6","memo":"第3页跪姿，第5页挺身倒退，第6页背撞。取第6页下格双人撞击。原著撞四次，漫画不按四个独立镜头计。"}]
+,["凑个整","RoundTen","叶麟","奖励","原著场面",[["544","怒气突然而至"]],"凑个整","擂台上叶麟将黄三反复砸向台板，决定凑满十次。",{"line":82902,"state":"改编","issue":435,"page":"3–4","memo":"第3页叶麟按下黄三的头，第4页连续摔砸。优先取第4页中下格，十次计数取自原著。"}]
+,["怒意释放","RageRelease","叶麟","奖励","原著场面",[["950","怒意释放"]],"地毯","叶麟脚跟发力、转腰出拳，狂战士下向郑唯尊发劲，随后心脏不适。",{"line":139370,"state":"同场","issue":735,"page":"9–12","memo":"第9页气焰和脚下地毯，第10页拳头，第11页正拳击中，第12页手上渗血。取第11页两人的全身，区别于第442话对铁仙的上击。"}]
+,["卸力","YieldForce","叶麟","奖励","配图建议",[["145","实验对象"],["144","用身体去感悟"]],"旋转","取手掌沿来拳旋转的局部，手腕和拳头的相对方向要清楚。",{"line":26219,"state":"借图","issue":55,"page":"8","memo":"补充章144的示范。中格贴臂改变方向，角色是任老爷子和叶麟。换回第56话小芹喂招时要保留手腕的旋转。"}]
+,["拆招","CounterMove","任小芹","奖励","配图建议",[["1117","四杀"],["304","心中的那条线"]],"螳螂四","小芹以啤酒打断七星螳螂拳，随即反击。第304章另有擒住舒哲的场面，化劲收益为改编。",{"line":158977,"state":"未到","issue":188,"page":"8–9","memo":"第158973至158987行。包房里小芹抄起半瓶啤酒泼出，螳螂四抬臂护脸，步法停顿。链接只借第304章擒拿舒哲的手势。"}]
+,["后发先至","DelayedCounter","叶麟","奖励","配图建议",[["552","饱含愤怒之拳"],["337","惨胜"]],"下巴","膝弯受创后叶麟从下往上反击铁仙，先打胸口再击下巴。",{"line":84260,"state":"同场","issue":442,"page":"8–11","memo":"第8页叶麟被压低，第10页起拳，第11页上格从低处打向铁仙下巴。取第8页受压或第10页起身，第11页击中铁仙的构图留给「饱含愤怒之拳」。"}]
+,["饱含愤怒之拳","FistOfFury","叶麟","奖励","原著场面",[["552","饱含愤怒之拳"],["551","围攻"],["543","以一敌众"]],"铁仙的胸口","叶麟从半跪起身，背挨三根甩棍，由下向上打中铁仙胸口和下巴，借泰拳领悟发劲。",{"line":84260,"state":"同场","issue":442,"page":"10–11","memo":"第10页由低处起拳，第11页上格取叶麟拳头击中铁仙下巴的瞬间，保留背后棍影。后发先至改取起拳前的受压姿态。原著第84210行已退出狂战士，第84274行确认领悟发劲。"}]
+,["农夫三拳","FarmersFists","叶麟","奖励","原著场面",[["902","农夫三拳"]],"左拳、右拳","络腮胡子举起煤气罐，叶麟把发劲拆成左、右、左三拳。留连续拳影。",{"line":133580,"state":"同场","issue":691,"page":"1–2","memo":"第1页下半是连拳打腹部和举罐对手，第2页罐子飞出。左、右、左的顺序按小说。"}]
+,["截击","Intercept","叶麟","奖励","配图建议",[["169","怒火"],["337","惨胜"]],"钢管","取钢管刚劈下时叶麟迎上去的动作，或以拳截住横踢。牌名用来概括动作。",{"line":30211,"state":"改编","issue":81,"page":"5–8","memo":"第5页钢管搭肩，第7页下格冲上来，第8页叶麟还击。按原著补正面下劈，取钢管与手背即将接触的瞬间。"}]
+,["以柔克刚","YieldToForce","叶麟","奖励","设定改编",[["144","用身体去感悟"],["1037","首战太极拳"]],"以柔克刚","任老爷子讲流水般顺势化劲，单手把叶麟引向柳树。若要叶麟主视角，选对陈顾先一战。",{"line":26152,"state":"改编","issue":55,"page":"7–9","memo":"第8页任老爷子引偏叶麟，第9页撞向围栏。原著第26106至26116行是柳树，别将栏杆当成小说设定。"}]
+,["绵绵不绝","EndlessFlow","叶麟","奖励","配图建议",[["1037","首战太极拳"],["1038","宇宙第一"]],"手腕","与陈顾先连续缠腕、互相引偏，取双方手臂交错的连贯动作。",{"line":149615,"state":"未到","issue":55,"page":"8","memo":"原著第1037至1038章双方导引拳势。取叶麟与陈顾先双臂交缠，重心错开，连续弧线表示换向。链接仅借任老爷子贴臂姿态。"}]
+,["借势","BorrowMomentum","叶麟","奖励","配图建议",[["857","做客警察局"],["1037","首战太极拳"]],"半转","叶麟半转身把来势带向喷泉，取转身蓄势，借力打力另取对方腾空。",{"line":127973,"state":"同场","issue":656,"page":"4","memo":"上格扣腕，另一手已在背后。停在半转身时，落水画面留给借力打力。"}]
+,["并肩作战","SideBySide","任小芹","奖励","设定改编",[["509","战友阵亡"],["1271","非洲最大"],["508","邪派高手"]],"迪云","叶麟牵制迪云，小芹趁机取走模型。持续攻守互补属于游戏机制。",{"line":77517,"state":"改编","issue":390,"page":"10–13","memo":"四合院里叶麟迎敌，小芹在后面助威。原著第77575至77589行她取模型解围。若画两人同时出拳，属于牌面改编。"}]
+,["飞石脱手","FlyingStone","舒莎","奖励","原著场面",[["407","远近配合"],["408","一代目"]],"小石子","舒莎从叶麟身后掷石打飞刀片。第407章末已写到红玫瑰膝盖中石，第408章接写反应。",{"line":62537,"state":"同场","issue":288,"page":"4–5","memo":"第4页上格石子打中持刀的手，刀片脱落。第5页舒莎站在叶麟身后，适合补齐两人站位。"}]
+,["袖中飞镖","SleeveDarts","舒莎","奖励","原著场面",[["番外22","猎枪与恶狼"],["番外23","猎枪与恶狼"]],"竞赛用飞镖","两枚飞镖从校服长袖滑入手中。优先找双手持镖，群攻范围是改编。",{"line":190849,"state":"番外","issue":null,"page":"","memo":"番外第22章。暮色下舒莎略垂双臂，两枚竞赛飞镖分别从校服袖口滑入掌心，针尖反光。双手特写，别画成漫天暗器。"}]
+,["抱枕？！","HugPillow","舒莎","奖励","原著场面",[["487","温玉在怀"],["486","好想要抱枕"]],"抱枕睁开了眼睛","叶麟病后醒来才发现抱枕会睁眼。找清晨两人惊讶的脸，前章是发烧铺垫。",{"line":74267,"state":"同场","issue":360,"page":"7–9","memo":"第7页闹钟与叶麟醒来，第8页发现认错，第9页舒莎睁眼。取两人的表情与闹钟。"}]
+,["无名的子弹","NamelessBullet","舒莎","奖励","设定改编",[["番外28","猎枪与恶狼"]],"耳垂","高老大拳头即将落下，远处枪响擦过耳垂。叶麟猜测是舒莎，原文留疑，宜取弹道或被打偏的拳。",{"line":191501,"state":"番外","issue":null,"page":"","memo":"番外第28章。清晨冷光中高老大的拳将落下，远处一发子弹掠过耳侧。只画弹道与偏转的动作，不画开枪者。"}]
+,["土豆炖牛肉","BeefStew","舒莎","事件","原著场面",[["141","宣判"],["143","免费早餐"]],"土豆炖牛肉","舒莎把菜端上桌，叶麟疲惫一扫而空。取热气、碗和端菜的手。",{"line":25651,"state":"借图","issue":52,"page":"8","memo":"舒莎家晚餐同桌，第53话第2页另有俯视餐桌。菜品与上菜动作未确认，按原著补热气和土豆牛肉，别用第54话小芹的早餐。"}]
+,["艾米的委托","AmyCommission","艾米","奖励","原著场面",[["32","艾米的委托"],["35","野外露出"],["40","不科学的事情"]],"方格本","艾米让叶麟找人代抄，找练字方格本和她交代任务的表情。",{"line":6238,"state":"同场","issue":12,"page":"10–11","memo":"楼梯间电话，艾米要叶麟找人代写汉字。漫画改成抄简体字经文，方格本外形按原著补。"}]
+,["彭透斯，动手！","PentosStrike","艾米","奖励","设定改编",[["87","职业杀手"],["88","不战而屈人之兵"]],"彭透斯","彭透斯扛着艾米现身，吓住鸭舌帽一伙。可取肩上艾米与保镖同框，群攻和命令为改编。",{"line":16389,"state":"同场","issue":29,"page":"4–7","memo":"第4页下格彭透斯肩载艾米出场，第7页再次同框。对手被震慑，命令出击是牌效改编。"}]
+,["这是小费！","JustATip","艾米","奖励","原著场面",[["315","哥哥的尊严"],["314","游戏人生"]],"小费","拳击机游戏后，艾米坚持把送礼说成小费。取她嘴硬说给小费的表情或街机背景。",{"line":47941,"state":"同场","issue":197,"page":"5–6","memo":"第5页艾米叉腰、伸手指向前方，坚持说是小费。保留表情，不必画成付现金。"}]
+,["吐血给你们看","BloodBluff","庄妮","奖励","原著场面",[["589","吐血给你们看"]],"鲜血","车上庄妮故意装晕倒向大喇叭，找嘴角血丝和旁人的反应。",{"line":90395,"state":"同场","issue":474,"page":"4–5","memo":"大巴座椅旁，庄妮忽然吐血歪倒，大喇叭愣住。第5页有解释。"}]
+,["西瓜别跑","RunawayMelon","庄妮","奖励","原著场面",[["978","集体批判"],["979","江北学区"],["976","西瓜别跑"]],"举过头顶","庄妮在地铁里举瓜，列车到站，西瓜脱手撞上立柱。优先取举瓜那格。",{"line":142672,"state":"未到","issue":null,"page":"","memo":"第142672至142684行。地铁进站，庄妮双臂颤抖举瓜，重心偏向立柱。取瓜刚离手的一刻，车窗横向拖影。"}]
+,["后门","Backdoor","庄妮","奖励","设定改编",[["1213","班长变得很抢手"],["1214","机器王座"],["962","中考成绩"],["1009","人肉搜索"]],"笔记本","找庄妮与电脑或舒莎劝她帮忙的画面。编程支援和对抗小茵是素材，预见抽牌为改编。",{"line":170597,"state":"未到","issue":null,"page":"","memo":"第170597至170617行是谈及笔记本和舒莎答应协调。可画庄妮侧对屏幕，一只眼被刘海遮住，舒莎站在一旁。此构图为设定改编。"}]
+,["我能吃掉这个子吗？","MayICapture","宫彩彩","奖励","原著场面",[["1308","我可以赢吗？"]],"黑子","宫彩彩执白，每次吃黑子前都会询问。画面可让捏着白子的手停在棋盘上方。",{"line":182016,"state":"未到","issue":null,"page":"","memo":"第182012至182020行。宫彩彩执白，右上角白棋已成活，黑棋向中央发展。取落子前停手、抬眼询问的动作。"}]
+,["杀人小夜曲","KillerSerenade","宫彩彩","奖励","原著场面",[["515","隐藏技能"],["516","抢座位"],["925","乌鸦嘴"]],"杀人小夜曲","生日会上，宫彩彩微笑架琴，听众反应激烈。保留琴弓与听众的表情。",{"line":78439,"state":"同场","issue":398,"page":"9–10","memo":"第9页宫彩彩穿蓝色连衣裙微笑拉琴，下格是听众反应，第10页众人捂耳。第1页另有封面。"}]
+,["虔诚祈祷","QuietPrayer","宫彩彩","奖励","原著场面",[["1253","卧底日记"],["558","科学和幸福"],["942","两朵奇葩"]],"祈祷","跟小芹去卧底期间，宫彩彩再次摆出祈祷姿势，念叨吸引力定律。",{"line":175239,"state":"未到","issue":449,"page":"3","memo":"卧底同行的主场面未到。补充章558第85476至85488行对应此页课堂，彩彩戴圆眼镜，闭眼交握双手。主场景若重画应保留小芹同行。"}]
+,["吸引力定律","LawOfAttraction","宫彩彩","生成","设定改编",[["881","拳打和尚脚踢道士"],["558","科学和幸福"],["942","两朵奇葩"]],"吸引力定律","彩彩向小芹解释信念和祈祷，取讲解时的坚定表情，与合手祈祷区分。",{"line":131099,"state":"同场","issue":674,"page":"11–12","memo":"宫彩彩抱地球仪向小芹讲吸引力定律，第12页两人并排。另见第449话第4页课堂笔记。"}]
+,["心愿成真","WishGranted","宫彩彩","生成","设定改编",[["942","两朵奇葩"],["881","拳打和尚脚踢道士"]],"祈祷","彩彩相信自己获救源于祈祷。取愿望应验后的笑脸，原文没有施法回血。",{"line":138282,"state":"同场","issue":724,"page":"6","memo":"下格粉色背景，宫彩彩闭眼双手交握，旁白回顾获救。若画实现愿望后的笑脸，是卡牌演绎。"}]
+,["头顶万物","BalanceTraining","宫彩彩","旧档","原著场面",[["847","平衡训练"],["879","教师节礼物"],["1104","宫彩彩的悲剧"]],"平衡","舒莎让彩彩顶课本练平衡，后续可找头顶文具的画面。",{"line":126587,"state":"借图","issue":673,"page":"5–7","memo":"补充章879的教师节场景，只提议顶礼物。原文第126589至126595行是头顶课本横穿教室，手不扶书。"}]
+,["作业借我抄一下","CopyHomework","宫彩彩","旧档","原著场面",[["387","忙碌的周一"],["161","收作业也是苦差事"]],"作业","叶麟还作业，维尼马上拿去接着抄。保留彩彩和递出的本子。",{"line":58859,"state":"借图","issue":265,"page":"9–10","memo":"教室中彩彩抱书与叶麟对话，仅借姿势。原文第58855至58859行叶麟还语文作业，维尼马上接走。"}]
+,["第九颗行星","NinthPlanet","宫彩彩","旧档","原著场面",[["1151","宫彩彩的同情心"]],"冥王星","彩彩为被除名的冥王星难过。取她的表情或行星意象。",{"line":163285,"state":"未到","issue":674,"page":"12","memo":"宫彩彩同情被除名的冥王星，抿嘴低头，视线落在画面边缘的小行星。链接只借人物和球体构图，漫画里拿的是地球仪。"}]
+,["躲到身后","TakeCover","宫彩彩","旧档","原著场面",[["609","变身咒语"],["816","老鹰捉小鸡"]],"身后","听说树丛里藏着人，宫彩彩害怕地缩在舒莎身后，露出半张脸。",{"line":93655,"state":"同场","issue":492,"page":"6–8","memo":"第7页中格舒莎牵狗，宫彩彩缩在她身后拽住胳膊。第8页有紧靠肩侧的近景。"}]]
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), rows=JSON.parse($('data').textContent);
+const totalBy=kind=>rows.filter(r=>r[3]===kind).length;
+$('summary').textContent=(rows.length-totalBy('旧档'))+' 种现行牌　·　'+['奖励','初始','生成','事件'].map(k=>totalBy(k)+' '+k).join('　/　')+'。另收录 '+totalBy('旧档')+' 张仅兼容旧存档的牌。';
+const q=$('q'),who=$('who'),kind=$('kind'),scope=$('scope'),order=$('order'),list=$('list');
+const issues=JSON.parse($('issues').textContent),statusFilter=$('status');
+const labels={同场:'同场已核',改编:'漫画改编',借图:'仅借构图',未到:'进度未到',番外:'番外未见',待核:'待核实'};
+const direct=m=>['同场','改编'].includes(m.state);
+const url=m=>m.issue?'https://www.guazimanhua.com/chapter.php?id='+issues[m.issue][1]+'#page-'+m.page.split('–')[0]:'';
+const ref=m=>m.issue?(direct(m)?'':'参考 · ')+'第'+m.issue+'话《'+issues[m.issue][0]+'》第'+m.page+'页':'';
+for(const [key,label] of Object.entries(labels))el(statusFilter,'option',label).value=key;
+const notes={},prefix='wocai.art.v1.';
+function warn(){ $('state').textContent='浏览器无法保存备注，关闭前请导出 CSV。' }
+try{for(const r of rows) notes[r[1]]=localStorage.getItem(prefix+r[1])||''}catch{warn()}
+function el(p,tag,s='',cls=''){const e=document.createElement(tag);e.textContent=s;e.className=cls;p.append(e);return e}
+for(const [field,index] of [[who,2],[kind,4],[scope,3]]) for(const v of new Set(rows.map(r=>r[index])))el(field,'option',v).value=v;
+const chap=c=>c[0].replace(/^番外/,'番外 ' )+' 章《'+c[1]+'》';
+const rank=r=>Number(r[5][0][0].replace(/^番外/,'100'));
+function selectChapter(n){statusFilter.value=who.value=kind.value="";scope.value=scope.value==="旧档"?"全部":scope.value;q.value=n;order.value='book';render();q.focus();q.select();window.scrollTo(0,0)}
+for(const [n,v] of [['34','江桥下'],['145','陪练'],['169','死巷'],['337','徐少馆主'],['509','迪云'],['1037','太极拳'],['1271','蟒蛇'],['番外','猎枪与恶狼']])el($('quick'),'button',n+' '+v).onclick=()=>{scope.value=who.value=kind.value='';selectChapter(n)};
+function visible(){
+ const words=q.value.trim().toLowerCase().replace(/第?\s*(\d+)\s*话/g,' $1话 ').replace(/番外\s*第?\s*(\d+)\s*章?|第?\s*(\d+)\s*章/g,(_,extra,main)=>' '+(extra?'番外'+extra:main)+' ').trim().split(/\s+/);
+ const matches=rows.filter(r=>{
+  if((who.value&&r[2]!==who.value)||(kind.value&&r[4]!==kind.value))return false;
+  if(scope.value?scope.value!=='全部'&&r[3]!==scope.value:r[3]==='旧档')return false;
+  const m=r[8],filter=statusFilter.value;
+  if(filter && (filter==='补图'?m.state==='同场':filter!==m.state))return false;
+  const full=[...r.slice(0,8),m.memo,'第'+m.line+'行',labels[m.state],ref(m),notes[r[1]],'wocai:'+r[1]].join(' ').toLowerCase();
+  return words.every(w=>/^\d+话$/.test(w)?m.issue===Number(w.slice(0,-1)):/^(番外)?\d+$/.test(w)?r[5].some(c=>c[0]===w):full.includes(w))
+ });
+ if(order.value==='book')matches.sort((a,b)=>rank(a)-rank(b));
+ if(order.value==='comic')matches.sort((a,b)=>(a[8].issue||Infinity)-(b[8].issue||Infinity)||parseInt(a[8].page)-parseInt(b[8].page));
+ if(order.value==='missing')matches.sort((a,b)=>Number(a[8].state==='同场')-Number(b[8].state==='同场'));
+ return matches;
+}
+function count(){const selected=visible(); $('count').textContent='显示 '+selected.length+' 张 · 同场 '+selected.filter(r=>r[8].state==='同场').length+' · 改编 '+selected.filter(r=>r[8].state==='改编').length+' · 现行牌已备注 '+rows.filter(r=>r[3]!=='旧档'&&notes[r[1]]).length+' / '+rows.filter(r=>r[3]!=='旧档').length }
+function render(){
+ list.replaceChildren();
+ for(const [name,id,w,cat,t,cs,k,s,m] of visible()){
+  const tr=el(list,'tr'),card=el(tr,'td');el(card,'b',name);el(card,'small',w+' · '+cat);el(card,'code',id);
+  const src=el(tr,'td');cs.forEach((c,i)=>{const b=el(src,'button',chap(c),'chapter'+(i?' also':''));b.onclick=()=>selectChapter(c[0])});
+  el(src,'small','首章 · 原文第 '+m.line+' 行','line');
+  const desc=el(tr,'td');el(desc,'span','搜「'+k+'」','key');el(desc,'span',t,'badge '+t[0]);desc.append(s);
+  const comic=el(tr,'td');el(comic,'span',labels[m.state],'badge '+m.state);
+  if(m.issue){const link=el(comic,'a',ref(m),'ref');link.href=url(m);link.target='_blank';link.rel='noopener'}
+  el(comic,'div',m.memo,'memo');
+  const input=el(comic,'input');input.placeholder='个人备注 · 本机保存';input.setAttribute('aria-label',name+'漫画定位');input.value=notes[id]||'';
+  input.oninput=()=>{notes[id]=input.value.trim();try{localStorage.setItem(prefix+id,notes[id])}catch{warn()}count()}
+ }
+ count();$('empty').hidden=!!list.children.length;
+}
+q.oninput=render;for(const f of [who,scope,kind,order,statusFilter])f.onchange=render;
+$('reset').onclick=()=>{statusFilter.value=q.value=scope.value=kind.value=who.value=order.value='';render()};
+function csv(){
+ const lines=[['卡牌','ID','人物','获取','出处','小说章节','首章检索词','画面线索','原文行','漫画状态','漫画位置','链接','漫画差异与补图动作','个人备注'],...rows.map(([n,id,w,c,t,a,k,s,m])=>[n,'wocai:'+id,w,c,t,a.map(chap).join('、'),k,s,m.line,labels[m.state],ref(m),url(m),m.memo,notes[id]||''])];
+ return '\uFEFF'+lines.map(line=>line.map(v=>'"'+(/^[=+@-]/.test(v)?"'":"")+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));a.download='我才-卡牌取材和漫画定位.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render()
+</script>
+</html>

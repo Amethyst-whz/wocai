@@ -350,10 +350,17 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.GuardVitals());
         YeLinRewards.register(new wocai.cards.FanTheFlames());
         YeLinRewards.register(new wocai.cards.KillingIntent());
+        YeLinRewards.register(new wocai.cards.LegSweep());
+        YeLinRewards.register(new wocai.cards.HumanShield());
+        YeLinRewards.register(new wocai.cards.Blackout());
+        YeLinRewards.register(new wocai.cards.LastStand());
+        YeLinRewards.register(new wocai.cards.RoundTen());
+        YeLinRewards.register(new wocai.cards.RageRelease());
         YeLinRewards.register(new wocai.cards.YieldForce());
         YeLinRewards.register(new wocai.cards.CounterMove());
         YeLinRewards.register(new wocai.cards.DelayedCounter());
         YeLinRewards.register(new wocai.cards.FarmersFists());
+        YeLinRewards.register(new wocai.cards.FistOfFury());
         YeLinRewards.register(new wocai.cards.Intercept());
         YeLinRewards.register(new wocai.cards.YieldToForce());
         YeLinRewards.register(new wocai.cards.EndlessFlow());

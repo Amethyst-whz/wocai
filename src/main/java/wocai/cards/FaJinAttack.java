@@ -31,7 +31,7 @@ public abstract class FaJinAttack extends ConditionalStrike {
         baseMagicNumber = magicNumber = points;
     }
 
-    private boolean canRelease(AbstractPlayer player) {
+    protected boolean canRelease(AbstractPlayer player) {
         return BerserkerRules.canRelease(BerserkerModePower.level(player));
     }
 
@@ -43,9 +43,12 @@ public abstract class FaJinAttack extends ConditionalStrike {
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         calculateCardDamage(target);
         int paid = canRelease(player) ? FaJinCountPower.spend(player, jinLimit()) : 0;
+        beforeRelease(player, paid);
         deal(player, target);
         if (paid > 0) afterRelease(player, paid);
     }
+
+    protected void beforeRelease(AbstractPlayer player, int paid) {}
 
     /** Once per card, after queuing all hits. Only this payment counts. */
     protected void afterRelease(AbstractPlayer player, int paid) {}

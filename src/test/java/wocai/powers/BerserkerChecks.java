@@ -30,6 +30,20 @@ public class BerserkerChecks {
         check(cost(99)==5 && bonus(99)==1980, "only HP loss is capped");
         check((int)damage(3,2)*3==12, "per-hit rounding");
         check((int)damage((14+3)*1.5f,5)==51, "multipliers");
+        check(shieldBonus(0, 99) == 0 && shieldBonus(3, 0) == 0, "shield needs a mode and a kill");
+        check(shieldBonus(1, 99) == 19 && shieldBonus(4, 36) == 7, "last maximum rounds down");
+        check(!desperate(0, 1, 75) && desperate(1, 37, 75) && !desperate(1, 38, 75)
+                && desperate(3, 36, 72), "half health including odd maximum");
+        for (int paid = 0; paid <= 12; paid++) {
+            check(missingHealthCost(0, paid, 12) == 0, "ordinary release");
+            check(missingHealthCost(1, paid, 12) == 4 - paid / 3, "forced release " + paid);
+        }
+        Hits hits = new Hits();
+        for (int i = 1; i <= 9; i++) check(!hits.record(2), "early hit " + i);
+        check(hits.record(3) && hits.progress() == 1, "carry across ten");
+        for (int i = 1; i <= 4; i++) check(!hits.record(3), "double hit " + i);
+        check(hits.record(0) && hits.progress() == 0, "regular after doubled hits");
+        check((int)damage(5, 3) * 4 == 32 && (int)damage(32, 3) == 51, "third layer");
         System.out.println("Berserker checks passed");
     }
 }

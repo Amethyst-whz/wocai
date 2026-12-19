@@ -20,6 +20,16 @@ import wocai.cards.HeadOn;
 public class BerserkerModePower extends AbstractPower implements OnReceivePowerPower {
     public static final String POWER_ID = "wocai:BerserkerMode";
     private boolean settled;
+    private boolean raisedThisTurn;
+
+    public static boolean raisedThisTurn(AbstractCreature player) {
+        AbstractPower power = player == null ? null : player.getPower(POWER_ID);
+        return power instanceof BerserkerModePower && ((BerserkerModePower) power).raisedThisTurn;
+    }
+
+    @Override public void atEndOfTurn(boolean isPlayer) {
+        if (isPlayer) raisedThisTurn = false;
+    }
     private WrathStance animation;
 
     public BerserkerModePower(AbstractCreature player) {
@@ -64,6 +74,7 @@ public class BerserkerModePower extends AbstractPower implements OnReceivePowerP
     }
 
     private void applyThresholds(int before) {
+        if (amount > before) raisedThisTurn = true;
         if (BerserkerRules.canDeflect(before) && !BerserkerRules.canDeflect(amount)) {
             HuaJinBlock.stopDeflecting(owner);
         }

@@ -7,6 +7,9 @@ public final class HuaJinCounter {
     private int incoming;
     private int successes;
     private int earned;
+    // HP actually lost is a one-turn fallback, never part of the spendable Fa Jin pool.
+    private int pendingLoss;
+    private int previousLoss;
     boolean clearingOrdinary;
 
     public int remaining() { return marked; }
@@ -41,7 +44,15 @@ public final class HuaJinCounter {
         return reward;
     }
 
+    public void recordAttackLoss(int lost) {
+        if (lost > 0) pendingLoss += lost;
+    }
+
+    public int previousLoss() { return previousLoss; }
+
     public int nextTurn() {
+        previousLoss = pendingLoss;
+        pendingLoss = 0;
         int points = earned;
         earned = 0;
         successes = 0;
@@ -67,8 +78,8 @@ public final class HuaJinCounter {
     /** Round once before applying Strength and per-target modifiers. */
     public static int areaBonus(int paid) { return Math.round(0.6f * paid); }
 
-    /** Cycle extra points through the three punches, left-right-left. */
-    public static int punchBonus(int bonus, int index) {
-        return bonus / 3 + (index < bonus % 3 ? 1 : 0);
+    /** Cycle extra points from the first punch, giving earlier hits the remainder. */
+    public static int punchBonus(int bonus, int index, int count) {
+        return bonus / count + (index < bonus % count ? 1 : 0);
     }
 }

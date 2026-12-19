@@ -1,7 +1,12 @@
 package wocai.block;
 
+import com.evacipated.cardcrawl.modthespire.lib.LineFinder;
+import com.evacipated.cardcrawl.modthespire.lib.Matcher;
+import com.evacipated.cardcrawl.modthespire.lib.SpireInsertLocator;
+import com.evacipated.cardcrawl.modthespire.lib.SpireInsertPatch;
 import com.evacipated.cardcrawl.modthespire.lib.SpireField;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
+import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.GainBlockAction;
 import com.megacrit.cardcrawl.cards.DamageInfo;
@@ -11,6 +16,7 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.DrawCardNextTurnPower;
+import javassist.CtBehavior;
 import wocai.powers.FaJinCountPower;
 import wocai.powers.HuaJinPower;
 import wocai.powers.BerserkerModePower;
@@ -32,6 +38,39 @@ public class HuaJinBlock extends GainBlockAction {
 
     private static HuaJinCounter history(AbstractCreature creature) {
         return creature instanceof AbstractPlayer ? Fields.history.get(creature) : null;
+    }
+
+    private static HuaJinCounter ensureHistory(AbstractCreature player) {
+        HuaJinCounter counter = history(player);
+        if (counter == null) {
+            counter = new HuaJinCounter();
+            Fields.history.set(player, counter);
+        }
+        return counter;
+    }
+
+    public static int previousAttackLoss(AbstractPlayer player) {
+        HuaJinCounter counter = history(player);
+        return counter == null ? 0 : counter.previousLoss();
+    }
+
+    // Observe the final loss after Block, Buffer, Nameless Bullet and onLoseHp.
+    @SpirePatch(clz = AbstractPlayer.class, method = "damage", paramtypez = {DamageInfo.class})
+    public static class AttackLoss {
+        @SpireInsertPatch(locator = DamageRecord.class, localvars = {"damageAmount"})
+        public static void Insert(AbstractPlayer player, DamageInfo info, int damageAmount) {
+            if (damageAmount <= 0 || info.type != DamageInfo.DamageType.NORMAL
+                    || !(info.owner instanceof AbstractMonster) || AbstractDungeon.actionManager == null
+                    || !AbstractDungeon.actionManager.turnHasEnded) return;
+            ensureHistory(player).recordAttackLoss(Math.min(player.currentHealth, damageAmount));
+        }
+    }
+
+    public static class DamageRecord extends SpireInsertLocator {
+        @Override public int[] Locate(CtBehavior method) throws Exception {
+            return LineFinder.findInOrder(method,
+                    new Matcher.FieldAccessMatcher(GameActionManager.class, "damageReceivedThisTurn"));
+        }
     }
 
     public static int remaining(AbstractCreature creature) {
@@ -61,11 +100,7 @@ public class HuaJinBlock extends GainBlockAction {
         int gained = target.currentBlock - before;
         if (gained <= 0 || !BerserkerRules.canDeflect(BerserkerModePower.level(target))) return;
 
-        HuaJinCounter counter = history(target);
-        if (counter == null) {
-            counter = new HuaJinCounter();
-            Fields.history.set(target, counter);
-        }
+        HuaJinCounter counter = ensureHistory(target);
         if (grantsDraw) counter.armDraw();
         counter.gain(gained);
         AbstractPower power = target.getPower(HuaJinPower.POWER_ID);

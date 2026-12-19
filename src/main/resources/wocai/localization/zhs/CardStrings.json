@@ -183,6 +183,30 @@
     "NAME": "火上浇油",
     "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 抽 !M! 张牌。 NL 消耗 。"
   },
+  "wocai:LegSweep": {
+    "NAME": "扫堂腿",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若本回合获得过 wocai:狂战士 层数，给予1层 易伤 。"
+  },
+  "wocai:HumanShield": {
+    "NAME": "人肉盾牌",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 模式下，额外获得本场战斗最近击杀的敌人最大生命值20%的 格挡 。"
+  },
+  "wocai:Blackout": {
+    "NAME": "断片",
+    "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 丢弃手中所有非攻击牌，抽等量的牌。 NL 消耗 。"
+  },
+  "wocai:LastStand": {
+    "NAME": "残血反杀",
+    "DESCRIPTION": "造成 !D! 点伤害4次。 NL wocai:狂战士 模式下，若生命值不超过一半，耗能降至1。"
+  },
+  "wocai:RoundTen": {
+    "NAME": "凑个整",
+    "DESCRIPTION": "攻击牌每累计命中10次，对随机敌人造成 !M! 点伤害。 NL wocai:狂战士 达到3层时，每次命中计2次。"
+  },
+  "wocai:RageRelease": {
+    "NAME": "怒意释放",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点加1伤害。 NL wocai:狂战士 下也能发劲，每缺3点失去1点生命补足（向上取整）。 NL 消耗 。"
+  },
   "wocai:KillingIntent": {
     "NAME": "纯粹的杀意",
     "DESCRIPTION": "wocai:狂战士 首次达到或已达3层时，获得 [R] 。 NL 此后每回合开始时，若仍有至少3层，获得 [R] 。不叠加。"
@@ -198,6 +222,13 @@
   "wocai:DelayedCounter": {
     "NAME": "后发先至",
     "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL 消耗所有 wocai:发劲 ，每点增加1点伤害。"
+  },
+  "wocai:FistOfFury": {
+    "NAME": "饱含愤怒之拳",
+    "DESCRIPTION": "造成 !D! 点伤害2次。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害。上个敌方回合受攻击损失的生命可补足差额。 NL 结束回合。",
+    "EXTENDED_DESCRIPTION": [
+      "依次造成 !D! 、%d 点伤害。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害。上个敌方回合受攻击损失的生命可补足差额。 NL 结束回合。"
+    ]
   },
   "wocai:FarmersFists": {
     "NAME": "农夫三拳",

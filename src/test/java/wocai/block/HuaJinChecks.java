@@ -61,14 +61,14 @@ public final class HuaJinChecks {
                         "area bonus " + n);
                 int paid = HuaJinCounter.payment(n, upgraded ? 12 : 9);
                 int sum = 0;
-                for (int i = 0; i < 3; i++) sum += HuaJinCounter.punchBonus(paid, i);
+                for (int i = 0; i < 3; i++) sum += HuaJinCounter.punchBonus(paid, i, 3);
                 check(sum == Math.min(n, upgraded ? 12 : 9), "punches share one payment");
                 check(HuaJinCounter.punchDraw(paid) == Math.min(n / 4, upgraded ? 3 : 2),
                         "draw once per four points");
             }
         }
-        check(HuaJinCounter.punchBonus(4, 0) == 2 && HuaJinCounter.punchBonus(4, 1) == 1
-                && HuaJinCounter.punchBonus(4, 2) == 1, "4 points split 2/1/1");
+        check(HuaJinCounter.punchBonus(4, 0, 3) == 2 && HuaJinCounter.punchBonus(4, 1, 3) == 1
+                && HuaJinCounter.punchBonus(4, 2, 3) == 1, "4 points split 2/1/1");
         int left = 10 - HuaJinCounter.payment(10, 6);
         check(left == 4 && 3 + HuaJinCounter.areaBonus(left) == 5, "single before area");
         check(left - HuaJinCounter.payment(left, 10) == 0, "use remainder");
@@ -126,6 +126,19 @@ public final class HuaJinChecks {
         check(momentum.spend(6) == 2 && momentum.progress() == 0, "across payments");
         check(momentum.spend(9) == 1 && momentum.spend(10) == 2 && momentum.progress() == 4,
                 "multiple thresholds and remainder");
+        HuaJinCounter loss = new HuaJinCounter();
+        loss.recordAttackLoss(3);
+        loss.recordAttackLoss(4);
+        check(loss.previousLoss() == 0, "no early loss credit");
+        check(loss.nextTurn() == 0 && loss.previousLoss() == 7, "unblocked hits do not mint Fa Jin");
+        check(loss.nextTurn() == 0 && loss.previousLoss() == 0, "only the last enemy turn");
+        loss.resolveHit(10, 3);
+        loss.recordAttackLoss(7);
+        check(loss.nextTurn() == 3 && loss.previousLoss() == 7, "keep both amounts separate");
+        for (int points = 0; points <= 10; points++) {
+            check(HuaJinCounter.punchBonus(points, 0, 2) == (points + 1) / 2
+                    && HuaJinCounter.punchBonus(points, 1, 2) == points / 2, "two-punch split");
+        }
         System.out.println("HuaJin checks passed");
     }
 }
