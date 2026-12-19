@@ -3,7 +3,8 @@
 const assert = require("node:assert/strict")
 const pools = [
   {label:"首轮 35", sizes:[15,16,4], shield:[2,0,0], release:[1,1,0], raise:[1,1,0], deep:[0,0,1]},
-  {label:"当前 43", sizes:[19,20,4], shield:[3,1,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
+  {label:"第二轮 43", sizes:[19,20,4], shield:[3,1,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
+  {label:"当前 48", sizes:[20,23,5], shield:[5,3,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
   {label:"只扩到 71，关键牌不增加", sizes:[19,35,17], shield:[2,0,0], release:[1,1,0], raise:[1,1,0], deep:[0,0,1]}
 ]
 const clamp = x => Math.max(0,Math.min(100,x))
@@ -80,6 +81,7 @@ for(const pool of pools) {
   }
 }
 
+// 下列旧样本只衡量完整化解。部分抵挡也能蓄劲，不计入此处的完整化解概率。
 // 12 张初始，加入指定奖励。敌人第一回合单击 8。
 // 假设本回合至多用两费化劲；除特别标明保留外起手的发劲牌照常弃掉，
 // 下一回合只看能否抽到至少一张发劲牌，不模拟击杀与其他牌的效果。

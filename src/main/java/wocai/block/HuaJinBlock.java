@@ -34,6 +34,11 @@ public class HuaJinBlock extends GainBlockAction {
         return creature instanceof AbstractPlayer ? Fields.history.get(creature) : null;
     }
 
+    public static int remaining(AbstractCreature creature) {
+        HuaJinCounter counter = history(creature);
+        return counter == null ? 0 : counter.remaining();
+    }
+
     // Entering level two revokes the mark, not block or an already earned draw.
     public static void stopDeflecting(AbstractCreature creature) {
         HuaJinCounter counter = history(creature);

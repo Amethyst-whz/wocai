@@ -140,7 +140,7 @@
   },
   "wocai:Sparring": {
     "NAME": "陪练",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合下一张化劲牌额外提供4点 wocai:化劲 。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合下一张非陪练的化劲牌额外提供4点 wocai:化劲 。"
   },
   "wocai:JointLock": {
     "NAME": "分筋错骨手",
@@ -204,5 +204,25 @@
     "EXTENDED_DESCRIPTION": [
       "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 9，每消耗1点，依次使一拳伤害增加1点。"
     ]
+  },
+  "wocai:Intercept": {
+    "NAME": "截击",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 获得 !B! 点 wocai:化劲 。若目标意图攻击，化劲增加4点。"
+  },
+  "wocai:YieldToForce": {
+    "NAME": "以柔克刚",
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 化劲增加目标单段攻击意图伤害的一半，向下取整。"
+  },
+  "wocai:EndlessFlow": {
+    "NAME": "绵绵不绝",
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 将当前 wocai:化劲 翻倍。 NL 消耗 。"
+  },
+  "wocai:BorrowMomentum": {
+    "NAME": "借势",
+    "DESCRIPTION": "每累计消耗5点 wocai:发劲 ，获得 !M! 点 wocai:化劲 。"
+  },
+  "wocai:SideBySide": {
+    "NAME": "并肩作战",
+    "DESCRIPTION": "每打出1张攻击牌，获得2点 wocai:化劲 。 NL 每打出1张提供 格挡 或 wocai:化劲 的技能牌，对随机敌人造成3点伤害。"
   }
 }

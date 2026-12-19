@@ -34,6 +34,7 @@ public class FaJinCountPower extends TaijiPower {
         if (paid == 0) return false;
         power.flash();
         power.amount -= paid;
+        BorrowMomentumPower.onSpend(player, paid);
         power.updateDescription();
         if (power.amount == 0) ((FaJinCountPower) power).expire();
         return true;

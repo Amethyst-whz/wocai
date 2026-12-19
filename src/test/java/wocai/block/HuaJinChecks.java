@@ -19,11 +19,17 @@ public final class HuaJinChecks {
         check(counter.remaining() == Math.max(0, marked - damage * hits), "status amount");
         check(counter.current() == successes, "wrong count for " + damage + " x " + hits);
         check(rewards == Math.min(1, successes), "draw cap");
-        check(counter.nextTurn() == successes * damage, "convert fully absorbed damage");
+        check(counter.nextTurn() == Math.min(marked, damage * hits), "convert only marked absorption");
         check(counter.current() == 0 && counter.nextTurn() == 0, "no carry");
     }
 
     public static void main(String[] args) {
+        hits(29, 30, 1, 0);
+        hits(30, 30, 1, 1);
+        hits(16, 30, 1, 0);
+        hits(16, 10, 3, 1);
+        hits(40, 60, 1, 0);
+        hits(25, 10, 3, 2);
         hits(6, 8, 1, 0); // ordinary block may cover the rest, but does not count
         hits(6, 6, 1, 1);
         hits(6, 3, 2, 2);
@@ -91,7 +97,9 @@ public final class HuaJinChecks {
         c.armDraw();
         check(!c.resolveHit(0, 3), "non-attack");
         check(!c.resolveHit(9, 6), "partial block");
+        check(c.current() == 0 && c.earned() == 6, "only enemy absorption builds points");
         check(c.resolveHit(2, 2), "first full block");
+        check(c.earned() == 8, "full and partial absorption combine");
         c.armDraw();
         check(!c.resolveHit(2, 2) && c.current() == 2, "duplicate starter");
         c.nextTurn();
@@ -99,6 +107,18 @@ public final class HuaJinChecks {
         c.nextTurn();
         c.armDraw();
         check(c.resolveHit(3, 3), "reward available again");
+        check(DeflectionRules.intentBonus(-1) == 0, "no attack");
+        check(10 + DeflectionRules.intentBonus(30) == 25, "thirty");
+        check(14 + DeflectionRules.intentBonus(61) == 44, "odd hit rounds down");
+        check(10 + DeflectionRules.intentBonus(10) == 15, "single hit, not total");
+        check(4 + DeflectionRules.interceptBonus(false) == 4, "intercept idle");
+        check(4 + DeflectionRules.interceptBonus(true) == 8, "intercept attacking");
+        DeflectionRules.Momentum momentum = new DeflectionRules.Momentum();
+        check(momentum.spend(4) == 0 && momentum.progress() == 4, "partial progress");
+        check(momentum.spend(0) == 0 && momentum.progress() == 4, "no reward for expiring points");
+        check(momentum.spend(6) == 2 && momentum.progress() == 0, "across payments");
+        check(momentum.spend(9) == 1 && momentum.spend(10) == 2 && momentum.progress() == 4,
+                "multiple thresholds and remainder");
         System.out.println("HuaJin checks passed");
     }
 }

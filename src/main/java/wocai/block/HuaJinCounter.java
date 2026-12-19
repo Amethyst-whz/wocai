@@ -31,9 +31,11 @@ public final class HuaJinCounter {
     }
 
     public boolean resolveHit(int incoming, int absorbed) {
-        if (incoming <= 0 || absorbed != incoming) return false;
+        if (incoming <= 0 || absorbed <= 0) return false;
+        // Partial absorption earns points, but does not use up the first full deflection.
+        earned += Math.min(incoming, absorbed);
+        if (absorbed < incoming) return false;
         successes++;
-        earned += incoming;
         boolean reward = drawArmed;
         drawArmed = false;
         return reward;
