@@ -1,5 +1,6 @@
 package wocai.cards;
 
+import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
@@ -10,7 +11,7 @@ public class FarmersFists extends FaJinAttack {
     public static final String ID = "wocai:FarmersFists";
 
     public FarmersFists() {
-        super(ID, CardRarity.UNCOMMON, false, 2, 5, 9, 9);
+        super(ID, CardRarity.UNCOMMON, false, 2, 5, 9);
     }
 
     private final int[] hits = new int[3];
@@ -53,9 +54,15 @@ public class FarmersFists extends FaJinAttack {
         for (int value : hits) hit(player, target, value);
     }
 
+    @Override protected void afterRelease(AbstractPlayer player, int paid) {
+        int draw = HuaJinCounter.punchDraw(paid);
+        if (draw > 0) addToBot(new DrawCardAction(player, draw));
+    }
+
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
         upgradeDamage(1);
+        upgradeMagicNumber(3);
     }
 }

@@ -4,7 +4,7 @@ public class DelayedCounter extends FaJinAttack {
     public static final String ID = "wocai:DelayedCounter";
 
     public DelayedCounter() {
-        super(ID, CardRarity.COMMON, false, 1, 6, 8, 8);
+        super(ID, CardRarity.COMMON, false, 1, 6, ALL);
         selfRetain = true;
     }
 

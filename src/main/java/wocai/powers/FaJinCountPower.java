@@ -27,17 +27,17 @@ public class FaJinCountPower extends TaijiPower {
     }
 
     // Deduct synchronously so a replay cannot spend the same points twice.
-    public static boolean spend(AbstractCreature player, int limit) {
+    public static int spend(AbstractCreature player, int limit) {
         AbstractPower power = player.getPower(POWER_ID);
-        if (!(power instanceof FaJinCountPower)) return false;
+        if (!(power instanceof FaJinCountPower)) return 0;
         int paid = HuaJinCounter.payment(power.amount, limit);
-        if (paid == 0) return false;
+        if (paid == 0) return 0;
         power.flash();
         power.amount -= paid;
         BorrowMomentumPower.onSpend(player, paid);
         power.updateDescription();
         if (power.amount == 0) ((FaJinCountPower) power).expire();
-        return true;
+        return paid;
     }
 
     @Override public void updateDescription() {

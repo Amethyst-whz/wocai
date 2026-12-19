@@ -128,11 +128,12 @@
   },
   "wocai:BorrowForce": {
     "NAME": "借力打力",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 6，每消耗1点，伤害增加1点。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点加1伤害，每2点获得1点 wocai:化劲 。"
   },
   "wocai:CollateralDamage": {
     "NAME": "殃及池鱼",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 10，按比例增加最多6点伤害。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 !M! ，按比例增加最多6点伤害。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 !M! ，按比例增加最多9点伤害。"
   },
   "wocai:Instinct": {
     "NAME": "融入本能",
@@ -196,13 +197,13 @@
   },
   "wocai:DelayedCounter": {
     "NAME": "后发先至",
-    "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL wocai:发劲 8，每消耗1点，伤害增加1点。"
+    "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL 消耗所有 wocai:发劲 ，每点增加1点伤害。"
   },
   "wocai:FarmersFists": {
     "NAME": "农夫三拳",
-    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 9，每消耗1点，依次使一拳伤害增加1点。",
+    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害，每4点抽1张牌。",
     "EXTENDED_DESCRIPTION": [
-      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 9，每消耗1点，依次使一拳伤害增加1点。"
+      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害，每4点抽1张牌。"
     ]
   },
   "wocai:Intercept": {

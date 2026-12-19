@@ -40,7 +40,7 @@ public final class FaJinBadge {
         sb.setColor(1, 1, 1, alpha);
         sb.draw(icon, x - 32, y - 32, 32, 32, 64, 64, unit, unit, angle + 150, 0, 0, 128, 128, false, false);
         sb.setColor(saved);
-        FontHelper.renderFontCentered(sb, FontHelper.cardEnergyFont_L, Integer.toString(card.jinLimit),
+        FontHelper.renderFontCentered(sb, FontHelper.cardEnergyFont_L, card.jinBadge(),
                 x + 12 * unit * (cos + sin), y + 12 * unit * (sin - cos),
                 new Color(1f, 0.94f, 0.73f, alpha), 0.72f * scale);
     }

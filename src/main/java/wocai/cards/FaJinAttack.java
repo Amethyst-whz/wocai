@@ -12,16 +12,23 @@ import wocai.powers.BerserkerRules;
 import wocai.powers.FaJinCountPower;
 
 public abstract class FaJinAttack extends ConditionalStrike {
-    public final int jinLimit;
-    private final int maxBonus;
+    // A negative magic number is the normal unused value on cards without a numeric cap.
+    protected static final int ALL = -1;
 
-    protected FaJinAttack(String id, CardRarity rarity, boolean area, int cost, int base, int points, int maxBonus) {
+    final int jinLimit() {
+        return magicNumber == ALL ? Integer.MAX_VALUE : magicNumber;
+    }
+
+    final String jinBadge() {
+        return magicNumber == ALL ? "X" : Integer.toString(magicNumber);
+    }
+
+    protected FaJinAttack(String id, CardRarity rarity, boolean area, int cost, int base, int points) {
         super(id, CardType.ATTACK, rarity, area ? CardTarget.ALL_ENEMY : CardTarget.ENEMY, cost, false);
         tags.add(YeLinEnums.FA_JIN);
         isMultiDamage = area;
         baseDamage = damage = base;
-        jinLimit = points;
-        this.maxBonus = maxBonus;
+        baseMagicNumber = magicNumber = points;
     }
 
     private boolean canRelease(AbstractPlayer player) {
@@ -30,14 +37,18 @@ public abstract class FaJinAttack extends ConditionalStrike {
 
     @Override protected int extraDamage(AbstractMonster target) {
         AbstractPlayer player = AbstractDungeon.player;
-        return canRelease(player) ? HuaJinCounter.releaseBonus(FaJinCountPower.balance(player), jinLimit, maxBonus) : 0;
+        return canRelease(player) ? HuaJinCounter.payment(FaJinCountPower.balance(player), jinLimit()) : 0;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         calculateCardDamage(target);
-        if (canRelease(player)) FaJinCountPower.spend(player, jinLimit);
+        int paid = canRelease(player) ? FaJinCountPower.spend(player, jinLimit()) : 0;
         deal(player, target);
+        if (paid > 0) afterRelease(player, paid);
     }
+
+    /** Once per card, after queuing all hits. Only this payment counts. */
+    protected void afterRelease(AbstractPlayer player, int paid) {}
 
     protected void deal(AbstractPlayer player, AbstractMonster target) {
         if (isMultiDamage)

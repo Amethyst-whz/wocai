@@ -60,11 +60,12 @@ public final class HuaJinCounter {
         return Math.max(0, Math.min(balance, limit));
     }
 
-    /** Round the bonus once, before applying Strength and per-target modifiers. */
-    public static int releaseBonus(int balance, int limit, int maximum) {
-        if (limit <= 0) return 0;
-        return Math.round((float) maximum * payment(balance, limit) / limit);
-    }
+    /** Each reward uses the points actually spent on this card, without carry. */
+    public static int borrowedGuard(int paid) { return paid / 2; }
+    public static int punchDraw(int paid) { return paid / 4; }
+
+    /** Round once before applying Strength and per-target modifiers. */
+    public static int areaBonus(int paid) { return Math.round(0.6f * paid); }
 
     /** Cycle extra points through the three punches, left-right-left. */
     public static int punchBonus(int bonus, int index) {
