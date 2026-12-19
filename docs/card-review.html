@@ -28,7 +28,7 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 <body>
 <main>
 <header><div><small>我才　 /　叶麟　 ·　文案校对</small><h1>卡牌原文与升级对照</h1></div><button id="save">导出修改意见 .md</button></header>
-<p>共 63 种已实装牌。下表展开了数值与换行，能量图标写作「1 点能量」。攻击数值取基础值，实战会受狂战士等效果影响。点击「原始文本」可核对游戏标记。</p>
+<p>共 59 种已实装牌。下表展开了数值与换行，能量图标写作「1 点能量」。攻击数值取基础值，实战会受狂战士等效果影响。点击「原始文本」可核对游戏标记。</p>
 <details><summary>写通用规范，或查看容易混淆的效果</summary>
 <p>①「失去生命」绕过格挡。②「消耗」可能指这张牌自身，也可能指另一张手牌。③ 区分打出前、打出时和打出后，写清每回合的次数限制。④ 长句可以按动作先后拆行。</p>
 <label for="general">通用规范</label><textarea id="general" rows="3" placeholder="例如希望统一的动词、数字空格、断行和标点……"></textarea>
@@ -38,7 +38,7 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 <p><b>化劲</b>　计入格挡并优先消耗。每用化劲挡住1点敌方攻击伤害，积蓄1点发劲。独立挡完一段才算化劲成功。<br>狂战士达到2层时，已有和新获得的化劲均转为普通格挡。</p>
 <p><b>发劲</b>　自动消耗发劲，最多消耗右上角标注的点数。按消耗比例增伤，四舍五入。没有发劲也可打出。<br>狂战士模式下仍可打出，不消耗发劲，也不获得发劲加伤。</p>
 <p><b>命令</b>　直至下回合结束前，不完成命令无法正常出牌。</p></details>
-<div id="bar"><button id="live" class="active">已实装 63</button><button id="draft">草案与旧稿 85</button><input id="q" type="search" placeholder="搜牌名、角色、措辞或编号" aria-label="搜索"><select id="kind" aria-label="筛选"></select><button id="raw">原始文本</button><button id="marked">仅看批注</button></div>
+<div id="bar"><button id="live" class="active">已实装 59</button><button id="draft">草案与旧稿 85</button><input id="q" type="search" placeholder="搜牌名、角色、措辞或编号" aria-label="搜索"><select id="kind" aria-label="筛选"></select><button id="raw">原始文本</button><button id="marked">仅看批注</button></div>
 <p id="draftHint" hidden>这里汇总有明确牌名或效果的历史提案，括号内是升级值。部分牌已有替代方案，部分仅有机制方向。旧稿与现行规则冲突时以当前实装为准。</p>
 <div id="status" role="status"></div>
 <div class="legend" id="legend"></div><div id="cards"></div>
@@ -860,66 +860,6 @@ const live=[
   ],
   "raw": "所有敌人本回合失去 !M! 点 力量 ，并获得1层 虚弱 。 NL 消耗 。",
   "note": "先临时降低力量，再施加虚弱。人工制品挡住降力时，回合结束不返还力量。"
- },
- {
-  "key": "C57",
-  "name": "头顶万物",
-  "who": "宫彩彩",
-  "rarity": "普通",
-  "type": "技能",
-  "cost": "1",
-  "id": "wocai:BalanceTraining",
-  "desc": [
-   "获得 7 点 格挡 。\n选择弃牌堆中的1张牌，放到抽牌堆顶。",
-   "获得 10 点 格挡 。\n选择弃牌堆中的1张牌，放到抽牌堆顶。"
-  ],
-  "raw": "获得 !B! 点 格挡 。 NL 选择弃牌堆中的1张牌，放到抽牌堆顶。",
-  "note": "弃牌堆空时仍获得格挡。"
- },
- {
-  "key": "C58",
-  "name": "作业借我抄一下",
-  "who": "宫彩彩",
-  "rarity": "罕见",
-  "type": "技能",
-  "cost": "1 → 0",
-  "id": "wocai:CopyHomework",
-  "desc": [
-   "选择手中1张不同名的技能牌。\n下回合开始时获得其 复制品 ，具有 虚无 和 消耗 。\n消耗 。",
-   "选择手中1张不同名的技能牌。\n下回合开始时获得其 复制品 ，具有 虚无 和 消耗 。\n消耗 。"
-  ],
-  "raw": "选择手中1张不同名的技能牌。 NL 下回合开始时获得其 复制品 ，具有 虚无 和 消耗 。 NL 消耗 。",
-  "note": "保留原牌。下回合获得一张复制品，不可选择同名牌。"
- },
- {
-  "key": "C59",
-  "name": "第九颗行星",
-  "who": "宫彩彩",
-  "rarity": "普通",
-  "type": "技能",
-  "cost": "1",
-  "id": "wocai:NinthPlanet",
-  "desc": [
-   "获得 7 点 格挡 。\n选择手中1张基础牌，本回合其费用变为0。",
-   "获得 10 点 格挡 。\n选择手中1张基础牌，本回合其费用变为0。"
-  ],
-  "raw": "获得 !B! 点 格挡 。 NL 选择手中1张基础牌，本回合其费用变为0。",
-  "note": "基础牌按稀有度判断，已升级的也能选。"
- },
- {
-  "key": "C60",
-  "name": "躲到身后",
-  "who": "宫彩彩",
-  "rarity": "普通",
-  "type": "技能",
-  "cost": "0",
-  "id": "wocai:TakeCover",
-  "desc": [
-   "获得 3 点 格挡 。\n若本回合上一张牌为技能牌，额外获得4点 格挡 。",
-   "获得 5 点 格挡 。\n若本回合上一张牌为技能牌，额外获得4点 格挡 。"
-  ],
-  "raw": "获得 !B! 点 格挡 。 NL 若本回合上一张牌为技能牌，额外获得4点 格挡 。",
-  "note": "看本回合紧邻的上一张牌。"
  },
  {
   "key": "C61",

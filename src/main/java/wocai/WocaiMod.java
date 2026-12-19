@@ -361,10 +361,6 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.SideBySide());
         YeLinRewards.register(new wocai.cards.MayICapture());
         YeLinRewards.register(new wocai.cards.KillerSerenade());
-        YeLinRewards.register(new wocai.cards.BalanceTraining());
-        YeLinRewards.register(new wocai.cards.CopyHomework());
-        YeLinRewards.register(new wocai.cards.NinthPlanet());
-        YeLinRewards.register(new wocai.cards.TakeCover());
         YeLinRewards.register(new wocai.cards.QuietPrayer());
         BaseMod.addCard(new wocai.cards.LawOfAttraction());
         BaseMod.addCard(new wocai.cards.WishGranted());
