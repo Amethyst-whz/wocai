@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阴阳散手 · 四张牌试算｜我才</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:32px 20px 60px;background:#f5f3eb;color:#173b39;font:16px/1.7 "Microsoft YaHei",sans-serif}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-family:"SimSun",serif}h2{font-size:21px;margin:0}p{margin:8px 0}small,summary{color:#79613c;font-size:14px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:18px}article,section,footer{padding:18px;border-radius:8px;border:1px solid #d1d6ce;background:#fffefa}section,footer{margin:20px 0}section{background:#143f3d;color:#fff}section p{color:#c8e6de;font-size:14px}article{border-top:4px solid #25726d}article:nth-child(3){border-top-color:#40669a}article:nth-child(4){border-top-color:#ba8223}article:has(input:checked){box-shadow:0 0 0 2px #cb923f}label,summary,button{cursor:pointer}input,button,textarea{font:inherit;accent-color:#b8802c}input[type=number]{width:62px;margin-right:12px;border:1px solid #dcded3;border-radius:5px;background:#f8f7ed;padding:0 5px}input[type=checkbox]{width:17px;height:17px;vertical-align:-2px}.opts{display:flex;gap:9px;flex-wrap:wrap}article small{float:right;line-height:34px}output{display:block;background:#e6f1ed;padding:10px 12px;border-radius:5px;color:#145149;font-weight:bold;margin:14px 0}details p,.sub{font-size:14px;color:#4c625f}textarea{width:100%;font-size:15px;background:#faf9f4;border:1px solid #d4d4ca;border-radius:5px;padding:8px;resize:vertical;margin-top:10px}button{color:white;background:#185b54;border:0;border-radius:6px;padding:5px 15px}#msg{margin-left:15px;font-size:14px}
+</style></head>
+<body><small>我才　／　叶麟与任小芹　／　已实装，待实测</small><h1>阴阳散手 · 四张牌试算</h1>
+<p>两张负责接招，两张负责出手。勾选要反馈的牌，填好实测批注后复制回对话。括号内为升级值。</p>
+<section><div class="opts">
+<label><input id="up" type="checkbox"> 升级</label><label>已有化劲 <input id="guard" type="number" min="0" max="999" value="6"></label><label>敌人单段伤害 <input id="hit" type="number" min="1" max="999" value="5"></label><label>段数 <input id="count" type="number" min="1" max="50" value="5"></label>
+</div><p>这组输入单独试算「连退五步」。下方按钮可把实际挡住的数值用于反击。</p>
+<div class="opts"><label>可用发劲 <input id="jin" type="number" min="0" max="999" value="10"></label><label>敌人格挡 <input id="enemy" type="number" min="0" max="999" value="20"></label><label><input id="paid" type="checkbox" checked> 上张牌花过发劲</label></div>
+<p>常态，无力量、易伤、遗物或其他修正。每张牌单独试算。下方两张攻击牌共用输入值，不会互相扣除。狂战士一层停发劲，二层起化劲转普通格挡并停止回补。</p>
+<button id="carry" style="background:#f4d394;color:#273c35">把「连退五步」实际挡住的点数填入发劲</button></section>
+<main></main><footer><b>选牌记录</b><p class="sub">勾选和批注仅保存在当前浏览器。不会自动提交或修改游戏。</p><button id="copy">复制选择与批注</button><span id="msg"></span><textarea id="out" rows="3" aria-label="选牌清单" readonly></textarea></footer>
+<script>
+const cards=[
+ [
+  "铁板桥",
+  "任小芹",
+  "普通",
+  "攻击",
+  1,
+  "造成 4（6）点伤害，获得 4（5）点化劲。可将弃牌堆中 1 张发劲牌放到抽牌堆顶。",
+  "157《无法防御》",
+  "铁板桥",
+  "004 伸手来抓，小芹后仰贴地躲过擒抱，再从下方踢中他。取材于躲闪接反击，挑牌是玩法改编。",
+  "第 28355～28357 行。取 004 向前扑、小芹贴地后仰的侧面。",
+  "把「借力打力」置顶，接下来没有额外抽牌或洗牌时，下回合就能摸到它。置顶占正常抽牌名额，不额外抽。没有合适的牌也能打。"
+ ],
+ [
+  "连退五步",
+  "叶麟",
+  "普通",
+  "技能",
+  1,
+  "获得 5（8）点化劲。直到下回合开始，每用化劲完整挡下 1 段攻击，立即再获得 3 点化劲。最多 5 次。此效果不叠加。",
+  "1155《你的就是我的》",
+  "连退五步",
+  "叶麟接下从海水中助跑而来的小芹的侧踢，连退五步才卸尽力道。当时操控小芹的是小茵。原著是一脚，五次回补是游戏改编。",
+  "第 163783 行。用脚下连续退步和水花表现卸力。",
+  "适合连击。回补只发生在完整化解后，赶在下一段之前生效。重复出牌照给基础化劲，共享同一份五次上限。回补固定为 3，不触发或消耗陪练。"
+ ],
+ [
+  "肋下追踢",
+  "任小芹",
+  "罕见",
+  "攻击",
+  1,
+  "造成 6（8）点伤害。发劲 4（6），每点加 1 伤害。若本回合上一张牌实际消耗过发劲，本牌耗能降至 0。",
+  "902《农夫三拳》、903《刀刀见血》",
+  "踢在肋下",
+  "叶麟打完三拳去抢煤气罐，络腮胡子爬起来想再冲，小芹一脚踢中肋下。次章明确说她可以用腿发劲。这一脚是否发劲，原文没明说。",
+  "第 133592、133673 行。取楼梯口小芹侧踢、叶麟抱罐。",
+  "上张牌花光发劲也能零费追击。上一张只带发劲标签却没花点数时不减费。没有前置时仍能独立发劲。"
+ ],
+ [
+  "浸透劲",
+  "叶麟",
+  "稀有",
+  "攻击",
+  2,
+  "造成 12（16）点伤害。发劲 10（14），每点使第二击造成 2 点伤害。第二击无视格挡。",
+  "1003《三十二代》、1038《宇宙第一》、1039《浸透劲》",
+  "右手背",
+  "任老爷子传功后，叶麟与陈顾先交手。右掌击向脚跟，单手没打成，左掌随即补在右手背上，勉强完成两次发劲。",
+  "第 145669、149786、149845 行。双掌叠击和对手悬起的脚跟同框，避开普通正拳。",
+  "没有发劲只打第一击。第二击合并为一段，仅穿过现有格挡，不移除格挡，仍受无实体、无敌等伤害限制。没有额外返费、抽牌或消耗。"
+ ]
+];
+function retreat(guard,hit,count,up){
+ let left=guard+(up?8:5),saved=0,full=0,added=0;
+ for(let i=0;i<count;i++){
+  const amount=Math.min(left,hit);saved+=amount;left-=amount;
+  if(amount===hit){full++;if(full<=5){left+=3;added+=3}}
+ }
+ return {saved,full,left,added,lost:hit*count-saved}
+}
+function preview(up,guard,hit,count,jin,enemy,paid){
+ const r=retreat(guard,hit,count,up),k=Math.min(jin,up?6:4),b=Math.min(jin,up?14:10),base=up?16:12;
+ return [
+  (up?6:4)+' 伤害 · '+(up?5:4)+' 化劲 · 可置顶 1 张发劲牌',
+  '完整化解 '+r.full+' 段 · 回补 '+r.added+' 点 · 剩余 '+r.left+' 化劲 · 失去 '+r.lost+' 生命 · 积蓄 '+r.saved+' 发劲',
+  (paid?0:1)+' 费 · '+((up?8:6)+k)+' 伤害 · 花 '+k+' 发劲 · 剩余 '+(jin-k),
+  base+' ＋ '+(2*b)+' 伤害 · 实际打掉 '+(Math.max(0,base-enemy)+2*b)+' 生命 · 敌方剩 '+Math.max(0,enemy-base)+' 格挡 · 剩余 '+(jin-b)+' 发劲'
+ ]
+}
+const $=id=>document.getElementById(id),num=id=>Math.min(+$(id).max,Math.max(+$(id).min,Math.floor(+$(id).value||0)));
+const key='wocai.yinyangFour.v1';let notes=[];
+try{notes=JSON.parse(localStorage.getItem(key))||[]}catch{}
+cards.forEach(([name,role,r,t,c,e,ch,kw,story,art,rule],i)=>{
+ const a=document.createElement('article');
+ a.innerHTML='<small>'+role+' · '+r+' · '+c+' 费'+t+'</small><h2><label><input type="checkbox"> 0'+(i+1)+' '+name+'</label></h2><p>'+e+'</p><output></output><p class="sub">'+rule+'</p><details><summary>原著　'+ch+'</summary><p>'+story+'</p><p>检索「'+kw+'」。'+art+'</p></details><textarea rows="1" aria-label="'+name+'批注" placeholder="数值、效果或取舍…"></textarea>';
+ a.querySelector('input').checked=!!notes[i]?.[0];a.querySelector('textarea').value=notes[i]?.[1]||'';document.querySelector('main').append(a);
+});
+function render(){
+ const samples=preview($('up').checked,num('guard'),num('hit'),num('count'),num('jin'),num('enemy'),$('paid').checked);
+ const list=[];notes=Array.from(document.querySelectorAll('article'),(el,i)=>{
+ el.querySelector('output').textContent=samples[i];const a=el.querySelector('input').checked,b=el.querySelector('textarea').value;
+ if(a||b.trim())list.push((a?'反馈 ':'待议 ')+cards[i][0]+'　'+b.trim());return[a,b];
+ });
+ try{localStorage.setItem(key,JSON.stringify(notes))}catch{}
+ $('msg').textContent='选中 '+notes.filter(n=>n[0]).length+' 张';$('out').value=list.join('\n');
+}
+$('carry').onclick=()=>{$('jin').value=retreat(num('guard'),num('hit'),num('count'),$('up').checked).saved;render()};
+$('copy').onclick=async()=>{if(!$('out').value)return;try{await navigator.clipboard.writeText($('out').value);$('msg').textContent='已复制'}catch{$('out').select();$('msg').textContent='请按 Ctrl+C 复制'}};
+document.addEventListener('input',render);render();
+</script></body></html>

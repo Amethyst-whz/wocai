@@ -23,8 +23,14 @@ public abstract class FaJinAttack extends ConditionalStrike {
         return magicNumber == ALL ? "X" : Integer.toString(magicNumber);
     }
 
+    protected boolean spentOnLastUse;
+
     protected FaJinAttack(String id, CardRarity rarity, boolean area, int cost, int base, int points) {
-        super(id, CardType.ATTACK, rarity, area ? CardTarget.ALL_ENEMY : CardTarget.ENEMY, cost, false);
+        this(id, rarity, area, cost, base, points, false);
+    }
+
+    protected FaJinAttack(String id, CardRarity rarity, boolean area, int cost, int base, int points, boolean xiaoqin) {
+        super(id, CardType.ATTACK, rarity, area ? CardTarget.ALL_ENEMY : CardTarget.ENEMY, cost, xiaoqin);
         tags.add(YeLinEnums.FA_JIN);
         isMultiDamage = area;
         baseDamage = damage = base;
@@ -43,9 +49,16 @@ public abstract class FaJinAttack extends ConditionalStrike {
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         calculateCardDamage(target);
         int paid = canRelease(player) ? FaJinCountPower.spend(player, jinLimit()) : 0;
+        spentOnLastUse = paid > 0;
         beforeRelease(player, paid);
         deal(player, target);
         if (paid > 0) afterRelease(player, paid);
+    }
+
+    static boolean lastCardSpentJin() {
+        if (AbstractDungeon.actionManager == null || played().isEmpty()) return false;
+        Object last = played().get(played().size() - 1);
+        return last instanceof FaJinAttack && ((FaJinAttack) last).spentOnLastUse;
     }
 
     protected void beforeRelease(AbstractPlayer player, int paid) {}

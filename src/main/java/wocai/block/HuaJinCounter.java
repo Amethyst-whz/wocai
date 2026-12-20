@@ -6,6 +6,20 @@ public final class HuaJinCounter {
     private int beforeHit;
     private int incoming;
     private int successes;
+    private boolean retreatActive;
+    private int retreatUses;
+
+    public void armRetreat() { retreatActive = true; }
+    public void stopRetreat() { retreatActive = false; }
+    public int retreatsLeft() { return retreatActive ? 5 - retreatUses : 0; }
+
+    // Called once after resolving a hit, never during ordinary block loss.
+    public int retreatBonus(int successesBeforeHit) {
+        if (successes <= successesBeforeHit || retreatsLeft() == 0) return 0;
+        retreatUses++;
+        return 3;
+    }
+
     private int earned;
     // HP actually lost is a one-turn fallback, never part of the spendable Fa Jin pool.
     private int pendingLoss;
@@ -56,6 +70,8 @@ public final class HuaJinCounter {
         int points = earned;
         earned = 0;
         successes = 0;
+        retreatActive = false;
+        retreatUses = 0;
         drawArmed = false;
         return points;
     }

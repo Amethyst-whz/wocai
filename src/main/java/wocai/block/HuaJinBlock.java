@@ -78,10 +78,16 @@ public class HuaJinBlock extends GainBlockAction {
         return counter == null ? 0 : counter.remaining();
     }
 
+    public static void armRetreat(AbstractPlayer player) {
+        if (BerserkerRules.canDeflect(BerserkerModePower.level(player)))
+            ensureHistory(player).armRetreat();
+    }
+
     // Entering level two revokes the mark, not block or an already earned draw.
     public static void stopDeflecting(AbstractCreature creature) {
         HuaJinCounter counter = history(creature);
         if (counter == null) return;
+        counter.stopRetreat();
         counter.spend(counter.remaining());
         AbstractPower power = creature.getPower(HuaJinPower.POWER_ID);
         if (power instanceof HuaJinPower) ((HuaJinPower) power).refreshAfterLoss();
@@ -124,11 +130,20 @@ public class HuaJinBlock extends GainBlockAction {
         public static int Postfix(int result, AbstractCreature creature, DamageInfo info, int damage) {
             HuaJinCounter counter = history(creature);
             if (counter == null) return result;
+            int beforeHit = counter.current();
             boolean draw = counter.finishHit();
+            int bonus = counter.retreatBonus(beforeHit);
+            if (bonus > 0) {
+                // Restore before the next hit, even for monsters dealing several hits in one action.
+                // Only the actual block gain is marked, and none of it counts toward this hit.
+                int before = creature.currentBlock;
+                creature.addBlock(bonus);
+                counter.gain(creature.currentBlock - before);
+            }
             AbstractPower power = creature.getPower(HuaJinPower.POWER_ID);
             if (power != null) {
                 power.updateDescription();
-                if (draw) power.flash();
+                if (draw || bonus > 0) power.flash();
             }
             if (draw) {
                 AbstractDungeon.actionManager.addToBottom(new ApplyPowerAction(creature, creature,

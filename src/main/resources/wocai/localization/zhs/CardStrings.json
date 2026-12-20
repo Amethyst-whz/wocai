@@ -223,6 +223,28 @@
     "NAME": "后发先至",
     "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL 消耗所有 wocai:发劲 ，每点增加1点伤害。"
   },
+  "wocai:IronBridge": {
+    "NAME": "铁板桥",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 获得 !B! 点 wocai:化劲 。 NL 可将弃牌堆中的1张 wocai:发劲 牌放到抽牌堆顶。",
+    "EXTENDED_DESCRIPTION": [
+      "选择1张发劲牌放到抽牌堆顶，或取消。"
+    ]
+  },
+  "wocai:FiveStepRetreat": {
+    "NAME": "连退五步",
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 直到下回合开始，每完整化解一段攻击，获得3点 wocai:化劲 。 NL 最多5次，不叠加。"
+  },
+  "wocai:RibKick": {
+    "NAME": "肋下追踢",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点加1伤害。 NL 若本回合上一张牌消耗过发劲，本牌耗能为0。"
+  },
+  "wocai:PenetratingPalm": {
+    "NAME": "浸透劲",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点使第二击造成2点伤害。 NL 第二击无视 格挡 。",
+    "EXTENDED_DESCRIPTION": [
+      "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点使第二击造成2点伤害。 NL 第二击造成%d点伤害，无视 格挡 。"
+    ]
+  },
   "wocai:FistOfFury": {
     "NAME": "饱含愤怒之拳",
     "DESCRIPTION": "造成 !D! 点伤害2次。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害。上个敌方回合受攻击损失的生命可补足差额。 NL 结束回合。",

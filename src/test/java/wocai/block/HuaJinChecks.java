@@ -23,7 +23,47 @@ public final class HuaJinChecks {
         check(counter.current() == 0 && counter.nextTurn() == 0, "no carry");
     }
 
+    private static int retreatHit(HuaJinCounter counter, int damage) {
+        int before = counter.current();
+        counter.beginHit(damage);
+        counter.spend(damage);
+        counter.finishHit();
+        int refill = counter.retreatBonus(before);
+        counter.gain(refill);
+        return refill;
+    }
+
+    private static void retreats() {
+        for (int initial : new int[]{11, 14}) {
+            HuaJinCounter counter = new HuaJinCounter();
+            counter.gain(initial);
+            counter.armRetreat();
+            for (int i = 0; i < 5; i++) retreatHit(counter, 5);
+            check(counter.remaining() == (initial == 11 ? 0 : 4), "retreat remainder");
+            check(counter.nextTurn() == (initial == 11 ? 23 : 25), "actual absorption only");
+            check(counter.retreatsLeft() == 0, "retreat expires");
+        }
+        HuaJinCounter counter = new HuaJinCounter();
+        counter.gain(3);
+        counter.armRetreat();
+        for (int i = 0; i < 5; i++) {
+            counter.armRetreat();
+            check(retreatHit(counter, 3) == 3 && counter.remaining() == 3, "exact depletion");
+        }
+        counter.armRetreat();
+        check(retreatHit(counter, 3) == 0 && counter.nextTurn() == 18, "five shared refills");
+        counter.gain(11);
+        counter.armRetreat();
+        check(retreatHit(counter, 25) == 0 && counter.retreatsLeft() == 5, "partial deflection");
+        check(counter.nextTurn() == 11, "large hit");
+        counter.armRetreat();
+        counter.gain(5);
+        counter.stopRetreat();
+        check(retreatHit(counter, 5) == 0, "berserker stops refills");
+    }
+
     public static void main(String[] args) {
+        retreats();
         hits(29, 30, 1, 0);
         hits(30, 30, 1, 1);
         hits(16, 30, 1, 0);
