@@ -24,7 +24,7 @@ public class PentosStrike extends CharacterCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         addToBot(new DamageAllEnemiesAction(player, multiDamage, damageTypeForTurn, AttackEffect.BLUNT_HEAVY));
-        addToBot(CalmAmyPower.issue(player, AmyOrders.Kind.SKILLS, magicNumber));
+        addToBot(CalmAmyPower.issue(player, AmyOrders.Kind.ATTACKS, magicNumber));
     }
 
     @Override public void upgrade() {

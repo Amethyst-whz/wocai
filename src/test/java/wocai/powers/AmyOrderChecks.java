@@ -14,45 +14,62 @@ public final class AmyOrderChecks {
         AmyOrders book = new AmyOrders();
         book.issue(MIX, 1);
         book.issue(TEAM, 1);
-        check(book.play(false, false, true, false, "AMY").isEmpty(), "first skill");
+        check(book.play(false, true, false, "AMY").isEmpty(), "first skill");
         book.issue(YELIN, 4);
-        check(book.play(true, true, false, true, "YE_LIN").isEmpty(), "ignore autoplay");
         check(!book.completed(), "no early discount");
-        List<Order> done = book.play(false, true, false, true, "YE_LIN");
+        List<Order> done = book.play(true, false, true, "YE_LIN");
         check(done.size() == 3 && done.get(0).kind == MIX && done.get(1).kind == TEAM
                 && done.get(2).reward == 4, "three simultaneous rewards");
         check(book.completed() && book.pending().isEmpty(), "discount while no pending orders");
         check(book.assist(done.get(0)).isEmpty(), "no double assist");
-        book.finish(0);
+        book.finish();
         check(!book.completed(), "no carry");
-        book.issue(SKILLS, 6);
-        book.issue(HITS, 3);
+        book.issue(ATTACKS, 6);
+        book.issue(COMMISSION, 4);
         book.issue(MIX, 1);
-        check(book.play(false, true, false, false, "AMY").isEmpty(), "attack first");
-        check(book.hit().isEmpty() && book.hit().isEmpty(), "first two hits");
         book.issue(HITS, 2);
-        check(book.hit().get(0).reward == 3 && book.pending().get(2).progress() == 1, "late order has its own progress");
-        check(book.play(false, false, true, false, "WINNIE").get(0).kind == MIX, "skill completes mix before choice");
+        check(book.play(false, true, false, "AMY").isEmpty(), "first automatic skill");
+        done = book.play(true, false, true, "YE_LIN");
+        check(done.size() == 2 && done.get(0).kind == COMMISSION && done.get(1).kind == MIX, "commission and mix");
+        check(book.hit().isEmpty() && book.hit().isEmpty() && book.hit().get(0).kind == HITS, "automatic combo");
+        check(book.pending().get(0).progress() == 1, "three hits are one attack");
+        check(book.play(true, false, false, "AMY").get(0).kind == ATTACKS, "two attacks");
+        book.finish();
+
+        book.issue(COMMISSION, 4);
+        book.issue(COMMISSION, 7);
+        book.issue(HITS, 3);
         Order second = book.pending().get(1);
-        check(book.assist(second).get(0).reward == 2 && book.pending().size() == 1, "select only second");
-        check(book.play(false, false, false, false, null).isEmpty(), "other cards allowed");
-        check(book.play(false, false, true, false, "AMY").get(0).reward == 6, "second skill");
-        book.finish(10);
-        book.issue(TEAM, 1);
-        book.play(false, false, true, false, "AMY");
-        book.play(false, true, false, false, "AMY");
-        book.play(false, false, true, false, null);
-        check(!book.completed(), "same character and unassigned cards");
-        check(book.play(false, false, false, false, "SHU_SHA").size() == 1, "partner power counts");
-        for (int block = 0; block <= 40; block++) {
-            book.issue(DEFEND, 4);
-            book.issue(DEFEND, 6);
-            book.issue(SKILLS, 7);
-            check(book.finish(block).size() == (block >= 20 ? 2 : 0), "end snapshot " + block);
-            check(book.pending().isEmpty() && !book.completed(), "expiry");
+        check(book.assist(second).get(0).reward == 7 && book.pending().size() == 2, "select only second");
+        check(book.play(false, false, false, null).isEmpty(), "other cards allowed");
+        check(book.play(true, false, false, "AMY").get(0).reward == 4, "other commission pays");
+        book.finish();
+        check(book.pending().isEmpty() && !book.completed(), "expire after turn");
+
+        AmyOrders.Tips tips = new AmyOrders.Tips();
+        check(tips.complete(TEAM) == 0 && tips.complete(TEAM) == 0, "record before playing tips");
+        check(tips.activate() == 10 && tips.activate() == 0, "one payout even with duplicate tips");
+        check(tips.complete(TEAM) == 0 && tips.complete(HITS) == 10, "only new kinds earn money");
+        int total = 20;
+        for (int i = 0; i < 20; i++)
+            for (AmyOrders.Kind k : AmyOrders.Kind.values()) total += tips.complete(k);
+        check(total == AmyOrders.Kind.values().length * 10, "bounded gold");
+        check(new AmyOrders.Tips().activate() == 0, "fresh combat");
+        for (int i = 1; i <= 30; i++) {
+            check((wocai.relics.SupportClock.untilVolley(i) == 0) == (i % 5 == 3), "volley turn " + i);
         }
-        book.issue(DEFEND, 4);
-        check(book.assist(book.pending().get(0)).get(0).reward == 4 && book.finish(20).isEmpty(), "assisted heal once");
-        System.out.println("Amy optional orders passed");
+        java.util.List<Byte> moves = new java.util.ArrayList<>(java.util.Arrays.asList((byte) 3, (byte) 6));
+        int[] tries = {0};
+        check(!MoveTrials.find(moves, (byte) 6, () -> {
+            check(moves.size() == 1, "discard failed attacks");
+            moves.add((byte) ++tries[0]);
+            return false;
+        }), "attack-only enemy keeps original move");
+        check(tries[0] == 8 && moves.size() == 2 && moves.get(1) == 6, "bounded retry and restored history");
+        check(MoveTrials.find(moves, (byte) 6, () -> {
+            moves.add((byte) ++tries[0]);
+            return tries[0] == 10;
+        }) && moves.size() == 2 && moves.get(0) == 3 && moves.get(1) == 10, "replace only scheduled move");
+        System.out.println("Amy orders, tips, support timing and move history passed");
     }
 }

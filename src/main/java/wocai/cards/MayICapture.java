@@ -14,7 +14,7 @@ public class MayICapture extends DuelCard {
 
     public MayICapture() {
         super(ID, CardType.ATTACK, CardRarity.COMMON, CardTarget.ENEMY, 1, YeLinEnums.GONG_CAI_CAI);
-        baseDamage = damage = 8;
+        baseDamage = damage = 6;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {

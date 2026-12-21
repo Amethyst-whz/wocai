@@ -75,13 +75,14 @@ public class WocaiMod implements
         BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
                 wocai.events.ShuShaDinner.ID, wocai.events.ShuShaDinner.class)
                 .playerClass(wocai.enums.YeLinEnums.YELIN)
-                .dungeonID(com.megacrit.cardcrawl.dungeons.TheCity.ID)
+                .dungeonID(com.megacrit.cardcrawl.dungeons.Exordium.ID)
                 .create());
         BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
                 wocai.events.KeywordSix.ID, wocai.events.KeywordSix.class)
                 .playerClass(wocai.enums.YeLinEnums.YELIN)
                 .dungeonID(com.megacrit.cardcrawl.dungeons.TheCity.ID)
                 .create());
+        wocai.events.StoryEvent.register();
         //This loads the image used as an icon in the in-game mods menu.
         Texture badgeTexture = TextureLoader.getTexture(imagePath("badge.png"));
         //Set up the mod information displayed in the in-game mods menu.
@@ -328,6 +329,7 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.LoneWolf());
         BaseMod.addCard(new wocai.cards.BeefStew());
         BaseMod.addCard(new wocai.cards.PoliceRevolver());
+        BaseMod.addCard(new wocai.cards.LovePotion());
         YeLinRewards.register(new wocai.cards.BloodBluff());
         YeLinRewards.register(new wocai.cards.RunawayMelon());
         YeLinRewards.register(new wocai.cards.AmyCommission());
@@ -365,7 +367,6 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.Diversion());
         YeLinRewards.register(new wocai.cards.DiaryHero());
         YeLinRewards.register(new wocai.cards.PincerAttack());
-        YeLinRewards.register(new wocai.cards.LifelongRival());
         YeLinRewards.register(new wocai.cards.ChalkTip());
         YeLinRewards.register(new wocai.cards.LeftAndRight());
         YeLinRewards.register(new wocai.cards.FanTheFlames());
@@ -400,6 +401,10 @@ public class WocaiMod implements
     @Override
     public void receiveEditRelics() {
         // 告诉游戏把这个遗物加进池子里（设为 SHARED 通用池，防止因为职业颜色问题报错）
+        BaseMod.addRelic(new wocai.relics.PlasticRing(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.Successor(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.LittleRabbit(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.VirtualMonitor(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.BlackGoldCard(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.BorrowedImage(), basemod.helpers.RelicType.SHARED);
         basemod.BaseMod.addRelic(new wocai.relics.YeLin_Relic(), basemod.helpers.RelicType.SHARED);

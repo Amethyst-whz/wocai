@@ -1,7 +1,6 @@
 package wocai.util;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -83,25 +82,14 @@ public class TextureLoader {
 
     public static String getCardTextureString(final String cardName, final AbstractCard.CardType cardType)
     {
-        String textureString = imagePath("cards/" + cardType.name().toLowerCase(Locale.ROOT) + "/" + cardName + ".png");
+        String folder = cardType == AbstractCard.CardType.ATTACK ? "attack"
+                : cardType == AbstractCard.CardType.POWER ? "power" : "skill";
+        return getCardTextureString(cardName, cardType, imagePath("cards/" + folder + "/default.png"));
+    }
 
-        FileHandle h = Gdx.files.internal(textureString);
-        if (!h.exists())
-        {
-            switch (cardType) {
-                case ATTACK:
-                    textureString = imagePath("cards/attack/default.png");
-                    break;
-                case POWER:
-                    textureString = imagePath("cards/power/default.png");
-                    break;
-                default:
-                    textureString = imagePath("cards/skill/default.png");
-                    break;
-            }
-        }
-
-        return textureString;
+    public static String getCardTextureString(String cardName, AbstractCard.CardType cardType, String fallback) {
+        String path = imagePath("cards/" + cardType.name().toLowerCase(Locale.ROOT) + "/" + cardName + ".png");
+        return Gdx.files.internal(path).exists() ? path : fallback;
     }
 
     private static void loadTexture(final String textureString) throws GdxRuntimeException {

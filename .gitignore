@@ -6,3 +6,6 @@
 *.jar
 .DS_Store
 Thumbs.db
+# Private art notes and optional local game assets
+/docs/card-art.md
+/local-art/

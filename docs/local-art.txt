@@ -1,0 +1,16 @@
+cards/attack/Strike_YeLin.png
+cards/attack/Strike_YeLin_p.png
+cards/attack/OpeningStrike.png
+cards/attack/OpeningStrike_p.png
+cards/skill/DefendYeLin.png
+cards/skill/DefendYeLin_p.png
+cards/skill/HuaJin.png
+cards/skill/HuaJin_p.png
+cards/skill/BerserkerMode.png
+cards/skill/BerserkerMode_p.png
+relics/BorrowedImage.png
+relics/BorrowedImageOutline.png
+relics/large/BorrowedImage.png
+relics/yelin.png
+relics/outline/yelinOutline.png
+relics/large/yelin.png

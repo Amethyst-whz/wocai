@@ -7,7 +7,7 @@ import java.util.List;
 /** Each order tracks only events after its issue. No order restricts the next card. */
 public final class AmyOrders {
     public enum Kind {
-        SKILLS("PentosStrike"), HITS("AllOutFire"), DEFEND("DontYouDie"),
+        ATTACKS("PentosStrike"), HITS("AllOutFire"), COMMISSION("AmyCommission"),
         YELIN("EasyToFool"), MIX("LeftAndRight"), TEAM("CommanderAmy");
 
         final String card;
@@ -29,7 +29,8 @@ public final class AmyOrders {
 
         private boolean play(boolean attack, boolean skill, boolean yeLin, String character) {
             switch (kind) {
-                case SKILLS: return skill && ++progress == 2;
+                case ATTACKS: return attack && ++progress == 2;
+                case COMMISSION: return attack;
                 case YELIN: return yeLin;
                 case MIX:
                     if (attack) progress |= 1;
@@ -65,8 +66,7 @@ public final class AmyOrders {
         return done;
     }
 
-    public List<Order> play(boolean automatic, boolean attack, boolean skill, boolean yeLin, String character) {
-        if (automatic) return Collections.emptyList();
+    public List<Order> play(boolean attack, boolean skill, boolean yeLin, String character) {
         return collect(o -> o.play(attack, skill, yeLin, character));
     }
 
@@ -76,11 +76,24 @@ public final class AmyOrders {
 
     public List<Order> assist(Order chosen) { return collect(o -> o == chosen); }
 
-    public List<Order> finish(int block) {
-        // Take one snapshot before paying any of the end-of-turn rewards.
-        List<Order> done = collect(o -> o.kind == Kind.DEFEND && block >= 20);
+    public void finish() {
         pending.clear();
         completed = false;
-        return done;
+    }
+
+    /** One reward per order kind per battle, shared by all copies of Just a Tip. */
+    public static final class Tips {
+        private final java.util.EnumSet<Kind> done = java.util.EnumSet.noneOf(Kind.class);
+        private boolean active;
+
+        public int activate() {
+            if (active) return 0;
+            active = true;
+            return 10 * done.size();
+        }
+
+        public int complete(Kind kind) {
+            return done.add(kind) && active ? 10 : 0;
+        }
     }
 }

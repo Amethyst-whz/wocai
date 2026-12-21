@@ -152,6 +152,30 @@
                             <goal>run</goal>
                         </goals>
                     </execution>
+                    <!-- Local, explicitly selected game assets only. The default build keeps its fallbacks. -->
+                    <execution>
+                        <id>local-art</id>
+                        <phase>prepare-package</phase>
+                        <goals><goal>run</goal></goals>
+                        <configuration>
+                            <target if="wocai.localArt">
+                                <property name="art.list" location="docs/local-art.txt"/>
+                                <fileset id="selected.art" dir="${wocai.localArt}" includesfile="${art.list}">
+                                    <filename name="**/*.png"/>
+                                </fileset>
+                                <resourcecount property="art.expected">
+                                    <tokens><file file="${art.list}"/><linetokenizer/></tokens>
+                                </resourcecount>
+                                <resourcecount property="art.actual" refid="selected.art"/>
+                                <fail message="Missing local game art. Check docs/local-art.txt and wocai.localArt.">
+                                    <condition><not><equals arg1="${art.actual}" arg2="${art.expected}"/></not></condition>
+                                </fail>
+                                <copy todir="${project.build.outputDirectory}/wocai/images" overwrite="true">
+                                    <fileset refid="selected.art"/>
+                                </copy>
+                            </target>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>copy</id>
                         <phase>verify</phase>

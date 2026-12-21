@@ -56,7 +56,7 @@ article h2{margin-top:0}ol{margin:0;padding-left:22px}li+li{margin-top:6px}
 <script>
 const groups = [
 ["伙伴改版 · 七张新牌",[["粉笔头","wocai:ChalkTip"],["警用过肩摔","wocai:PoliceThrow"],["激光定位","wocai:LaserSight"],["哥哥真好骗","wocai:EasyToFool"],["你左我右","wocai:LeftAndRight"],["破门而入","wocai:BreakIn"],["指挥官艾米","wocai:CommanderAmy"]]],
-["熊瑶月 · 维尼",[["一币到底","wocai:OneCredit"],["消消气，艾米小姐","wocai:CalmDownAmy"],["人肉大风车","wocai:WindmillKick"],["一个眼色","wocai:KnowingLook"]]],
+["熊瑶月 · 维尼",[["一币到底","wocai:OneCredit"],["消消气","wocai:CalmDownAmy"],["人肉大风车","wocai:WindmillKick"],["一个眼色","wocai:KnowingLook"]]],
 ["宫彩彩 · 常规奖励",[["我能吃掉这个子吗？","wocai:MayICapture"],["杀人小夜曲","wocai:KillerSerenade"],["虔诚祈祷","wocai:QuietPrayer"]]],
 ["宫彩彩 · 祈祷后续（战斗生成）",[["吸引力定律","wocai:LawOfAttraction"],["心愿成真","wocai:WishGranted"]]],
 ["阴阳散手 · 部分抵挡与连携",[["陪练","wocai:Sparring"],["截击","wocai:Intercept"],["以柔克刚","wocai:YieldToForce"],["绵绵不绝","wocai:EndlessFlow"],["并肩作战","wocai:SideBySide"]]],
@@ -66,12 +66,12 @@ const groups = [
 ["叶麟 · 街头格斗",[["铁血孤狼","wocai:LoneWolf"],["除草机之刑","wocai:Lawnmower"],["断骨飞踢","wocai:BoneBreakingKick"],["膝撞","wocai:KneeStrike"],]],
 ["叶麟 · 狂战士",[["卖个破绽","wocai:OpeningGambit"],["硬碰硬","wocai:HeadOn"],["血海尸山","wocai:SeaOfBlood"],["无痛无惧","wocai:NumbPain"],["挡我者死","wocai:Unstoppable"]]],
 ["叶麟 · 阴阳散手",[["顺水推舟","wocai:RedirectForce"],["借力打力","wocai:BorrowForce"],["殃及池鱼","wocai:CollateralDamage"],["融入本能","wocai:Instinct"]]],
-["任小芹",[["分筋错骨手","wocai:JointLock"],["手刀","wocai:QuickChop"],["祸水东引","wocai:Diversion"],["瞬间三杀","wocai:DiaryHero"],["前后夹击","wocai:PincerAttack"],["一生的宿敌","wocai:LifelongRival"]]],
+["任小芹",[["分筋错骨手","wocai:JointLock"],["手刀","wocai:QuickChop"],["祸水东引","wocai:Diversion"],["瞬间三杀","wocai:DiaryHero"],["前后夹击","wocai:PincerAttack"]]],
  ['初始牌', [['打击','wocai:Strike_YeLin'],['防御','wocai:DefendYeLin'],['化劲','wocai:HuaJin'],['先发制人','wocai:OpeningStrike']]],
  ['遗物生成', [['狂战士模式','wocai:BerserkerMode']]],
  ['舒莎', [['准星偏了一度','wocai:OffCenter'],['两本相册','wocai:TwoAlbums'],['接住！','wocai:CatchThis'],['有备无患','wocai:StockUp'],['鹰眼','wocai:EagleEye'],['没让你当打手！','wocai:ComeToYourSenses'],['暂停体委职务','wocai:MedicalLeave'],['飞石脱手','wocai:FlyingStone'],['袖中飞镖','wocai:SleeveDarts'],['抱枕？！','wocai:HugPillow'],['无名的子弹','wocai:NamelessBullet'],['警用左轮（事件牌）','wocai:PoliceRevolver'],['土豆炖牛肉（事件牌）','wocai:BeefStew']]],
- ['庄妮', [['吐血给你们看','wocai:BloodBluff'],['西瓜别跑','wocai:RunawayMelon'],['后门','wocai:Backdoor']]],
- ['艾米与彭透斯', [['艾米的委托','wocai:AmyCommission'],['彭透斯，动手！','wocai:PentosStrike'],['这是小费！','wocai:JustATip'],["我命令你不准死！","wocai:DontYouDie"],["所有人火力全开！","wocai:AllOutFire"],["唯一的保镖","wocai:OnlyBodyguard"]]],
+ ['庄妮', [['吐血给你们看','wocai:BloodBluff'],['西瓜别跑','wocai:RunawayMelon'],['后门','wocai:Backdoor'],['爱情魔药','wocai:LovePotion']]],
+ ['艾米与彭透斯', [['艾米的委托','wocai:AmyCommission'],['彭透斯，动手！','wocai:PentosStrike'],['这是小费！','wocai:JustATip'],["你不准死","wocai:DontYouDie"],["所有人火力全开！","wocai:AllOutFire"],["唯一的保镖","wocai:OnlyBodyguard"]]],
  ['苏巧', [['一杯不落','wocai:CatchEveryCup']]]
 ];
 const get=id=>document.getElementById(id);
@@ -100,11 +100,22 @@ function render(){
 }
 get('target').onchange=get('upgrade').onchange=render;render();
 row('relics','借相之法','relic add wocai:BorrowedImage','叶麟开局自带，无需重复拿');
-row('relics','擎天柱大哥','relic add wocai:YeLin_Relic','旧遗物，第一幕小芹事件待做');
+row('relics','擎天柱大哥','relic add wocai:YeLin_Relic','每场2点金属化。测试路线互斥请走拿回玩具事件');
 row('relics','运通黑卡','relic add wocai:BlackGoldCard','建议第一幕或第二幕使用');
 row('events','活动基金','event wocai:ActivityFund','第一幕，尚未持卡或开账');
 row('events','关键字是六','event wocai:KeywordSix','叶麟第二幕，接受保管获得警用左轮，拒绝回复 12 点生命');
-row('events','班长留的那一碗','event wocai:ShuShaDinner','正常出现在第二幕');
+row('events','班长留的那一碗','event wocai:ShuShaDinner','正常出现在第一幕');
+row('relics','塑料戒指','relic add wocai:PlasticRing','每场第一张小芹牌与叶麟牌各0费');
+row('relics','那只小兔子','relic add wocai:LittleRabbit','每战1层人工制品');
+row('relics','第三十二代传人','relic add wocai:Successor','发劲跨回合');
+row('relics','虚拟班长','relic add wocai:VirtualMonitor','第三幕前只有因果演算');
+row('events','取回擎天柱','event wocai:TakeToy','第一幕，取回后封锁小芹专属事件');
+row('events','兔子最重要','event wocai:RabbitBridge','第一幕，付50金或战斗');
+row('events','倒下的树','event wocai:FallenTree','第一幕，扣3最大生命拿牌或失去5生命');
+row('events','地摊上的戒指','event wocai:StreetRing','第二幕，2金币');
+row('events','传功','event wocai:Transmission','第二幕');
+row('events','走入暴雪','event wocai:Blizzard','第二幕');
+row('events','爱情魔药','event wocai:LoveDrug','第三幕，卡牌指令为 deck add wocai:LovePotion');
 row('events','断义酒',null,'专用结算事件，没有独立 event 命令');
 for(const [name,cmd] of [['增加 50 金币','gold add 50'],['最多扣除 9999 现款','gold lose 9999'],['获得 3 点能量','energy add 3'],['扣除 3 点能量，测试小费','energy lose 3'],['查看当前幕数','act num'],['跳到第二幕','act TheCity'],['进入本幕首领战','act boss'],['消灭当前战斗的敌人','kill all']])row('extra',name,cmd)
 </script>

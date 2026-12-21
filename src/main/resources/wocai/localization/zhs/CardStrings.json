@@ -1,7 +1,7 @@
 {
   "wocai:DontYouDie": {
-    "NAME": "我命令你不准死！",
-    "DESCRIPTION": "保留 。获得 !B! 点 格挡 。 NL wocai:命令 ：回合结束时有至少20点 格挡 ，回复 !M! 点生命。 NL 消耗 。"
+    "NAME": "你不准死",
+    "DESCRIPTION": "保留 。获得 !B! 点 格挡 。 NL 消耗 。"
   },
   "wocai:AllOutFire": {
     "NAME": "所有人火力全开！",
@@ -9,26 +9,27 @@
   },
   "wocai:OnlyBodyguard": {
     "NAME": "唯一的保镖",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 每完成一项 wocai:命令 ，获得 !M! 点 格挡 。"
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本场战斗每完成一项 wocai:命令 ，获得 !M! 点 格挡 。"
   },
   "wocai:CatchEveryCup": {
     "NAME": "一杯不落",
-    "DESCRIPTION": "查看抽牌堆顶 3 张牌，任选加入手牌。 NL 每放回 1 张，获得 !M! 点 格挡 。",
+    "DESCRIPTION": "随机 保留 3张手牌。 NL 消耗 。",
     "EXTENDED_DESCRIPTION": [
-      "选择至多 %d 张加入手牌。每放回 1 张，获得 %d 点格挡。"
-    ]
+      "选择3张要保留的手牌。"
+    ],
+    "UPGRADE_DESCRIPTION": "选择3张手牌 保留 。 NL 消耗 。"
   },
   "wocai:AmyCommission": {
     "NAME": "艾米的委托",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合此前每打出 1 张 技能牌 ，获得 5 金币，最多 15 金币。 NL 消耗 。"
+    "DESCRIPTION": "获得 !M! 金币。 NL wocai:命令 ：打出1张攻击牌，获得 !B! 点 格挡 。 NL 消耗 。"
   },
   "wocai:PentosStrike": {
     "NAME": "彭透斯，动手！",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:命令 ：打出2张技能牌，对所有敌人再造成 !M! 点伤害。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:命令 ：打出2张攻击牌，对所有敌人再造成 !M! 点伤害。"
   },
   "wocai:JustATip": {
     "NAME": "这是小费！",
-    "DESCRIPTION": "抽 !M! 张牌。 NL 若打出时能量为 0，获得 [R] 。 NL 消耗 。"
+    "DESCRIPTION": "获得 [R] ，抽 !M! 张牌，获得5金币。 NL 本场战斗每完成一种 wocai:命令 ，额外获得10金币（不叠加）。 NL 消耗 。"
   },
   "wocai:BloodBluff": {
     "NAME": "吐血给你们看",
@@ -48,7 +49,7 @@
   },
   "wocai:ComeToYourSenses": {
     "NAME": "没让你当打手！",
-    "DESCRIPTION": "获得 !B! 点 格挡 。抽1张牌。 NL 若本回合尚未打出攻击牌，给予目标4层 wocai:瞄准 。"
+    "DESCRIPTION": "获得 !B! 点 格挡 。抽1张牌。 NL 若本回合尚未打出攻击牌，给予所有敌人4层 wocai:瞄准 。"
   },
   "wocai:MedicalLeave": {
     "NAME": "暂停体委职务",
@@ -107,14 +108,14 @@
     "DESCRIPTION": "对所有敌人造成 !D! 点伤害3次。"
   },
   "wocai:CalmDownAmy": {
-    "NAME": "消消气，艾米小姐",
+    "NAME": "消消气",
     "DESCRIPTION": "获得 !B! 点 格挡 。 NL 选择一项未完成的 wocai:命令 ，直接完成。"
   },
   "wocai:KnowingLook": {
     "NAME": "一个眼色",
-    "DESCRIPTION": "从抽牌堆中选择1张 技能牌 或艾米牌加入手牌。 NL 消耗 。",
+    "DESCRIPTION": "从抽牌堆中选择1张牌加入手牌。 NL 消耗 。",
     "EXTENDED_DESCRIPTION": [
-      "选择1张技能牌或艾米牌加入手牌。"
+      "选择1张牌加入手牌。"
     ]
   },
   "wocai:Uppercut": {
@@ -248,7 +249,7 @@
   },
   "wocai:Blackout": {
     "NAME": "断片",
-    "DESCRIPTION": "丢弃所有非攻击手牌，抽等量的牌，再抽1张。 NL 消耗 。"
+    "DESCRIPTION": "丢弃任意张手牌，抽等量的牌。 NL 下回合获得 !M! 点 能量 。 NL 结束你的回合。 NL 消耗 。"
   },
   "wocai:LastStand": {
     "NAME": "残血反杀",
@@ -446,5 +447,9 @@
   "wocai:CommanderAmy": {
     "NAME": "指挥官艾米",
     "DESCRIPTION": "每回合开始时发布 wocai:命令 ：打出2名不同角色的牌，下回合多抽1张牌。"
+  },
+  "wocai:LovePotion": {
+    "NAME": "爱情魔药",
+    "DESCRIPTION": "若敌人意图攻击，尝试将其改为非攻击意图。 NL 可被 人工制品 抵消。 NL 消耗 。"
   }
 }

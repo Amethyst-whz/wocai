@@ -2,7 +2,7 @@ package wocai.cards;
 
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.actions.common.GainEnergyAction;
-import com.megacrit.cardcrawl.ui.panels.EnergyPanel;
+import com.megacrit.cardcrawl.actions.common.GainGoldAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
@@ -21,9 +21,9 @@ public class JustATip extends CharacterCard {
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        boolean empty = EnergyPanel.totalCount == 0;
+        addToBot(new GainEnergyAction(1));
         addToBot(new DrawCardAction(player, magicNumber));
-        if (empty) addToBot(new GainEnergyAction(1));
+        addToBot(new GainGoldAction(5 + wocai.powers.CalmAmyPower.activateTips()));
     }
 
     @Override public void upgrade() {

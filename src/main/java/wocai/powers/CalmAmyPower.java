@@ -28,7 +28,16 @@ public class CalmAmyPower extends AbstractPower {
     public static final String POWER_ID = "wocai:CalmAmy";
     private final AmyOrders orders = new AmyOrders();
     private boolean discount;
-    private AbstractCard manualAttack;
+
+    // GameActionManager is re-used. Reset the ledger when the player prepares a new combat.
+    private static AmyOrders.Tips tips = new AmyOrders.Tips();
+
+    @com.evacipated.cardcrawl.modthespire.lib.SpirePatch(clz = AbstractPlayer.class, method = "preBattlePrep")
+    public static class ResetTips {
+        public static void Prefix(AbstractPlayer __instance) { tips = new AmyOrders.Tips(); }
+    }
+
+    public static int activateTips() { return tips.activate(); }
 
     private CalmAmyPower(AbstractPlayer player) {
         owner = player;
@@ -65,15 +74,15 @@ public class CalmAmyPower extends AbstractPower {
 
     @Override public void onPlayCard(AbstractCard card, AbstractMonster target) {
         boolean attack = card.type == AbstractCard.CardType.ATTACK;
-        manualAttack = attack && !card.isInAutoplay ? card : null;
         AbstractCard.CardTags tag = card instanceof CharacterCard ? ((CharacterCard) card).character : null;
-        reward(orders.play(card.isInAutoplay, attack, card.type == AbstractCard.CardType.SKILL,
+        reward(orders.play(attack, card.type == AbstractCard.CardType.SKILL,
                 DuelCard.isYeLin(card), tag == null ? null : tag.name()));
     }
 
     @Override public void onAttack(DamageInfo info, int damage, AbstractCreature target) {
-        // Like RoundTen, count hits even through Block. Exclude automatic cards and fixed follow-ups.
-        if (manualAttack == null || ((AbstractPlayer) owner).cardInUse != manualAttack
+        // Count the resolving attack, including autoplay and fully blocked hits.
+        AbstractCard card = ((AbstractPlayer) owner).cardInUse;
+        if (card == null || card.type != AbstractCard.CardType.ATTACK
                 || info.owner != owner || info.type != DamageInfo.DamageType.NORMAL
                 || !(target instanceof AbstractMonster) || target.isDeadOrEscaped() || target.halfDead) return;
         reward(orders.hit());
@@ -94,15 +103,17 @@ public class CalmAmyPower extends AbstractPower {
         });
         for (Order order : done) {
             int n = order.reward;
+            int bonus = tips.complete(order.kind);
+            if (bonus > 0) addToBot(new GainGoldAction(bonus));
             switch (order.kind) {
-                case SKILLS:
+                case ATTACKS:
                     addToBot(new DamageAllEnemiesAction(player, DamageInfo.createDamageMatrix(n, true),
                             DamageInfo.DamageType.THORNS, AttackEffect.BLUNT_HEAVY));
                     break;
                 case HITS:
                     addToBot(new ApplyPowerAction(player, player, new FireSupportPower(player, n), n));
                     break;
-                case DEFEND: addToBot(new HealAction(player, player, n)); break;
+                case COMMISSION:
                 case YELIN: addToBot(new GainBlockAction(player, player, n)); break;
                 case MIX: addToBot(new GainEnergyAction(n)); break;
                 case TEAM:
@@ -119,8 +130,7 @@ public class CalmAmyPower extends AbstractPower {
 
     @Override public void atEndOfTurn(boolean isPlayer) {
         if (!isPlayer) return;
-        manualAttack = null;
-        reward(orders.finish(owner.currentBlock));
+        orders.finish();
         discount = false;
         addToBot(new RemoveSpecificPowerAction(owner, owner, this));
     }
@@ -132,9 +142,9 @@ public class CalmAmyPower extends AbstractPower {
     private static String describe(Order o) {
         String[] t = text();
         switch (o.kind) {
-            case SKILLS: return String.format(t[0], o.progress(), o.reward);
+            case ATTACKS: return String.format(t[0], o.progress(), o.reward);
             case HITS:   return String.format(t[1], o.progress(), o.reward);
-            case DEFEND: return String.format(t[2], o.reward);
+            case COMMISSION: return String.format(t[2], o.reward);
             case YELIN:  return String.format(t[3], o.reward);
             case MIX:    return t[4 + o.progress()];
             case TEAM:   return String.format(t[7], o.progress());

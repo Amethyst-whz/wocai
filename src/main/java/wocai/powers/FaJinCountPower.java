@@ -42,7 +42,12 @@ public class FaJinCountPower extends TaijiPower {
 
     @Override public void updateDescription() {
         String[] text = CardCrawlGame.languagePack.getPowerStrings(ID).DESCRIPTIONS;
-        description = text[0] + amount + text[1];
+        description = text[0] + amount + text[keepsBalance() ? 2 : 1];
+    }
+
+    private boolean keepsBalance() {
+        return owner instanceof com.megacrit.cardcrawl.characters.AbstractPlayer
+                && ((com.megacrit.cardcrawl.characters.AbstractPlayer) owner).hasRelic(wocai.relics.Successor.ID);
     }
 
     private void expire() {
@@ -51,6 +56,6 @@ public class FaJinCountPower extends TaijiPower {
     }
 
     @Override public void atEndOfTurn(boolean isPlayer) {
-        if (isPlayer && amount > 0) expire();
+        if (isPlayer && amount > 0 && !keepsBalance()) expire();
     }
 }

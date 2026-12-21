@@ -37,8 +37,7 @@ public class KnowingLook extends DuelCard {
             if (!opened) {
                 CardGroup choices = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
                 for (AbstractCard card : player.drawPile.group) {
-                    if (card.type == CardType.SKILL || card.hasTag(YeLinEnums.AMY))
-                        choices.addToTop(card);
+                    choices.addToTop(card);
                 }
                 if (choices.size() > 1) {
                     // Show a sorted copy, not the draw order.

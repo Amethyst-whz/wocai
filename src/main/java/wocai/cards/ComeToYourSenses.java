@@ -9,7 +9,7 @@ import wocai.powers.AttackHistory;
 
 public class ComeToYourSenses extends DuelCard {
     public ComeToYourSenses() {
-        super("wocai:ComeToYourSenses", CardType.SKILL, CardRarity.COMMON, CardTarget.ENEMY, 1, YeLinEnums.SHU_SHA);
+        super("wocai:ComeToYourSenses", CardType.SKILL, CardRarity.COMMON, CardTarget.ALL_ENEMY, 1, YeLinEnums.SHU_SHA);
         baseBlock = block = 5;
     }
 
@@ -17,7 +17,7 @@ public class ComeToYourSenses extends DuelCard {
         boolean cover = AttackHistory.count() == 0;
         guard(player);
         addToBot(new DrawCardAction(player, 1));
-        if (cover) AimPower.mark(player, target, 4);
+        if (cover) AimPower.markAll(player, 4);
     }
 
     @Override public void upgrade() {

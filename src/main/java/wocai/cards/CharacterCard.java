@@ -6,6 +6,8 @@ import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.UIStrings;
 import wocai.enums.YeLinEnums;
+import wocai.util.GeneralUtils;
+import wocai.util.TextureLoader;
 
 import java.util.Collections;
 import java.util.HashSet;
@@ -20,7 +22,8 @@ public abstract class CharacterCard extends CustomCard {
     protected CharacterCard(String id, String name, String image, int cost, String description,
                             CardType type, CardColor color, CardRarity rarity, CardTarget target,
                             CardTags character) {
-        super(id, name, image, cost, description, type, color, rarity, target);
+        super(id, name, TextureLoader.getCardTextureString(GeneralUtils.removePrefix(id), type, image),
+                cost, description, type, color, rarity, target);
         this.character = character;
         tags.add(character);
     }
