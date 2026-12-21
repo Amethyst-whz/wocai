@@ -1,6 +1,5 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction.AttackEffect;
 import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.actions.common.ExhaustAction;
@@ -11,14 +10,13 @@ import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 
-public class RunawayMelon extends CustomCard {
+public class RunawayMelon extends CharacterCard {
     public static final String ID = "wocai:RunawayMelon";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public RunawayMelon() {
         super(ID, TEXT.NAME, "wocai/images/cards/attack/default.png", 1, TEXT.DESCRIPTION,
-                CardType.ATTACK, CardColor.RED, CardRarity.COMMON, CardTarget.ENEMY);
-        tags.add(YeLinEnums.ZHUANG_NI);
+                CardType.ATTACK, CardColor.RED, CardRarity.COMMON, CardTarget.ENEMY, YeLinEnums.ZHUANG_NI);
         baseDamage = damage = 14;
     }
 

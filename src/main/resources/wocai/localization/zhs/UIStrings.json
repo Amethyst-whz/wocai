@@ -1,1 +1,15 @@
-{}
+{
+  "wocai:CardCharacter": {
+    "TEXT": ["角色"],
+    "TEXT_DICT": {
+      "WOCAI_YE_LIN": "叶麟",
+      "WOCAI_XIAO_QIN": "任小芹",
+      "WOCAI_SHU_SHA": "舒莎",
+      "WOCAI_AMY": "艾米",
+      "WOCAI_XIONG_YAO_YUE": "熊瑶月",
+      "WOCAI_ZHUANG_NI": "庄妮",
+      "WOCAI_GONG_CAI_CAI": "宫彩彩",
+      "WOCAI_SU_QIAO": "苏巧"
+    }
+  }
+}

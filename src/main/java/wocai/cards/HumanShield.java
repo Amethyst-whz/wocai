@@ -34,10 +34,9 @@ public class HumanShield extends DuelCard {
 
     @Override protected void applyPowersToBlock() {
         int normal = baseBlock;
-        int level = BerserkerModePower.level(AbstractDungeon.player);
-        if (level > 0 && AbstractDungeon.currMapNode != null) {
+        if (BerserkerModePower.active(AbstractDungeon.player) && AbstractDungeon.currMapNode != null) {
             MonsterGroup group = AbstractDungeon.getMonsters();
-            if (group != null) baseBlock += BerserkerRules.shieldBonus(level, Battle.lastMaxHp.get(group));
+            if (group != null) baseBlock += BerserkerRules.shieldBonus(Battle.lastMaxHp.get(group));
         }
         try {
             super.applyPowersToBlock();

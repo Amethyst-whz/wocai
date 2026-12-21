@@ -1,6 +1,5 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.LoseHPAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -11,14 +10,13 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.WeakPower;
 import wocai.enums.YeLinEnums;
 
-public class BloodBluff extends CustomCard {
+public class BloodBluff extends CharacterCard {
     public static final String ID = "wocai:BloodBluff";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public BloodBluff() {
         super(ID, TEXT.NAME, "wocai/images/cards/skill/default.png", 0, TEXT.DESCRIPTION,
-                CardType.SKILL, CardColor.RED, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY);
-        tags.add(YeLinEnums.ZHUANG_NI);
+                CardType.SKILL, CardColor.RED, CardRarity.UNCOMMON, CardTarget.ALL_ENEMY, YeLinEnums.ZHUANG_NI);
         baseMagicNumber = magicNumber = 1;
         exhaust = true;
     }

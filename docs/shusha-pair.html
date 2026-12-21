@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>舒莎 · 劝停与鹰眼｜我才</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:32px 20px 60px;background:#f5f3eb;color:#173b39;font:16px/1.7 "Microsoft YaHei",sans-serif}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-family:"SimSun",serif}h2{font-size:21px;margin:0}p{margin:8px 0}small,summary{color:#79613c;font-size:14px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:18px}article,section,footer{padding:18px;border-radius:8px;border:1px solid #d1d6ce;background:#fffefa}section,footer{margin:20px 0}section{background:#143f3d;color:#fff}section p{color:#c8e6de;font-size:14px}article{border-top:4px solid #25726d}article:nth-child(3){border-top-color:#40669a}article:nth-child(4){border-top-color:#ba8223}article:has(input:checked){box-shadow:0 0 0 2px #cb923f}label,summary,button{cursor:pointer}input,button,textarea{font:inherit;accent-color:#b8802c}input[type=number]{width:62px;margin-right:12px;border:1px solid #dcded3;border-radius:5px;background:#f8f7ed;padding:0 5px}input[type=checkbox]{width:17px;height:17px;vertical-align:-2px}.opts{display:flex;gap:9px;flex-wrap:wrap}article small{float:right;line-height:34px}output{display:block;background:#e6f1ed;padding:10px 12px;border-radius:5px;color:#145149;font-weight:bold;margin:14px 0}details p,.sub{font-size:14px;color:#4c625f}textarea{width:100%;font-size:15px;background:#faf9f4;border:1px solid #d4d4ca;border-radius:5px;padding:8px;resize:vertical;margin-top:10px}button{color:white;background:#185b54;border:0;border-radius:6px;padding:5px 15px}#msg{margin-left:15px;font-size:14px}
+article small{float:none} article:nth-child(2){border-top-color:#b8802c} section label{display:inline-block} section input[type=number]{width:68px} h3{margin:0 0 12px}output{line-height:1.8} button{background:#f3d595;color:#203c3c}summary{margin-top:10px}
+</style></head>
+<body><small>我才　／　舒莎　／　历史草案 · 已替换</small><p><a href="card-review.html#compare">查看现行瞄准、鹰眼及回合伤害试算</a></p><small>以下是旧设计</small>
+<h1>什么时候收手，先拦谁的攻击？</h1>
+<p>两张牌都进常规奖励池。括号里是升级值。试算只展示两张候选的规则，不会修改游戏。</p>
+<main>
+<article><small>普通 · 技能 · 1 费</small><h2>现在清醒点了吗？</h2>
+<p>退出狂战士模式，本次战后代价减半，向上取整。获得 5（8）点格挡。抽 1 张牌。</p>
+<p class="sub">常态照常给盾抽牌。可重复使用，身处狂战士时必定退出。失去增伤和免疫，立即恢复使用化劲与发劲的资格，已经转成普通格挡的点数不会转回。退出后不另加虚弱或脆弱。</p>
+<details><summary>第 171 章《警与匪》</summary><p>死巷冲突后，舒莎用一记耳光唤回叶麟。第 30451 行是牌名的原句。劝停减半和换牌属于玩法改编。</p></details>
+</article>
+<article><small>稀有 · 能力 · 1 费</small><h2>鹰眼</h2>
+<p>获得 1 层瞄准。此后每打出一张舒莎牌，获得 1 层瞄准。</p>
+<p>对有攻击意图的敌人打出单体攻击时，用掉全部瞄准。每层将该敌人本回合最多 5（7）点攻击伤害转回给它。</p>
+<p class="sub">飞石先加瞄准再指定目标，群攻只加不花。没用的瞄准跨回合保留。已指定的拦截额度不跨回合，不按段数翻倍，不叠加狂战士增伤。</p>
+<details><summary>第 407 章《远近配合》与第 1122 章《射击！射击！》</summary><p>第 62521 行附近，叶麟牵制，舒莎用飞石处理对方的刀片。第 159584 行辨认准星偏差。选目标和拦截取自她的判断与准头，回击是玩法改编。</p></details>
+</article></main>
+<section><h3>一　劝停能省多少最大生命？</h3>
+<div class="opts"><label>当前层数 <input id="level" type="number" min="0" max="99" value="3"></label>
+<label>此前已记代价 <input id="bill" type="number" min="0" max="5" value="0"></label>
+<label>退出后再升几层 <input id="again" type="number" min="0" max="99" value="0"></label></div>
+<output id="loss"></output>
+<p>先把本次代价封顶到 5，再减半取整。每次退出分别记账，胜利时加上最后仍在的层数，整场合计最多扣 5 点最大生命。比较基准为现在直接打赢，假设上限足够扣除。纯粹的杀意激活记录不重置。</p></section>
+<section><h3>二　让舒莎拦截指定敌人</h3>
+<div class="opts">
+<button type="button" data-case="0">飞石拦连击</button><button type="button" data-case="1">劝停接飞石</button><button type="button" data-case="2">瞄准后迎重击</button></div>
+<p>假设鹰眼已在场，单体攻击后目标仍存活。只计算这一名敌人，暂不计己方攻击伤害、易伤、人工制品、无实体等其他修正。</p>
+<div class="opts">
+<label>敌人单段 <input id="hit" type="number" min="1" max="999" value="8"></label>
+<label>段数 <input id="count" type="number" min="1" max="50" value="3"></label>
+<label>原有瞄准 <input id="aim" type="number" min="0" max="99" value="0"></label>
+<label>已有普通格挡 <input id="block" type="number" min="0" max="999" value="0"></label></div>
+<div class="opts"><label><input type="checkbox" id="calm" checked> 先用劝停</label><label><input type="checkbox" id="stone" checked> 用飞石指定目标</label><label><input type="checkbox" id="plus"> 所用牌均升级</label></div>
+<output id="save"></output><p>不勾飞石时，假设用普通打击指定目标。飞石先降低每段伤害，拦截按剩余总伤害结算，最后扣除格挡。实际拦下多少就反击多少，未用的额度作废。拦截在化劲之前，不产生发劲。</p></section>
+<footer><b>「被删除的短信」仍按原方案</b><p>回合结束时从弃牌堆选一张舒莎牌，下回合加入手牌。用飞石压住连击，拿飞镖清杂兵并攒瞄准，或拿劝停补防、抽牌。它不能取回已经打出的能力或消耗牌。短信本身尚未实装。</p></footer>
+<script>
+const el=id=>document.getElementById(id),n=id=>Math.max(+el(id).min,Math.min(+el(id).max,Math.floor(+el(id).value||0)));
+function render(){
+ const l=n('level'),bill=n('bill'),exit=Math.ceil(Math.min(l,5)/2),end=Math.min(5,bill+exit+n('again'));
+ el('loss').textContent='直接打赢扣 '+Math.min(5,bill+l)+' 点。现在退出，失去 '+20*l+'% 攻击加成，本次记 '+exit+' 点。按设置再升层并获胜，共扣 '+end+' 点。';
+ const up=el('plus').checked,stone=el('stone').checked,calm=el('calm').checked;
+ const aim=n('aim')+Number(stone)+Number(calm),hit=Math.max(0,n('hit')-(stone?(up?2:1):0)),total=hit*n('count');
+ const limit=aim*(up?7:5),stop=Math.min(total,limit),block=n('block')+(calm?(up?8:5):0);
+ el('save').textContent='敌人打 '+hit+' × '+n('count')+'，合计 '+total+'。用掉 '+aim+' 层瞄准，拦截并反击 '+stop+' 点。格挡 '+block+' 点，实际掉血 '+Math.max(0,total-stop-block)+' 点。';
+}
+document.addEventListener('input',render);
+for(const button of document.querySelectorAll('[data-case]'))button.onclick=()=>{
+ const [hit,count,aim,calm,stone]=[[8,3,0,false,true],[8,3,0,true,true],[30,1,3,false,false]][+button.dataset.case];
+ el('hit').value=hit;el('count').value=count;el('aim').value=aim;el('block').value=0;el('calm').checked=calm;el('stone').checked=stone;render();
+};render();
+</script></body></html>

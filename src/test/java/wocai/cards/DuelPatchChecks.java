@@ -16,8 +16,33 @@ import java.util.Collections;
 
 /** Exercise MTS field capture and both vanilla block-loss call sites against the installed jars. */
 public class DuelPatchChecks {
+    // The two attack powers inspect history before insertion. Sweep and Opening Strike
+    // resolve after insertion. Test against the actual action manager used by the mod.
+    private static void checkAttackOrder(ClassPool pool) throws Exception {
+        final int[] offsets = {-1, -1, -1};
+        pool.get("com.megacrit.cardcrawl.actions.GameActionManager").getDeclaredMethod("getNextAction")
+                .instrument(new ExprEditor() {
+                    private boolean history;
+                    @Override public void edit(javassist.expr.FieldAccess access) {
+                        if ("cardsPlayedThisTurn".equals(access.getFieldName())) history = true;
+                    }
+                    @Override public void edit(MethodCall call) {
+                        if ("onPlayCard".equals(call.getMethodName()) && call.getClassName().endsWith(".AbstractPower"))
+                            offsets[0] = call.indexOfBytecode();
+                        if (history && "add".equals(call.getMethodName()) && offsets[1] < 0)
+                            offsets[1] = call.indexOfBytecode();
+                        if ("useCard".equals(call.getMethodName()) && call.getClassName().endsWith(".AbstractPlayer"))
+                            offsets[2] = call.indexOfBytecode();
+                    }
+                });
+        if (offsets[0] < 0 || offsets[0] >= offsets[1] || offsets[1] >= offsets[2])
+            throw new AssertionError("Attack history timing changed: " + java.util.Arrays.toString(offsets));
+        System.out.println("Checked power callback, history insertion and card resolution order");
+    }
+
     public static void main(String[] args) throws Exception {
         ClassPool pool = ClassPool.getDefault();
+        checkAttackOrder(pool);
         for (Class<?> patch : new Class<?>[]{FaJinBadge.Card.class, FaJinBadge.Popup.class}) {
             SpirePatch spec = patch.getAnnotation(SpirePatch.class);
             CtMethod target = pool.get(spec.clz().getName()).getDeclaredMethod(spec.method());

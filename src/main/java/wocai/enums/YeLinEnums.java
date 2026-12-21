@@ -12,6 +12,9 @@ public class YeLinEnums {
     @SpireEnum(name = "WOCAI_XIAO_QIN")
     public static AbstractCard.CardTags XIAO_QIN;
 
+    @SpireEnum(name = "WOCAI_XIONG_YAO_YUE")
+    public static AbstractCard.CardTags XIONG_YAO_YUE;
+
     @SpireEnum(name = "WOCAI_AMY")
     public static AbstractCard.CardTags AMY;
 
@@ -23,6 +26,9 @@ public class YeLinEnums {
 
     @SpireEnum(name = "WOCAI_GONG_CAI_CAI")
     public static AbstractCard.CardTags GONG_CAI_CAI;
+
+    @SpireEnum(name = "WOCAI_SU_QIAO")
+    public static AbstractCard.CardTags SU_QIAO;
 
     @SpireEnum(name = "WOCAI_FA_JIN")
     public static AbstractCard.CardTags FA_JIN;

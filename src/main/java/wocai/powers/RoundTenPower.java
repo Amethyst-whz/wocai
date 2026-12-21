@@ -23,7 +23,16 @@ public class RoundTenPower extends DuelPower {
         if (info.owner != owner || info.type != DamageInfo.DamageType.NORMAL
                 || !(target instanceof AbstractMonster) || target.isDeadOrEscaped() || target.halfDead
                 || card == null || card.type != AbstractCard.CardType.ATTACK) return;
-        if (hits.record(BerserkerModePower.level(owner))) {
+        advance(hits.recordHit());
+    }
+
+    public static void afterAttackLoss(AbstractCreature player) {
+        RoundTenPower power = (RoundTenPower) player.getPower(POWER_ID);
+        if (power != null) power.advance(power.hits.afterAttackLoss());
+    }
+
+    private void advance(boolean trigger) {
+        if (trigger) {
             flash();
             DamageInfo bonus = new DamageInfo(owner, amount, DamageInfo.DamageType.THORNS);
             addToBot(new DamageRandomEnemyAction(bonus, AttackEffect.BLUNT_HEAVY));

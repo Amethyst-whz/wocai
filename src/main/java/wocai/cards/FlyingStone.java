@@ -1,46 +1,45 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
-import com.megacrit.cardcrawl.actions.AbstractGameAction.AttackEffect;
+import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
-import com.megacrit.cardcrawl.actions.common.DamageAction;
-import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.ArtifactPower;
 import com.megacrit.cardcrawl.powers.GainStrengthPower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
+import wocai.enums.YeLinEnums;
+import wocai.powers.AimPower;
 
-public class FlyingStone extends CustomCard {
+public class FlyingStone extends DuelCard {
     public static final String ID = "wocai:FlyingStone";
-    private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public FlyingStone() {
-        super(ID, TEXT.NAME, "wocai/images/cards/attack/default.png", 0, TEXT.DESCRIPTION,
-                CardType.ATTACK, CardColor.RED, CardRarity.COMMON, CardTarget.ENEMY);
-        tags.add(wocai.enums.YeLinEnums.SHU_SHA);
-        baseDamage = 3;
-        baseMagicNumber = magicNumber = 1;
+        super(ID, CardType.SKILL, CardRarity.COMMON, CardTarget.ENEMY, 0, YeLinEnums.SHU_SHA);
+        baseMagicNumber = magicNumber = 3;
     }
 
-    @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        addToBot(new DamageAction(target, new DamageInfo(player, damage, damageTypeForTurn),
-                AttackEffect.BLUNT_LIGHT));
-        if (target.getIntentBaseDmg() < 0) return;
-        addToBot(new ApplyPowerAction(target, player, new StrengthPower(target, -magicNumber), -magicNumber));
-        // Match Piercing Wail: Artifact blocks the loss, so don't grant free Strength.
-        if (!target.hasPower(ArtifactPower.POWER_ID)) {
-            addToBot(new ApplyPowerAction(target, player, new GainStrengthPower(target, magicNumber), magicNumber));
-        }
+    @Override public void use(AbstractPlayer player, AbstractMonster enemy) {
+        AimPower.mark(player, enemy, magicNumber);
+        if (enemy.getIntentBaseDmg() < 0) return;
+        final int loss = upgraded ? 2 : 1;
+        // The mark may have just consumed the last Artifact. Check only after it resolves.
+        addToBot(new AbstractGameAction() {
+            @Override public void update() {
+                isDone = true;
+                if (enemy.isDeadOrEscaped() || enemy.halfDead) return;
+                if (!enemy.hasPower(ArtifactPower.POWER_ID)) {
+                    addToTop(new ApplyPowerAction(enemy, player, new GainStrengthPower(enemy, loss), loss));
+                }
+                addToTop(new ApplyPowerAction(enemy, player, new StrengthPower(enemy, -loss), -loss));
+            }
+        });
     }
 
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        upgradeDamage(2);
-        upgradeMagicNumber(1);
+        upgradeMagicNumber(2);
+        rawDescription = com.megacrit.cardcrawl.core.CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
         initializeDescription();
     }
 }

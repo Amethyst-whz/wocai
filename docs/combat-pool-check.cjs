@@ -2,11 +2,18 @@
 // 三列依次是普通、罕见、稀有。每条路线单独统计，已有起始牌不计入新增牌。
 const assert = require("node:assert/strict")
 const pools = [
-  {label:"首轮 35", sizes:[15,16,4], shield:[2,0,0], release:[1,1,0], raise:[1,1,0], deep:[0,0,1]},
-  {label:"第二轮 43", sizes:[19,20,4], shield:[3,1,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
-  {label:"散手 48", sizes:[20,23,5], shield:[5,3,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
-  {label:"当前 51", sizes:[21,24,6], shield:[5,3,0], release:[2,2,0], raise:[1,2,0], deep:[2,1,1]},
-  {label:"只扩到 71，关键牌不增加", sizes:[19,35,17], shield:[2,0,0], release:[1,1,0], raise:[1,1,0], deep:[0,0,1]}
+  {label:"首轮 35", sizes:[15,16,4], shield:[2,0,0], release:[1,1,0]},
+  {label:"第二轮 43", sizes:[19,20,4], shield:[3,1,0], release:[2,2,0]},
+  {label:"散手 48", sizes:[20,23,5], shield:[5,3,0], release:[2,2,0]},
+  {label:"彩彩 51", sizes:[21,24,6], shield:[5,3,0], release:[2,2,0]},
+  // 不含初始牌。直接化劲按单卡自给，发劲攻击含怒意释放。高层特效只计明确写到 2 / 3 层的五张。
+  {label:"伙伴改版 76", sizes:[27,36,13], shield:[6,4,0], release:[2,4,2]},
+  {label:"艾米苏巧 76", sizes:[27,36,13], shield:[7,4,0], release:[2,4,2]},
+  {label:"孤狼 72", sizes:[27,33,12], shield:[7,4,0], release:[2,4,2]},
+  {label:"舒莎 71", sizes:[27,33,11], shield:[7,4,0], release:[2,4,2]},
+  {label:"维尼 66", sizes:[26,31,9], shield:[7,3,0], release:[2,4,2]},
+  {label:"舒莎 64", sizes:[26,29,9], shield:[7,3,0], release:[2,4,2]},
+  {label:"只扩到 71，关键牌不增加", sizes:[19,35,17], shield:[2,0,0], release:[1,1,0]}
 ]
 const clamp = x => Math.max(0,Math.min(100,x))
 const add = (map,key,value) => map.set(key,(map.get(key)||0)+value)
@@ -73,11 +80,16 @@ function evaluate(pool,a,b,fights) {
   assert(Math.abs(sum-1)<1e-9 && both<=Math.min(first,second)+1e-9)
   return [first,second,both]
 }
+const current = pools.find(p=>p.label==="伙伴改版 76");
+for(const issuers of [[0,2,1],[2,3,1]]) {
+  const rate=evaluate(current,issuers,[0,0,0],6)[0];
+  console.log("前六场见发令牌",issuers.join("/"),(rate*100).toFixed(1)+"%");
+}
 for(const pool of pools) {
-  console.log(pool.label,"见化劲来源 / 见发劲 / 能各拿一张 / 见升层 / 见高层回报 / 能各拿一张")
+  console.log(pool.label,"见化劲来源 / 见发劲 / 能各拿一张")
   for(const n of [1,3,6]) {
-    const values=[...evaluate(pool,pool.shield,pool.release,n),...evaluate(pool,pool.raise,pool.deep,n)]
-    if(n===1) assert(values[2]===0 && values[5]===0)
+    const values=[...evaluate(pool,pool.shield,pool.release,n)]
+    if(n===1) assert(values[2]===0)
     console.log(n+" 场",values.map(x=>(100*x).toFixed(1)+"%").join(" / "))
   }
 }
@@ -123,24 +135,21 @@ function twoTurns(extras,releases,retain) {
   return [covered,usable]
 }
 for(const [name,extras,r,retain] of [
-  ["只拿借力打力",[],1],["再拿轻轻一拨",[[0,3]],1],
+  ["只拿借力打力",[],1],["再拿陪练（只算起手化劲）",[[0,2]],1],
   ["再拿顺水推舟",[[2,14]],1],["再拿卸力",[[1,8]],1],
   ["卸力加一张可保留的发劲牌",[[1,8]],1,true],["拿两张卸力",[[1,8],[1,8]],1],["两张卸力和两张发劲",[[1,8],[1,8]],2]
 ]){
   console.log(name,"完整化解 / 同时下回合有发劲牌",twoTurns(extras,r,retain).map(x=>(100*x).toFixed(1)+"%").join(" / "))
 }
 
-// 20 张混合牌组，全牌重新洗匀时随机抽 5 张。只比较层数限制，不模拟当回合再升层或能量。
+// 20 张混合牌组，全牌重新洗匀时随机抽 5 张。只比较开启模式对散手的影响，不模拟能量。
 const sample=[
   ...Array(5).fill("打击"),...Array(5).fill("防御"),"化劲","先发制人",
-  "轻轻一拨","顺水推舟","借力打力","殃及池鱼","硬碰硬","无痛无惧","飞石脱手","抢先一记手刀"
+  "陪练","顺水推舟","借力打力","殃及池鱼","硬碰硬","无痛无惧","飞石脱手","抢先一记手刀"
 ]
-for(const level of [0,1,2,3]){
-  const affected=sample.filter(card=>
-    (level===0 && card==="无痛无惧") ||
-    (level>=1 && ["借力打力","殃及池鱼"].includes(card)) ||
-    (level>=2 && ["化劲","轻轻一拨","顺水推舟"].includes(card)))
+for(const active of [false,true]){
+  const affected=sample.filter(card=>active && ["借力打力","殃及池鱼","化劲","陪练","顺水推舟"].includes(card))
   const count=affected.length
   const prob=1-choose(sample.length-count,5)/choose(sample.length,5)
-  console.log(level+"层，当前受限或效果减弱",count,"张，五张中至少一张受限",(100*prob).toFixed(1)+"%，平均受限",5*count/sample.length)
+  console.log((active?"狂战士":"常态")+"，散手效果受限",count,"张，五张中至少一张受限",(100*prob).toFixed(1)+"%，平均受限",5*count/sample.length)
 }

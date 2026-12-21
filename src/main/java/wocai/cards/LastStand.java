@@ -3,7 +3,6 @@ package wocai.cards;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
-import wocai.powers.BerserkerModePower;
 import wocai.powers.BerserkerRules;
 
 public class LastStand extends DuelCard {
@@ -12,12 +11,11 @@ public class LastStand extends DuelCard {
 
     public LastStand() {
         super("wocai:LastStand", CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY, 2, false);
-        baseDamage = damage = 4;
+        baseDamage = damage = 7;
     }
 
     private void refreshCost(AbstractPlayer player) {
-        boolean discount = player != null && BerserkerRules.desperate(
-                BerserkerModePower.level(player), player.currentHealth, player.maxHealth);
+        boolean discount = player != null && BerserkerRules.belowHalf(player.currentHealth, player.maxHealth);
         // Never raise a zero cost or undo a later cost change from another effect.
         if (previousCost >= 0 && costForTurn != 1) previousCost = -1;
         if (discount && costForTurn > 1) {
@@ -51,12 +49,12 @@ public class LastStand extends DuelCard {
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        for (int i = 0; i < 4; i++) hit(player, target, damage);
+        for (int i = 0; i < 2; i++) hit(player, target, damage);
     }
 
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        upgradeDamage(1);
+        upgradeDamage(2);
     }
 }

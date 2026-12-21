@@ -1,11 +1,30 @@
 {
+  "wocai:DontYouDie": {
+    "NAME": "我命令你不准死！",
+    "DESCRIPTION": "保留 。获得 !B! 点 格挡 。 NL wocai:命令 ：回合结束时有至少20点 格挡 ，回复 !M! 点生命。 NL 消耗 。"
+  },
+  "wocai:AllOutFire": {
+    "NAME": "所有人火力全开！",
+    "DESCRIPTION": "本回合获得 !M! 点 力量 。 NL wocai:命令 ：攻击牌命中3次，下回合获得 !M! 点临时 力量 。 NL 消耗 。"
+  },
+  "wocai:OnlyBodyguard": {
+    "NAME": "唯一的保镖",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 每完成一项 wocai:命令 ，获得 !M! 点 格挡 。"
+  },
+  "wocai:CatchEveryCup": {
+    "NAME": "一杯不落",
+    "DESCRIPTION": "查看抽牌堆顶 3 张牌，任选加入手牌。 NL 每放回 1 张，获得 !M! 点 格挡 。",
+    "EXTENDED_DESCRIPTION": [
+      "选择至多 %d 张加入手牌。每放回 1 张，获得 %d 点格挡。"
+    ]
+  },
   "wocai:AmyCommission": {
     "NAME": "艾米的委托",
     "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合此前每打出 1 张 技能牌 ，获得 5 金币，最多 15 金币。 NL 消耗 。"
   },
   "wocai:PentosStrike": {
     "NAME": "彭透斯，动手！",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:命令 ：打出两张 技能牌 。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:命令 ：打出2张技能牌，对所有敌人再造成 !M! 点伤害。"
   },
   "wocai:JustATip": {
     "NAME": "这是小费！",
@@ -21,15 +40,26 @@
   },
   "wocai:Backdoor": {
     "NAME": "后门",
-    "DESCRIPTION": "预见 !M! 。 NL 若以此法弃掉 状态牌 或 诅咒牌 ，抽 1 张牌。若抽到舒莎牌，则不计数。"
+    "DESCRIPTION": "预见 !M! 。 NL 若弃掉状态或诅咒，抽1张牌。抽到舒莎牌不计数。"
   },
   "wocai:SleeveDarts": {
     "NAME": "袖中飞镖",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。"
+    "DESCRIPTION": "给予所有敌人 !M! 层 wocai:瞄准 。"
+  },
+  "wocai:ComeToYourSenses": {
+    "NAME": "没让你当打手！",
+    "DESCRIPTION": "获得 !B! 点 格挡 。抽1张牌。 NL 若本回合尚未打出攻击牌，给予目标4层 wocai:瞄准 。"
+  },
+  "wocai:MedicalLeave": {
+    "NAME": "暂停体委职务",
+    "DESCRIPTION": "本回合打出过攻击牌则无法打出。 NL 获得 !B! 点 格挡 。 NL 本回合不能打出攻击牌。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "本回合已经打出过攻击牌。"
+    ]
   },
   "wocai:HugPillow": {
     "NAME": "抱枕？！",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 移除所有负面效果。 NL 消耗 。"
+    "DESCRIPTION": "移除所有负面效果。 NL 消耗 。"
   },
   "wocai:BeefStew": {
     "NAME": "土豆炖牛肉",
@@ -37,11 +67,12 @@
   },
   "wocai:NamelessBullet": {
     "NAME": "无名的子弹",
-    "DESCRIPTION": "阻止下一次致命伤害，对攻击者造成 !M! 点伤害。 NL 若无攻击者，改为命中随机敌人。"
+    "DESCRIPTION": "阻止下一次敌人攻击造成的致命伤害，对攻击者造成 !M! 点伤害。"
   },
   "wocai:FlyingStone": {
     "NAME": "飞石脱手",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 若目标意图攻击，本回合使其失去 !M! 点 力量 。"
+    "DESCRIPTION": "给予 !M! 层 wocai:瞄准 。 NL 若目标意图攻击，本回合使其失去 1 点 力量 。",
+    "UPGRADE_DESCRIPTION": "给予 !M! 层 wocai:瞄准 。 NL 若目标意图攻击，本回合使其失去 2 点 力量 。"
   },
   "wocai:Strike_YeLin": {
     "NAME": "打击",
@@ -49,19 +80,42 @@
   },
   "wocai:HuaJin": {
     "NAME": "化劲",
-    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合首次化劲成功时，下回合额外抽 1 张牌。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合首次完全化解攻击时，下回合多抽1张牌。"
   },
   "wocai:BerserkerMode": {
     "NAME": "狂战士模式",
-    "DESCRIPTION": "保留 。 NL 获得 1 层 wocai:狂战士 。 NL 消耗 。"
+    "DESCRIPTION": "保留 。 NL 只能作为本回合首张牌打出。 NL 进入 wocai:狂战士 模式。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "只能作为本回合第一张牌打出。",
+      "已经处于狂战士模式。"
+    ]
   },
   "wocai:OpeningStrike": {
     "NAME": "先发制人",
-    "DESCRIPTION": "获得 1 层 wocai:狂战士 。 NL 造成 !D! 点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若为本回合首张攻击牌，额外造成3点伤害。"
   },
   "wocai:DefendYeLin": {
     "NAME": "防御",
     "DESCRIPTION": "获得 !B! 点 格挡 。"
+  },
+  "wocai:OneCredit": {
+    "NAME": "一币到底",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若以此击杀非随从敌人，获得 !M! 金币。 NL 消耗 。"
+  },
+  "wocai:WindmillKick": {
+    "NAME": "人肉大风车",
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害3次。"
+  },
+  "wocai:CalmDownAmy": {
+    "NAME": "消消气，艾米小姐",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 选择一项未完成的 wocai:命令 ，直接完成。"
+  },
+  "wocai:KnowingLook": {
+    "NAME": "一个眼色",
+    "DESCRIPTION": "从抽牌堆中选择1张 技能牌 或艾米牌加入手牌。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "选择1张技能牌或艾米牌加入手牌。"
+    ]
   },
   "wocai:Uppercut": {
     "NAME": "上勾拳",
@@ -97,22 +151,22 @@
   },
   "wocai:HeadOn": {
     "NAME": "硬碰硬",
-    "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 造成 !D! 点伤害。若目标意图攻击，伤害增加 !M! 点。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若目标意图攻击，获得 !B! 点 格挡 。"
   },
   "wocai:SeaOfBlood": {
     "NAME": "血海尸山",
-    "DESCRIPTION": "失去 !M! 点生命。 NL 获得2层 wocai:狂战士 。 NL 消耗 。"
+    "DESCRIPTION": "失去 !M! 点生命。 NL 给予所有敌人2层 易伤 。 NL 消耗 。"
   },
   "wocai:NumbPain": {
     "NAME": "无痛无惧",
-    "DESCRIPTION": "仅在 wocai:狂战士 模式下可打出。 NL 获得 !B! 点 格挡 。 NL 下回合开始时失去3点生命。",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 模式下改为获得 !M! 点 格挡 ，下回合开始时失去3点生命。",
     "EXTENDED_DESCRIPTION": [
-      "需要先进入狂战士模式。"
+      "获得 !B! 点 格挡 。 NL 下回合开始时失去3点生命。"
     ]
   },
   "wocai:Unstoppable": {
     "NAME": "挡我者死",
-    "DESCRIPTION": "每回合打出的第一张攻击牌使你获得 !M! 点 格挡 。 NL wocai:狂战士 达到3层时，前两张均可触发。"
+    "DESCRIPTION": "每回合打出的前2张攻击牌各使你获得 !M! 点 格挡 。"
   },
   "wocai:LightParry": {
     "NAME": "轻轻一拨",
@@ -128,12 +182,12 @@
   },
   "wocai:BorrowForce": {
     "NAME": "借力打力",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点加1伤害，每2点获得1点 wocai:化劲 。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。每消耗2点，获得1点 wocai:化劲 。"
   },
   "wocai:CollateralDamage": {
     "NAME": "殃及池鱼",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 !M! ，按比例增加最多6点伤害。",
-    "UPGRADE_DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 !M! ，按比例增加最多9点伤害。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 ：额外伤害为消耗量的60%。",
+    "UPGRADE_DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 ：额外伤害为消耗量的60%。"
   },
   "wocai:Instinct": {
     "NAME": "融入本能",
@@ -141,22 +195,23 @@
   },
   "wocai:Sparring": {
     "NAME": "陪练",
-    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合下一张非陪练的化劲牌额外提供4点 wocai:化劲 。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 下次获得 wocai:化劲 时，额外获得4点。",
+    "UPGRADE_DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 本回合每次获得 wocai:化劲 时，额外获得4点。"
   },
   "wocai:JointLock": {
     "NAME": "分筋错骨手",
     "DESCRIPTION": "使一名敌人失去 !M! 点 力量 。 NL 消耗 。"
   },
   "wocai:QuickChop": {
-    "NAME": "抢先一记手刀",
+    "NAME": "手刀",
     "DESCRIPTION": "造成 !D! 点伤害。 NL 若这是本回合打出的第一张牌，抽1张牌。"
   },
   "wocai:Diversion": {
     "NAME": "祸水东引",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 若场上至少有两名敌人，对目标造成 !D! 点伤害。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 直到下回合开始，每当 wocai:化劲 抵挡攻击时，对随机另一名敌人造成等量伤害。"
   },
   "wocai:DiaryHero": {
-    "NAME": "日记侠",
+    "NAME": "瞬间三杀",
     "DESCRIPTION": "对目标造成 !D! 点伤害，对其他敌人各造成 !M! 点伤害。"
   },
   "wocai:PincerAttack": {
@@ -170,46 +225,46 @@
   },
   "wocai:RecklessRush": {
     "NAME": "不管不顾",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:狂战士 达到2层时，可弃1张牌。若如此做，抽1张牌。",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 可以弃1张牌。若如此做，抽1张牌。",
     "EXTENDED_DESCRIPTION": [
       "弃掉以抽1张牌，也可直接确认"
     ]
   },
   "wocai:GuardVitals": {
     "NAME": "护住要害",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 达到2层时，本回合此前每打出1张攻击牌，额外获得3点 格挡 。"
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 本回合每打出过1张攻击牌，额外获得2点 格挡 。"
   },
   "wocai:FanTheFlames": {
     "NAME": "火上浇油",
-    "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 抽 !M! 张牌。 NL 消耗 。"
+    "DESCRIPTION": "抽 !M! 张牌。 NL 若上个敌方回合因攻击失去过生命，获得 [R] 。 NL 消耗 。"
   },
   "wocai:LegSweep": {
     "NAME": "扫堂腿",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 若本回合获得过 wocai:狂战士 层数，给予1层 易伤 。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若为本回合首张攻击牌，给予1层 易伤 。"
   },
   "wocai:HumanShield": {
     "NAME": "人肉盾牌",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 模式下，额外获得本场战斗最近击杀的敌人最大生命值20%的 格挡 。"
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 模式下，额外获得本场战斗最近击杀的敌人最大生命20%的 格挡 。"
   },
   "wocai:Blackout": {
     "NAME": "断片",
-    "DESCRIPTION": "获得1层 wocai:狂战士 。 NL 丢弃手中所有非攻击牌，抽等量的牌。 NL 消耗 。"
+    "DESCRIPTION": "丢弃所有非攻击手牌，抽等量的牌，再抽1张。 NL 消耗 。"
   },
   "wocai:LastStand": {
     "NAME": "残血反杀",
-    "DESCRIPTION": "造成 !D! 点伤害4次。 NL wocai:狂战士 模式下，若生命值不超过一半，耗能降至1。"
+    "DESCRIPTION": "造成 !D! 点伤害2次。 NL 生命低于一半时，耗能降至1。"
   },
   "wocai:RoundTen": {
     "NAME": "凑个整",
-    "DESCRIPTION": "攻击牌每累计命中10次，对随机敌人造成 !M! 点伤害。 NL wocai:狂战士 达到3层时，每次命中计2次。"
+    "DESCRIPTION": "攻击牌每命中10次，对随机敌人造成 !M! 点伤害。 NL 若上个敌方回合因攻击失去过生命，回合开始时额外计2次。"
   },
   "wocai:RageRelease": {
     "NAME": "怒意释放",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点加1伤害。 NL wocai:狂战士 下也能发劲，每缺3点失去1点生命补足（向上取整）。 NL 消耗 。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。 wocai:狂战士 模式下，失去生命补满发劲，每点生命补3点。 NL 消耗 。"
   },
   "wocai:KillingIntent": {
     "NAME": "纯粹的杀意",
-    "DESCRIPTION": "wocai:狂战士 首次达到或已达3层时，获得 [R] 。 NL 此后每回合开始时，若仍有至少3层，获得 [R] 。不叠加。"
+    "DESCRIPTION": "每回合打出第2张攻击牌时，获得 [R] 。 NL 不叠加。"
   },
   "wocai:YieldForce": {
     "NAME": "卸力",
@@ -221,7 +276,7 @@
   },
   "wocai:DelayedCounter": {
     "NAME": "后发先至",
-    "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL 消耗所有 wocai:发劲 ，每点增加1点伤害。"
+    "DESCRIPTION": "保留 。 NL 造成 !D! 点伤害。 NL wocai:发劲 。"
   },
   "wocai:IronBridge": {
     "NAME": "铁板桥",
@@ -236,27 +291,27 @@
   },
   "wocai:RibKick": {
     "NAME": "肋下追踢",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点加1伤害。 NL 若本回合上一张牌消耗过发劲，本牌耗能为0。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。若本回合上一张牌消耗过发劲，耗能为0。"
   },
   "wocai:PenetratingPalm": {
     "NAME": "浸透劲",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点使第二击造成2点伤害。 NL 第二击无视 格挡 。",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 ：每点追加2点伤害，合为一击，无视 格挡 。",
     "EXTENDED_DESCRIPTION": [
-      "造成 !D! 点伤害。 NL wocai:发劲 !M! ，每点使第二击造成2点伤害。 NL 第二击造成%d点伤害，无视 格挡 。"
+      "造成 !D! 点伤害。 NL wocai:发劲 ：再造成%d点伤害，无视 格挡 。"
     ]
   },
   "wocai:FistOfFury": {
     "NAME": "饱含愤怒之拳",
-    "DESCRIPTION": "造成 !D! 点伤害2次。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害。上个敌方回合受攻击损失的生命可补足差额。 NL 结束回合。",
+    "DESCRIPTION": "造成 !D! 点伤害2次。 NL wocai:发劲 。上个敌方回合受击失去的生命可补足缺额。 NL 结束回合。",
     "EXTENDED_DESCRIPTION": [
-      "依次造成 !D! 、%d 点伤害。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害。上个敌方回合受攻击损失的生命可补足差额。 NL 结束回合。"
+      "依次造成 !D! 、%d 点伤害。 NL wocai:发劲 。上个敌方回合受击失去的生命可补足缺额。 NL 结束回合。"
     ]
   },
   "wocai:FarmersFists": {
     "NAME": "农夫三拳",
-    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害，每4点抽1张牌。",
+    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 。每消耗4点，抽1张牌。",
     "EXTENDED_DESCRIPTION": [
-      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 !M! ，每点轮流给一拳加1伤害，每4点抽1张牌。"
+      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 。每消耗4点，抽1张牌。"
     ]
   },
   "wocai:Intercept": {
@@ -265,7 +320,7 @@
   },
   "wocai:YieldToForce": {
     "NAME": "以柔克刚",
-    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 化劲增加目标单段攻击意图伤害的一半，向下取整。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 ，额外获得目标单次攻击伤害一半的 wocai:化劲 。"
   },
   "wocai:EndlessFlow": {
     "NAME": "绵绵不绝",
@@ -323,5 +378,73 @@
   "wocai:WishGranted": {
     "NAME": "心愿成真",
     "DESCRIPTION": "回复 !M! 点生命。 NL 消耗 。"
+  },
+  "wocai:OffCenter": {
+    "NAME": "准星偏了一度",
+    "DESCRIPTION": "给予 !M! 层 wocai:瞄准 。 NL 若被 人工制品 抵消，再给予 18 层 wocai:瞄准 。",
+    "UPGRADE_DESCRIPTION": "给予 !M! 层 wocai:瞄准 。 NL 若被 人工制品 抵消，再给予 24 层 wocai:瞄准 。"
+  },
+  "wocai:TwoAlbums": {
+    "NAME": "两本相册",
+    "DESCRIPTION": "预见 !M! 。 NL 可从中选择1张牌加入手牌。",
+    "EXTENDED_DESCRIPTION": [
+      "选择1张牌加入手牌，或取消后直接预见。"
+    ]
+  },
+  "wocai:CatchThis": {
+    "NAME": "接住！",
+    "DESCRIPTION": "保留 。 NL 从弃牌堆选1张攻击牌加入手牌。若本回合打出过攻击牌，改选技能牌。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "保留 。 NL 从弃牌堆选1张攻击牌加入手牌。若本回合打出过攻击牌，改选技能牌。 NL 该牌本回合耗能减1。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "选择1张攻击牌加入手牌。",
+      "选择1张技能牌加入手牌。"
+    ]
+  },
+  "wocai:StockUp": {
+    "NAME": "有备无患",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL 下回合开始时，每剩余3点 格挡 ，回复1点生命，最多 !M! 点。 NL 消耗 。"
+  },
+  "wocai:EagleEye": {
+    "NAME": "鹰眼",
+    "DESCRIPTION": "回合结束时，若未打出攻击牌，给予全体 !M! 层 wocai:瞄准 。 NL 若本回合 预见 过，给予全体3层 wocai:瞄准 。"
+  },
+  "wocai:PoliceRevolver": {
+    "NAME": "警用左轮",
+    "DESCRIPTION": "给予 !M! 层 wocai:瞄准 ，重复 6 次。 NL 消耗 。"
+  },
+  "wocai:LoneWolf": {
+    "NAME": "铁血孤狼",
+    "DESCRIPTION": "每缺1名 wocai:伙伴 ，获得1点 力量 。 NL 每有1名 wocai:伙伴 ，获得1点 敏捷 。",
+    "EXTENDED_DESCRIPTION": [
+      "获得 %d 点 力量 和 %d 点 敏捷 。 NL 牌组中有 %d 名 wocai:伙伴 。"
+    ]
+  },
+  "wocai:ChalkTip": {
+    "NAME": "粉笔头",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 若目标已有 wocai:瞄准 ，抽1张牌。"
+  },
+  "wocai:PoliceThrow": {
+    "NAME": "警用过肩摔",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 本回合使目标失去2点 力量 。"
+  },
+  "wocai:LaserSight": {
+    "NAME": "激光定位",
+    "DESCRIPTION": "预见 2。抽1张牌。 NL 给予目标 !M! 层 wocai:瞄准 。"
+  },
+  "wocai:EasyToFool": {
+    "NAME": "哥哥真好骗",
+    "DESCRIPTION": "抽1张牌。 NL wocai:命令 ：打出1张叶麟牌，获得 !M! 点 格挡 。 NL 消耗 。"
+  },
+  "wocai:LeftAndRight": {
+    "NAME": "你左我右",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:命令 ：各打出1张攻击牌和技能牌，获得 [R] 。"
+  },
+  "wocai:BreakIn": {
+    "NAME": "破门而入",
+    "DESCRIPTION": "移除目标所有 格挡 。 NL 造成 !D! 点伤害。 NL 本回合已完成过 wocai:命令 时，耗能降至1。"
+  },
+  "wocai:CommanderAmy": {
+    "NAME": "指挥官艾米",
+    "DESCRIPTION": "每回合开始时发布 wocai:命令 ：打出2名不同角色的牌，下回合多抽1张牌。"
   }
 }

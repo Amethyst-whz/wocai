@@ -4,7 +4,7 @@ import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.VulnerablePower;
-import wocai.powers.BerserkerModePower;
+import wocai.powers.AttackHistory;
 
 public class LegSweep extends DuelCard {
     public LegSweep() {
@@ -14,7 +14,7 @@ public class LegSweep extends DuelCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         hit(player, target, damage);
-        if (BerserkerModePower.raisedThisTurn(player))
+        if (AttackHistory.count() == 1)
             addToBot(new ApplyPowerAction(target, player, new VulnerablePower(target, 1, false), 1));
     }
 

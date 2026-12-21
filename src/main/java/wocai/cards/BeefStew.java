@@ -1,21 +1,20 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.HealAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import wocai.enums.YeLinEnums;
 
-public class BeefStew extends CustomCard {
+public class BeefStew extends CharacterCard {
     public static final String ID = "wocai:BeefStew";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public BeefStew() {
         super(ID, TEXT.NAME, "wocai/images/cards/skill/default.png", 1, TEXT.DESCRIPTION,
-                CardType.SKILL, CardColor.COLORLESS, CardRarity.SPECIAL, CardTarget.SELF);
-        tags.add(wocai.enums.YeLinEnums.SHU_SHA);
+                CardType.SKILL, CardColor.COLORLESS, CardRarity.SPECIAL, CardTarget.SELF, YeLinEnums.SHU_SHA);
         baseMagicNumber = magicNumber = 2;
         exhaust = true;
         tags.add(CardTags.HEALING);

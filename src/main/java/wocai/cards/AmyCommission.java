@@ -1,6 +1,5 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.common.GainBlockAction;
 import com.megacrit.cardcrawl.actions.common.GainGoldAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -11,14 +10,13 @@ import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 
-public class AmyCommission extends CustomCard {
+public class AmyCommission extends CharacterCard {
     public static final String ID = "wocai:AmyCommission";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public AmyCommission() {
         super(ID, TEXT.NAME, "wocai/images/cards/skill/default.png", 0, TEXT.DESCRIPTION,
-                CardType.SKILL, CardColor.RED, CardRarity.UNCOMMON, CardTarget.SELF);
-        tags.add(YeLinEnums.AMY);
+                CardType.SKILL, CardColor.RED, CardRarity.UNCOMMON, CardTarget.SELF, YeLinEnums.AMY);
         baseBlock = block = 4;
         exhaust = true;
     }

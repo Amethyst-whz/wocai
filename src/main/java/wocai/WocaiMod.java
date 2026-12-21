@@ -77,6 +77,11 @@ public class WocaiMod implements
                 .playerClass(wocai.enums.YeLinEnums.YELIN)
                 .dungeonID(com.megacrit.cardcrawl.dungeons.TheCity.ID)
                 .create());
+        BaseMod.addEvent(new basemod.eventUtil.AddEventParams.Builder(
+                wocai.events.KeywordSix.ID, wocai.events.KeywordSix.class)
+                .playerClass(wocai.enums.YeLinEnums.YELIN)
+                .dungeonID(com.megacrit.cardcrawl.dungeons.TheCity.ID)
+                .create());
         //This loads the image used as an icon in the in-game mods menu.
         Texture badgeTexture = TextureLoader.getTexture(imagePath("badge.png"));
         //Set up the mod information displayed in the in-game mods menu.
@@ -313,29 +318,44 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.FlyingStone());
         YeLinRewards.register(new wocai.cards.SleeveDarts());
         YeLinRewards.register(new wocai.cards.HugPillow());
+        YeLinRewards.register(new wocai.cards.ComeToYourSenses());
+        YeLinRewards.register(new wocai.cards.MedicalLeave());
+        YeLinRewards.register(new wocai.cards.OffCenter());
+        YeLinRewards.register(new wocai.cards.TwoAlbums());
+        YeLinRewards.register(new wocai.cards.CatchThis());
+        YeLinRewards.register(new wocai.cards.StockUp());
+        YeLinRewards.register(new wocai.cards.EagleEye());
+        YeLinRewards.register(new wocai.cards.LoneWolf());
         BaseMod.addCard(new wocai.cards.BeefStew());
+        BaseMod.addCard(new wocai.cards.PoliceRevolver());
         YeLinRewards.register(new wocai.cards.BloodBluff());
         YeLinRewards.register(new wocai.cards.RunawayMelon());
         YeLinRewards.register(new wocai.cards.AmyCommission());
         YeLinRewards.register(new wocai.cards.PentosStrike());
         YeLinRewards.register(new wocai.cards.JustATip());
+        YeLinRewards.register(new wocai.cards.DontYouDie());
+        YeLinRewards.register(new wocai.cards.AllOutFire());
+        YeLinRewards.register(new wocai.cards.OnlyBodyguard());
+        YeLinRewards.register(new wocai.cards.CatchEveryCup());
         YeLinRewards.register(new wocai.cards.Backdoor());
 
-        YeLinRewards.register(new wocai.cards.Uppercut());
+        YeLinRewards.register(new wocai.cards.OneCredit());
+        YeLinRewards.register(new wocai.cards.WindmillKick());
         YeLinRewards.register(new wocai.cards.Lawnmower());
-        YeLinRewards.register(new wocai.cards.IronShoulder());
+        YeLinRewards.register(new wocai.cards.BreakIn());
         YeLinRewards.register(new wocai.cards.BoneBreakingKick());
         YeLinRewards.register(new wocai.cards.KneeStrike());
-        YeLinRewards.register(new wocai.cards.BackTraining());
-        YeLinRewards.register(new wocai.cards.ReadMoves());
+        YeLinRewards.register(new wocai.cards.CalmDownAmy());
+        YeLinRewards.register(new wocai.cards.KnowingLook());
+        YeLinRewards.register(new wocai.cards.LaserSight());
         YeLinRewards.register(new wocai.cards.OpeningGambit());
         YeLinRewards.register(new wocai.cards.HeadOn());
         YeLinRewards.register(new wocai.cards.SeaOfBlood());
         YeLinRewards.register(new wocai.cards.NumbPain());
         YeLinRewards.register(new wocai.cards.Unstoppable());
-        YeLinRewards.register(new wocai.cards.LightParry());
+        YeLinRewards.register(new wocai.cards.EasyToFool());
         YeLinRewards.register(new wocai.cards.RedirectForce());
-        YeLinRewards.register(new wocai.cards.DisarmCounter());
+        YeLinRewards.register(new wocai.cards.PoliceThrow());
         YeLinRewards.register(new wocai.cards.BorrowForce());
         YeLinRewards.register(new wocai.cards.CollateralDamage());
         YeLinRewards.register(new wocai.cards.Instinct());
@@ -346,8 +366,8 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.DiaryHero());
         YeLinRewards.register(new wocai.cards.PincerAttack());
         YeLinRewards.register(new wocai.cards.LifelongRival());
-        YeLinRewards.register(new wocai.cards.RecklessRush());
-        YeLinRewards.register(new wocai.cards.GuardVitals());
+        YeLinRewards.register(new wocai.cards.ChalkTip());
+        YeLinRewards.register(new wocai.cards.LeftAndRight());
         YeLinRewards.register(new wocai.cards.FanTheFlames());
         YeLinRewards.register(new wocai.cards.KillingIntent());
         YeLinRewards.register(new wocai.cards.LegSweep());
@@ -368,7 +388,7 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.Intercept());
         YeLinRewards.register(new wocai.cards.YieldToForce());
         YeLinRewards.register(new wocai.cards.EndlessFlow());
-        YeLinRewards.register(new wocai.cards.BorrowMomentum());
+        YeLinRewards.register(new wocai.cards.CommanderAmy());
         YeLinRewards.register(new wocai.cards.SideBySide());
         YeLinRewards.register(new wocai.cards.MayICapture());
         YeLinRewards.register(new wocai.cards.KillerSerenade());

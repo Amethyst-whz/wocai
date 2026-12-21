@@ -7,7 +7,6 @@ import com.megacrit.cardcrawl.actions.common.RemoveSpecificPowerAction;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import javassist.CtBehavior;
@@ -37,17 +36,15 @@ public class NamelessBulletPower extends AbstractPower {
     }
 
     private void intercept(DamageInfo info, int[] incoming) {
+        if (info.type != DamageInfo.DamageType.NORMAL || !(info.owner instanceof AbstractMonster)
+                || info.owner.isDeadOrEscaped() || ((AbstractMonster) info.owner).halfDead) return;
         int damage = charges.fire(owner.currentHealth, incoming[0]);
         if (damage == 0) return;
         incoming[0] = 0;
         amount = charges.size();
         flash();
-        AbstractMonster target = info.owner instanceof AbstractMonster && !info.owner.isDeadOrEscaped()
-                ? (AbstractMonster) info.owner : AbstractDungeon.getRandomMonster();
-        if (target != null) {
-            addToTop(new DamageAction(target, new DamageInfo(owner, damage, DamageInfo.DamageType.THORNS),
-                    AttackEffect.BLUNT_HEAVY));
-        }
+        addToTop(new DamageAction(info.owner, new DamageInfo(owner, damage, DamageInfo.DamageType.THORNS),
+                AttackEffect.BLUNT_HEAVY));
         if (amount == 0) addToTop(new RemoveSpecificPowerAction(owner, owner, this));
         else updateDescription();
     }

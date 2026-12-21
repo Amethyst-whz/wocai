@@ -9,7 +9,6 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.screens.select.HandCardSelectScreen;
-import wocai.powers.BerserkerModePower;
 
 public class RecklessRush extends DuelCard {
     public static final String ID = "wocai:RecklessRush";
@@ -21,7 +20,7 @@ public class RecklessRush extends DuelCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         hit(player, target, damage);
-        if (BerserkerModePower.level(player) >= 2) addToBot(new OptionalDiscard(player));
+        addToBot(new OptionalDiscard(player));
     }
 
     // DiscardAction automatically discards a lone card. This choice must always be optional.

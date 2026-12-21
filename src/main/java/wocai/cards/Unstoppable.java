@@ -10,7 +10,7 @@ public class Unstoppable extends DuelCard {
 
     public Unstoppable() {
         super(ID, CardType.POWER, CardRarity.RARE, CardTarget.SELF, 1, false);
-        baseMagicNumber = magicNumber = 4;
+        baseMagicNumber = magicNumber = 3;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
@@ -20,6 +20,6 @@ public class Unstoppable extends DuelCard {
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        upgradeMagicNumber(2);
+        upgradeMagicNumber(1);
     }
 }

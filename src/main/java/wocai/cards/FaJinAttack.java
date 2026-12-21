@@ -8,7 +8,6 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.block.HuaJinCounter;
 import wocai.enums.YeLinEnums;
 import wocai.powers.BerserkerModePower;
-import wocai.powers.BerserkerRules;
 import wocai.powers.FaJinCountPower;
 
 public abstract class FaJinAttack extends ConditionalStrike {
@@ -38,7 +37,7 @@ public abstract class FaJinAttack extends ConditionalStrike {
     }
 
     protected boolean canRelease(AbstractPlayer player) {
-        return BerserkerRules.canRelease(BerserkerModePower.level(player));
+        return !BerserkerModePower.active(player);
     }
 
     @Override protected int extraDamage(AbstractMonster target) {

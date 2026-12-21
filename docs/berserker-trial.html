@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>借相之法 · 狂战士数值试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#153d38;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:26px 5% 64px}header,section,details{border:1px solid #d6dbcd;border-radius:12px;background:#fffef8;padding:clamp(15px,3vw,28px);margin:16px 0}header{background:#103e39;color:#fff9eb}h1,h2,p{margin:0 0 10px}h1,h2{font-family:STSong,SimSun,serif;line-height:1.4}h1{font-size:clamp(28px,5vw,42px)}h2{font-size:23px}header b{color:#f3cc8e;letter-spacing:2px;font-size:13px}a{color:inherit}small{color:#526860;font-size:14px}label{display:block}input,button,select{accent-color:#126b5a;font:inherit;max-width:100%}button,select{padding:6px 10px;border:1px solid #b0c4b8;color:#174a41;background:white;border-radius:6px;cursor:pointer}button:hover{background:#ecf4eb}input[type=range]{display:block;width:100%;margin:15px 0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px}.line{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.gauge{background:#e7eee4;border-radius:6px;height:10px}.gauge i{display:block;height:100%;background:#76988c;border-radius:6px}#rows>div{display:grid;align-items:center;grid-template-columns:28% 1fr 58px;gap:14px;padding:9px 0}#rows strong{text-align:right;font-size:23px;font-variant-numeric:tabular-nums}#rows .pick{color:#9a4128;font-weight:bold}.pick i{background:#c6643f}#tip,#risk{color:#914227;margin:12px 0 4px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:8px 3px;border-bottom:1px solid #d6dccc}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(3){background:#e1eee3}summary{cursor:pointer;font-weight:bold}details p{margin-top:12px}@media(max-width:610px){.grid{grid-template-columns:1fr;gap:6px}body{font-size:14px}#rows>div{grid-template-columns:40% 1fr 40px;gap:6px}th,td{font-size:12px}#rows strong{font-size:19px}}
+</style></head><body><aside style="padding:14px;background:#fff2cf;color:#512d16;text-align:center">历史试算 · 改版前牌面仅供对照　<a style="color:#643621" href="card-review.html#rage-new">查看当前17张牌</a>　<a style="color:#643621" href="berserker-review.html#lab">按现行血线试算</a></aside><main>
+<a href="card-review.html#balance">← 返回当前版本的强度分析</a>　<a href="berserker-review.html">查看逐牌改版与两段反杀试算 ↗</a><p>本页仍按四段残血反杀比较各档倍率。独行孤狼现为 7 力量。</p>
+<header><b>我才　/　设计试算 · 未实装</b><h1>狂战士，压到多少血？</h1><p>推荐先试 35% 增伤。低于半血提高到 70%。敌方回合因攻击失去生命，下回合额外获得 1 点临时力量。每回合只算一次。</p></header>
+<section><h2>同一张牌，五种打法</h2>
+<div class="grid">
+<label>攻击牌　<select id="card"><option>打击</option><option>残血反杀</option><option>铁山靠</option><option>西瓜别跑</option><option>除草机之刑</option><option>浸透劲</option><option>借力打力</option></select></label>
+<label><input type="checkbox" id="up"> 升级牌面</label>
+<label>当前生命　<b id="life"></b><input id="hp" type="range" min="1" max="72" value="35"></label>
+<label>额外力量　<b id="str"></b><input id="power" type="range" min="0" max="16" value="0"></label>
+<label><input id="hurt" type="checkbox" checked> 上个敌方回合受击掉血</label>
+<label><input id="vul" type="checkbox"> 目标易伤</label>
+</div>
+<div class="line"><button id="start">开局打击</button><button id="cross">低血反杀</button><button id="wolf">独行孤狼</button><button id="clear">清醒发劲</button></div>
+<div id="rows" aria-live="polite"></div><p id="tip"></p>
+<small>比较同一张牌打出的伤害。每段分别计算力量、倍率和易伤，最后向下取整。除草机消耗 3 能量。发劲牌在未开模式与清醒版按满额计算，普通版不能发劲。无其他遗物、格挡或追伤。</small>
+</section>
+<section><h2>1 费启动，几回合回本？</h2>
+<p>固定满血起手、0 力量，只打未升级打击。每回合假设有 2 费可用于进攻，首回合开启模式占用 1 费。每一列是累计伤害，独立于上方选项。</p>
+<table><thead><tr><th>增伤 / 临时力量</th><th>首回合</th><th>两回合</th><th>两回合¹</th><th>三回合</th></tr></thead><tbody id="pay"></tbody></table>
+<small>¹ 仅此列假设第一轮被击伤一次。其他列没有受伤。这里衡量能量，不模拟抽牌或胜率。</small></section>
+<section><h2>扣上限会让压血更危险吗？</h2>
+<label>假设每次战后扣除的最大生命　<select id="tax"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<p id="risk"></p><small>沿用上方生命，假设没有额外治疗、受伤或增加上限。低于半血按当前生命 × 2 小于最大生命判断。扣上限不会追溯本场攻击。</small></section>
+<details><summary>各方案的数字与取舍</summary>
+<p>原提案 50% / 100%，受击后临时力量 +2。对照组 25% / 50%，受击后 +2。推荐组 35% / 70%，受击后 +1。临时力量永不翻倍，先加力量再乘倍率。清醒版固定 35%，可用阴阳散手，不吃受伤和低血加成。</p>
+<p>若保留原本残血反杀的降费条件，正好一半生命时已有减费，但新模式还没有强化。建议测试时统一成严格低于半血。本页同时展示原半血判定和新倍率的差别。</p>
+<p><b>黑天使 · 药水（待实装）</b>　进入真·狂战士模式。获得 3 点能量，本回合攻击造成双倍伤害，替代原有狂战士倍率。回合结束时，永久移除小芹、舒莎、艾米的金卡各 1 张，否则死亡。提前结束战斗也要结算，允许原版复活。</p>
+<p>以 3 能量打出未升级的除草机之刑为例，无其他加成时，直接打出造成 24 点伤害，喝下药水后造成 96 点。若改为三倍则为 144 点。上方试算不含药水。当前艾米尚无金卡，需先补入卡池。</p></details>
+</main><script>
+const el=id=>document.getElementById(id);
+const variants=[['不开模式',0,0,0],['对照 25 / 50',25,50,2],['推荐 35 / 70',35,70,1],['原案 50 / 100',50,100,2],['清醒 35',35,35,0]];
+const hit=(n,s,p,v)=>Math.floor((n+s)*(100+p)*(v?3:2)/200);
+function run(){
+ const hp=+el('hp').value,s=+el('power').value,h=el('hurt').checked,v=el('vul').checked,u=el('up').checked,c=el('card').selectedIndex,low=hp*2<72;
+ el('life').textContent=hp+' / 72　'+(low?'低血强化':'未强化');el('str').textContent=s;
+ const data=variants.map(([title,a,b,t],i)=>{
+ const f=i===0||i===4,p=low?b:a;
+ const hits=[[u?9:6],Array(4).fill(u?5:4),Array(3).fill(u?7:5),[u?18:14],Array(3).fill(u?11:8),f?[u?16:12,u?28:20]:[u?16:12],[(u?11:8)+(f?(u?8:6):0)]][c];
+ return {title,value:hits.reduce((x,n)=>x+hit(n,s+(h?t:0),p,v),0)}
+ });
+ const peak=Math.max(...data.map(r=>r.value));
+ el('rows').innerHTML=data.map((r,i)=>'<div class="'+(i===2?'pick':'')+'"><span>'+r.title+'</span><div class="gauge"><i style="width:'+100*r.value/peak+'%"></i></div><strong>'+r.value+'</strong></div>').join('');
+ el('tip').textContent=c===1?'现有残血反杀在狂战士且生命不超过一半时降为 1 费。'+(hp===36?'此时恰好减费，但新提案未达到低血倍率。':''):c>=5?'未开和清醒版都要先攒出发劲，图中不摊入蓄劲费用。':'数字只算本次出牌，启动成本看下一表。';
+ const tax=+el('tax').value;
+ el('risk').textContent=[1,5,10].map(k=>{let max=72-tax*k,cur=Math.min(max,hp);return k+' 战后 '+cur+'/'+max+(2*cur<max?' 仍低于半血':' 未低于半血')}).join('　/　');
+}
+el('pay').innerHTML=variants.slice(0,4).map(([title,a,b,t],i)=>{let d=hit(6,0,a),start=(i?1:2)*d;return '<tr><td>'+(i?a+'% / +'+t:'不开模式')+'</td>'+[start,start+2*d,start+2*hit(6,t,a),start+4*d].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
+function preset(c,hp,s,h,u){el('card').selectedIndex=c;el('hp').value=hp;el('power').value=s;el('hurt').checked=h;el('up').checked=u;el('vul').checked=false;run()}
+el('start').onclick=()=>preset(0,72,0,false,false);el('cross').onclick=()=>preset(1,35,0,true,false);el('wolf').onclick=()=>preset(1,35,7,true,false);el('clear').onclick=()=>preset(5,58,0,false,true);document.addEventListener('input',run);el('cross').click();
+</script></body></html>

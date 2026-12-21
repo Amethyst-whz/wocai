@@ -20,7 +20,7 @@ button{font:inherit;border-radius:6px;border:none;padding:7px 12px;color:#17262b
 @media(max-width:650px){main{padding:0 10px}.box{gap:12px;padding:12px}td,th{padding:8px 9px}#rates{gap:9px}}
 </style>
 </head>
-<body>
+<body><aside style="padding:14px;background:#fff2cf;color:#512d16;text-align:center">历史试算 · 改版前牌面仅供对照　<a style="color:#643621" href="card-review.html#rage-new">查看当前17张牌</a>　<a style="color:#643621" href="berserker-review.html#lab">按现行血线试算</a></aside>
 <main>
 <small>我才　／　叶麟　·　设计试算</small>
 <h1>狂战士每升一层，能多打多少？</h1>
@@ -35,7 +35,7 @@ button{font:inherit;border-radius:6px;border:none;padding:7px 12px;color:#17262b
 <label><input type="checkbox" id="weak">玩家虚弱</label>
 </div>
 <section><table id="cards"><thead><tr><th>攻击</th><th>基础</th><th>常态</th><th>燃烧+</th><th id="flatHead"></th><th id="tenHead"></th><th id="pctHead"></th><th>愤怒</th></tr></thead><tbody id="rows"></tbody></table></section>
-<p>各列互相独立。额外力量作用于所有列，重刃+ 按 5 倍力量计算。三层起三种狂战士方案都免疫虚弱。多段攻击逐段向下取整，群攻看单个敌人，飞剑回旋镖按单敌总伤。只算普通攻击，不计格挡和特殊遗物。</p>
+<p>各列互相独立。额外力量作用于所有列，重刃+ 按 5 倍力量计算。三层起三种狂战士方案都免疫虚弱。多段攻击逐段向下取整，群攻看单个敌人，飞剑回旋镖按单敌总伤。只算普通攻击，不计格挡和特殊遗物。飞石脱手、袖中飞镖与准星偏了一度是技能，另见<a href="card-review.html#compare">瞄准试算</a>。</p>
 <h2>叠层过程的累计伤害</h2>
 <div class="box">
 <label>每张攻击基础伤害<select id="base"><option>6</option><option>9</option><option>10</option><option>12</option></select></label>
@@ -50,7 +50,7 @@ button{font:inherit;border-radius:6px;border:none;padding:7px 12px;color:#17262b
 <script>
 // 仅模拟普通攻击。使用整数分子，力量先于倍率，逐段向下取整。
 const cards = [
-  ['飞石脱手',3,1,1],['打击',6,1,1],['袖中飞镖',8,1,1],['打击+',9,1,1],
+  ['打击',6,1,1],['打击+',9,1,1],
   ['对照攻击',10,1,1],['彭透斯，动手！',14,1,1],['重锤',32,1,1],
   ['双重打击',5,2,1],['飞剑回旋镖',3,3,1],['重刃+',14,1,5]
 ];

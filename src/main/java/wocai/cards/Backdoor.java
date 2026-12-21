@@ -1,6 +1,5 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
 import com.megacrit.cardcrawl.actions.common.DrawCardAction;
 import com.megacrit.cardcrawl.actions.utility.ScryAction;
@@ -11,14 +10,13 @@ import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 
-public class Backdoor extends CustomCard {
+public class Backdoor extends CharacterCard {
     public static final String ID = "wocai:Backdoor";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public Backdoor() {
         super(ID, TEXT.NAME, "wocai/images/cards/skill/default.png", 0, TEXT.DESCRIPTION,
-                CardType.SKILL, CardColor.RED, CardRarity.UNCOMMON, CardTarget.SELF);
-        tags.add(YeLinEnums.ZHUANG_NI);
+                CardType.SKILL, CardColor.RED, CardRarity.UNCOMMON, CardTarget.SELF, YeLinEnums.ZHUANG_NI);
         baseMagicNumber = magicNumber = 3;
     }
 

@@ -2,9 +2,9 @@ package wocai.block;
 
 import com.evacipated.cardcrawl.modthespire.lib.LineFinder;
 import com.evacipated.cardcrawl.modthespire.lib.Matcher;
+import com.evacipated.cardcrawl.modthespire.lib.SpireField;
 import com.evacipated.cardcrawl.modthespire.lib.SpireInsertLocator;
 import com.evacipated.cardcrawl.modthespire.lib.SpireInsertPatch;
-import com.evacipated.cardcrawl.modthespire.lib.SpireField;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
@@ -17,10 +17,12 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 import com.megacrit.cardcrawl.powers.DrawCardNextTurnPower;
 import javassist.CtBehavior;
+import wocai.powers.BerserkerModePower;
+import wocai.powers.DiversionPower;
 import wocai.powers.FaJinCountPower;
 import wocai.powers.HuaJinPower;
-import wocai.powers.BerserkerModePower;
-import wocai.powers.BerserkerRules;
+import wocai.powers.RoundTenPower;
+import wocai.powers.SparringPower;
 
 /** Tag actual vanilla block gained. Turn history outlives the visible block power. */
 public class HuaJinBlock extends GainBlockAction {
@@ -79,11 +81,11 @@ public class HuaJinBlock extends GainBlockAction {
     }
 
     public static void armRetreat(AbstractPlayer player) {
-        if (BerserkerRules.canDeflect(BerserkerModePower.level(player)))
+        if (!BerserkerModePower.active(player))
             ensureHistory(player).armRetreat();
     }
 
-    // Entering level two revokes the mark, not block or an already earned draw.
+    // Entering Berserker mode revokes the mark, not block or an already earned draw.
     public static void stopDeflecting(AbstractCreature creature) {
         HuaJinCounter counter = history(creature);
         if (counter == null) return;
@@ -94,6 +96,7 @@ public class HuaJinBlock extends GainBlockAction {
     }
 
     private final boolean grantsDraw;
+    private boolean started;
 
     public HuaJinBlock(AbstractPlayer target, int amount, boolean grantsDraw) {
         super(target, target, amount);
@@ -101,12 +104,17 @@ public class HuaJinBlock extends GainBlockAction {
     }
 
     @Override public void update() {
+        if (!started && amount > 0 && !BerserkerModePower.active(target)) {
+            amount += SparringPower.bonus(target);
+        }
+        started = true;
         int before = target.currentBlock;
         super.update();
         int gained = target.currentBlock - before;
-        if (gained <= 0 || !BerserkerRules.canDeflect(BerserkerModePower.level(target))) return;
+        if (gained <= 0 || BerserkerModePower.active(target)) return;
 
         HuaJinCounter counter = ensureHistory(target);
+        SparringPower.afterGain(target);
         if (grantsDraw) counter.armDraw();
         counter.gain(gained);
         AbstractPower power = target.getPower(HuaJinPower.POWER_ID);
@@ -131,13 +139,16 @@ public class HuaJinBlock extends GainBlockAction {
             HuaJinCounter counter = history(creature);
             if (counter == null) return result;
             int beforeHit = counter.current();
+            int earned = counter.earned();
             boolean draw = counter.finishHit();
+            DiversionPower.redirect(creature, info.owner, counter.earned() - earned);
             int bonus = counter.retreatBonus(beforeHit);
             if (bonus > 0) {
                 // Restore before the next hit, even for monsters dealing several hits in one action.
                 // Only the actual block gain is marked, and none of it counts toward this hit.
                 int before = creature.currentBlock;
-                creature.addBlock(bonus);
+                creature.addBlock(bonus + SparringPower.bonus(creature));
+                if (creature.currentBlock > before) SparringPower.afterGain(creature);
                 counter.gain(creature.currentBlock - before);
             }
             AbstractPower power = creature.getPower(HuaJinPower.POWER_ID);
@@ -172,6 +183,11 @@ public class HuaJinBlock extends GainBlockAction {
             HuaJinCounter counter = history(creature);
             if (counter == null) return;
             int points = counter.nextTurn();
+            // Power start callbacks run before this postfix and would see stale loss.
+            if (counter.previousLoss() > 0) {
+                BerserkerModePower.afterAttackLoss(creature);
+                RoundTenPower.afterAttackLoss(creature);
+            }
             AbstractPower shield = creature.getPower(HuaJinPower.POWER_ID);
             if (shield != null) shield.updateDescription();
             if (points > 0) {

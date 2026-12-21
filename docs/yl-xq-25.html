@@ -17,7 +17,7 @@ article small{margin-top:auto}textarea{width:100%;font-size:14px;resize:vertical
 dialog{border:1px solid #acbcb4;border-radius:12px;width:min(540px,94vw)}dialog::backdrop{background:#132c28aa}
 [hidden]{display:none!important}@media print{nav,textarea,dialog{display:none}article{break-inside:avoid}.grid{display:block}article{margin:6px 0}}
 .tryout{margin:10px 0;padding:14px;border-radius:8px;background:#fffefa;border:1px solid #d7dacf}.controls{display:flex;gap:12px;flex-wrap:wrap}.tryout label{font-size:15px;flex-wrap:wrap}.tryout input{width:66px;height:auto;padding:6px;border:1px solid #acbcb4;border-radius:5px;font:inherit;color:inherit}.tryout select{max-width:100%}.tryout p{margin:8px 0}#flow{color:#13685a;font-weight:bold}#spend{color:#914413}
-</style>
+</style><aside style="padding:14px;background:#fff2cf;color:#512d16;text-align:center">历史试算 · 改版前牌面仅供对照　<a style="color:#643621" href="card-review.html#rage-new">查看当前17张牌</a>　<a style="color:#643621" href="berserker-review.html#lab">按现行血线试算</a></aside>
 <main>
 <header><strong>我才　/　第一轮选牌存档　·　25 张已实装</strong><h1>叶麟与小芹的 25 张候选牌</h1>
 <p>18 张叶麟牌，7 张小芹牌。全部加入常规奖励池。括号内为升级值，左上角为能量，右上角金色太极为单张牌消耗发劲的上限。</p>
@@ -69,11 +69,11 @@ const cards=[["上勾拳","普","攻",1,"造成9（12）点伤害。","34","江�
 ["殃及池鱼","罕","攻",0,"对所有敌人造成3（5）点伤害。最多消耗10点发劲，按比例增加最多6点伤害。","1037～1038","与陈顾先交手时波及旁人。全场只支付一次，消耗满10点时对每名敌人造成9（11）点伤害。",10],
 ["融入本能","稀","能","2→1","回合开始时，不再失去化劲。","854","升级后耗能降至 1。只保留剩余化劲，普通格挡照常清除，发劲按时失效。叠加同名能力不会翻倍。"],
 ["陪练","普","技",0,"获得2（3）点化劲。本回合下一张非陪练的化劲牌额外提供4点化劲。","145","叶麟请小芹出拳。自身及额外部分均给化劲。"],
-["分筋错骨手","罕","技",1,"使一名敌人失去2（3）点力量。消耗。","304、1008","小芹的擒拿。力量降低持续整场，和反手夺械的临时降力分工。"],
+["分筋错骨手","罕","技",1,"使一名敌人失去2（3）点力量。消耗。","1265、14、304、1008","扳手腕时的手部特写见 1265，地铁事后点名见 14。小芹的擒拿。力量降低持续整场，和反手夺械的临时降力分工。"],
 ["抢先一记手刀","普","攻",0,"造成4（6）点伤害。若这是本回合打出的第一张牌，抽1张牌。","1117","抢在对手施展拳法前出手。抢先抽牌和先打叶麟牌需要取舍。"],
 ["祸水东引","罕","技",1,"获得7（10）点格挡。若场上至少有两名敌人，对一名自选敌人造成10（14）点伤害。","508～509","小芹把模型塞给赵光头，引开迪云。直接指定倒霉的那个人，不改变敌人行动。单敌仍能防。"],
 ["日记侠","罕","攻",2,"对目标造成12（16）点伤害，对其余敌人各造成6（8）点伤害。","1138","黑虎掏心接两记手刀，先放倒领头者。主目标只受一次伤害。"],
-["前后夹击","普","攻",1,"造成8（11）点伤害。若本回合上一张打出的是叶麟牌，再造成5点伤害。","1271","小芹用椅子牵制蟒蛇，叶麟从另一侧夹击。第二段独立结算。"],
+["前后夹击","普","攻",1,"造成8（11）点伤害。若本回合上一张打出的是叶麟牌，再造成5点伤害。","1271","小芹持椅与舒莎夹击蟒蛇，叶麟随后持剑赶到。叶麟连携为改编，第二段独立结算。"],
 ["一生的宿敌","稀","能",1,"每回合首次连续打出叶麟牌和小芹牌时，抽1张牌并获得1点能量。顺序不限。升级后固有。","1、107、1271","青梅竹马从对手到并肩作战。两种顺序均可，不跨回合，本牌自身不参与。给未来塑料戒指留下攻防收益。"]];
 const el=id=>document.getElementById(id);
 function resolveShield(shield,hit,hits,stock){

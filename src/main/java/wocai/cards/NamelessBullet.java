@@ -1,21 +1,20 @@
 package wocai.cards;
 
-import basemod.abstracts.CustomCard;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.powers.NamelessBulletPower;
+import wocai.enums.YeLinEnums;
 
-public class NamelessBullet extends CustomCard {
+public class NamelessBullet extends CharacterCard {
     public static final String ID = "wocai:NamelessBullet";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public NamelessBullet() {
         super(ID, TEXT.NAME, "wocai/images/cards/power/default.png", 1, TEXT.DESCRIPTION,
-                CardType.POWER, CardColor.RED, CardRarity.RARE, CardTarget.SELF);
-        tags.add(wocai.enums.YeLinEnums.SHU_SHA);
+                CardType.POWER, CardColor.RED, CardRarity.RARE, CardTarget.SELF, YeLinEnums.SHU_SHA);
         baseMagicNumber = magicNumber = 40;
     }
 

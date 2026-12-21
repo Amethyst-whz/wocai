@@ -1,28 +1,26 @@
 package wocai.cards;
 
+import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import wocai.powers.DiversionPower;
 
-public class Diversion extends DuelCard {
+public class Diversion extends DeflectionCard {
     public static final String ID = "wocai:Diversion";
 
     public Diversion() {
-        super(ID, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.ENEMY, 1, true);
+        super(ID, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF, 1, true);
         baseBlock = block = 7;
-        baseDamage = damage = 10;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        guard(player);
-        if (AbstractDungeon.getMonsters().monsters.stream().filter(m -> !m.isDeadOrEscaped() && !m.halfDead).count() >= 2)
-            hit(player, target, damage);
+        deflect(player, false);
+        if (!player.hasPower(ID)) addToBot(new ApplyPowerAction(player, player, new DiversionPower(player)));
     }
 
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
         upgradeBlock(3);
-        upgradeDamage(4);
     }
 }

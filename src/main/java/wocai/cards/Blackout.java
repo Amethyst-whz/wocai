@@ -16,7 +16,6 @@ public class Blackout extends DuelCard {
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        addToBot(BerserkerMode.gain(player));
         addToBot(new AbstractGameAction() {
             @Override public void update() {
                 isDone = true;
@@ -29,7 +28,7 @@ public class Blackout extends DuelCard {
                     GameActionManager.incrementDiscard(false);
                     count++;
                 }
-                if (count > 0) addToTop(new DrawCardAction(player, count));
+                addToTop(new DrawCardAction(player, count + 1));
             }
         });
     }
