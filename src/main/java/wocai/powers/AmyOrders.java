@@ -8,7 +8,7 @@ import java.util.List;
 public final class AmyOrders {
     public enum Kind {
         ATTACKS("PentosStrike"), HITS("AllOutFire"), COMMISSION("AmyCommission"),
-        YELIN("EasyToFool"), MIX("LeftAndRight"), TEAM("CommanderAmy");
+        YELIN("EasyToFool"), MIX("LeftAndRight"), TEAM("CommanderAmy"), EXTRACT("SafeExtraction");
 
         final String card;
         Kind(String card) { this.card = "wocai:" + card; }
@@ -30,6 +30,7 @@ public final class AmyOrders {
         private boolean play(boolean attack, boolean skill, boolean yeLin, String character) {
             switch (kind) {
                 case ATTACKS: return attack && ++progress == 2;
+                case EXTRACT: return skill && ++progress == 2;
                 case COMMISSION: return attack;
                 case YELIN: return yeLin;
                 case MIX:

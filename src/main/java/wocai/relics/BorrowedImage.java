@@ -33,6 +33,7 @@ public class BorrowedImage extends CustomRelic {
     }
 
     @Override public void atBattleStartPreDraw() {
+        if (AbstractDungeon.player.hasRelic(AmyPanties.ID)) return;
         addToBot(new RelicAboveCreatureAction(AbstractDungeon.player, this));
         addToBot(new MakeTempCardInHandAction(new BerserkerMode(), 1, false));
     }

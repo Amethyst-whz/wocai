@@ -130,6 +130,13 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 #atlas .pickTitle{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid #c3d3c9;padding-bottom:10px;margin:30px 0 12px}
 #atlas .pickTitle small{font:14px system-ui;color:#576a63}
 #atlas .pickCell{display:flex;flex-direction:column;border-top:4px solid #39766a;padding:14px 19px;scroll-margin-top:160px}
+#atlas .souvenir{margin:10px 0;background:#f0f5ed;border-radius:10px;padding:12px;text-align:center}
+#atlas .souvenir button{border:1px solid #447264;background:white;color:#22564b;min-height:36px;padding:6px 13px;border-radius:8px;cursor:pointer;margin:3px}
+#atlas .souvenir button:hover{background:#dceadf}
+#atlas .souvenir output{display:block;font-size:16px;line-height:1.5;color:#273f39;margin:9px 0}
+#atlas .souvenir .crown{display:block;font-size:28px;line-height:24px;color:#956320;transform:rotate(18deg);transition:transform .3s}
+#atlas .souvenir .bubble{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 32% 26%,white,#c1e1ed 38%,#78a6b7);border:1px solid #7dabb9}
+#atlas .souvenir .bubble:disabled{background:transparent;border-style:dashed;opacity:.55;cursor:default}
 #atlas .pickCell.story{border-top-color:#ac6d3d}
 #atlas .pickCell .bookRow{margin:2px 0 7px}
 #atlas .pickCell p{margin:4px 0 8px;font-size:15px;line-height:1.65}
@@ -148,23 +155,52 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 #atlas .pickTools button,#atlas .pickVote button{cursor:pointer}
 #atlas .pickCell:focus-within{box-shadow:0 0 0 2px #39766a45}
 @media(min-width:980px) and (min-height:700px){#atlas .pickTools{position:sticky;top:6px;z-index:3}}
-</style><style>#bookNav .manual{background:#154c42;color:#fff}#bookNav .manual:hover{background:#277663;color:#fff}#cost9 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}#cost9 :is(th,td){padding:8px 3px;text-align:right;border-bottom:1px solid #d4e2dd}#cost9 tr>:first-child{text-align:left}#cost9 th{color:#126759}#cost9 tr:nth-child(even){background:#f5f8f5}.jin{color:#83540f;font-size:14px;font-weight:bold} #edition a{color:#006555}</style></head>
+</style><style>#bookNav .manual{background:#154c42;color:#fff}#bookNav .manual:hover{background:#277663;color:#fff}#cost9 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}#cost9 :is(th,td){padding:8px 3px;text-align:right;border-bottom:1px solid #d4e2dd}#cost9 tr>:first-child{text-align:left}#cost9 th{color:#126759}#cost9 tr:nth-child(even){background:#f5f8f5}.jin{color:#83540f;font-size:14px;font-weight:bold} #edition a{color:#006555}</style><style>
+.buildBar{margin:12px 0 20px;border:1px solid #c6d8cb;border-left:4px solid #28715a;padding:14px 18px;background:#f3f8f4;border-radius:10px;line-height:1.8;color:#234336;font-size:14px}
+.buildBar strong{font-size:16px}.buildBar small,#buildStamp{color:#53695d;font-size:12px}#buildStamp{margin-left:1em;display:inline-block}
+#buildChanges{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;margin:4px 0}
+#buildChanges a,.pendingInstall{color:#85490b;background:#ffebc5;border-radius:5px;padding:2px 7px;text-decoration:none;font-size:13px}
+#buildChanges a:hover{text-decoration:underline}.inGame{color:#206047;background:#e4f2e9;border-radius:5px;padding:2px 7px;font-size:13px}
+</style>
+</head>
 <body>
 <main>
 <nav id="bookNav" aria-label="我才图鉴导航">
-  <b>我才 / 叶麟</b><a href="#partner-lab">伙伴改版 · 叶麟 30 张</a>
+  <b>我才 / 叶麟</b><a href="#partner-lab">伙伴改版 · 历史试算</a>
   <div><a class="manual" href="player-guide.html">玩家手册 ↗</a><a href="#balance">强度与换牌</a><a href="#guide">图鉴总览</a><a href="#cards-list">卡牌校对</a><a href="#yl-hua">叶麟 · 化劲</a><a href="#all-jin">发劲试算</a><a href="#picks">遗物与事件选稿</a><a href="#relics">遗物</a><a href="#events">事件</a><a href="#compare">双女主对照</a><a href="#mods">社区机制</a></div>
 </nav>
+<aside class="buildBar" id="buildBar" aria-label="本机安装核对">
+<div><strong id="buildTitle">本机安装核对</strong><span id="buildStamp"></span></div>
+<div id="buildChanges"></div>
+<small>按上次核对时的注册清单显示。已安装不代表已实测，候选和旧稿不计入现行牌池。</small>
+</aside>
+<script>
+const installCheck=/*installed*/{"date":"2026-12-22","game":"2E6774BE4ECC","missing":[],"pending":[],"retired":[]}/*end-installed*/;
+function showInstallCheck(){
+ const report=installCheck, host=document.getElementById('buildChanges');
+ if(!report.game)return;
+ const n=report.pending.length;
+ document.getElementById('buildTitle').textContent=n?'源码已实装 · '+n+' 项待安装':'源码与游戏的注册清单一致';
+ document.getElementById('buildStamp').textContent=report.date+' 核对　游戏包 '+report.game;
+ if(n)for(const [name,url] of report.pending){
+   const link=document.createElement('a');link.textContent=name;link.href=url;host.appendChild(link);
+ }
+ if(report.retired.length){
+   const line=document.createElement('span');line.textContent='源码已撤，游戏仍有　'+report.retired.join('、');host.appendChild(line);
+ }
+}
+showInstallCheck();
+</script>
 <div id="atlas" hidden></div>
 <div id="reviewPane">
 <header><div><small>我才　 /　叶麟　 ·　文案校对</small><h1>卡牌原文与升级对照</h1></div><button id="save">导出修改意见 .md</button></header>
-<p>共 85 种已实装牌，含 6 种事件或生成牌。下表展开了数值与换行，能量图标写作「1 点能量」。攻击数值取基础值，实战会受狂战士等效果影响。点击「原始文本」可核对游戏标记。</p>
+<p>共 87 种已实装牌，含 3 种事件牌、1 种商店牌和 4 种生成牌。下表展开了数值与换行，能量图标写作「1 点能量」。攻击数值取基础值，实战会受狂战士等效果影响。点击「原始文本」可核对游戏标记。</p>
 <section id="overview">
 <div class="tally"><div><b id="regular"></b>　<span id="progress"></span></div><button id="resetView">查看全部已实装牌</button></div>
 <div class="stats" id="stats"></div>
 <p id="reviewHint">上方统计仅含奖励牌。下方可叠加角色、机制、来源、类型、费用和稀有度。角色筛选默认含初始牌，单看可抓的牌请选择「奖励牌」。直接给化劲只看打出即起防的牌，化劲联动包含回补、触发和保留。</p>
 <div id="paths"></div>
-<details style="padding:14px;background:#edf5f1;border-radius:9px;margin-bottom:16px"><summary>本轮处理 · 10 张修改、1 张撤下、1 张事件牌，另有 3 条讨论</summary><p>彭透斯改为两张攻击牌，出处见第 1316 章。委托先得钱，完成后得格挡。小费按本战命令类型去重。你不准死、消消气、一个眼色、一杯不落、没让你当打手、围棋牌与保镖已更新。撤下一生的宿敌，增加爱情魔药。<a href="#picks">查看事件与遗物</a></p><p>待选 · 第 407～408 章舒莎掷石，叶麟借力让两敌相撞。远近配合可试 1 费打 6（9），给另一名敌人 5（7）层瞄准，单敌则给原目标。第 1138 章瞬间三杀是小芹救舒哲，保留原归属。艾米仍有攻技各一的你左我右。若缺纯技能命令，可试把哥哥真好骗的条件改为打出 1 张技能牌。</p></details><div id="edition"><span>本次校对</span><button id="orders-new">七张换牌与命令 · 12 张</button><button id="rage-new">狂战士 · 15 张在池</button><a href="berserker-review.html">狂战士改版 · 17 张对照 ↗</a><button id="new-text">艾米与苏巧 · 已加入</button><a href="#balance">强度与换牌提案</a><button id="aim-new">瞄准与左轮 · 5 张</button><a href="#E13">关键字是六 · 事件</a><button id="winnie">维尼四张 · 已加入</button><button id="shusha">舒莎五张 · 已加入</button></div>
+<details style="padding:14px;background:#edf5f1;border-radius:9px;margin-bottom:16px"><summary>上一批 · 10 张修改、1 张撤下、1 张事件牌，另有 3 条讨论</summary><p>彭透斯改为两张攻击牌，出处见第 1316 章。委托先得钱，完成后得格挡。小费按本战命令类型去重。你不准死、消消气、一个眼色、一杯不落、没让你当打手、围棋牌与保镖已更新。撤下一生的宿敌，增加爱情魔药。<a href="#picks">查看事件与遗物</a></p><p>待选 · 第 407～408 章舒莎掷石，叶麟借力让两敌相撞。远近配合可试 1 费打 6（9），给另一名敌人 5（7）层瞄准，单敌则给原目标。第 1138 章瞬间三杀是小芹救舒哲，保留原归属。艾米仍有攻技各一的你左我右。若缺纯技能命令，可试把哥哥真好骗的条件改为打出 1 张技能牌。</p></details><div id="edition"><span>本次校对</span><button id="orders-new">七张换牌与命令 · 12 张</button><button id="rage-new">狂战士 · 15 张在池</button><a href="berserker-review.html">狂战士改版 · 17 张对照 ↗</a><button id="new-text">艾米与苏巧 · 已加入</button><a href="#balance">强度与换牌提案</a><button id="aim-new">瞄准与左轮 · 5 张</button><a href="#E13">关键字是六 · 事件</a><button id="winnie">维尼四张 · 已加入</button><button id="shusha">舒莎五张 · 已加入</button></div>
 <details><summary>抓牌机会　·　六场普通战试算</summary>
 <p>上一版 76 张奖励池试算中，六场内见到直接化劲来源的概率为 97.2%，见到发劲攻击为 82.2%，按缺什么补什么选到两类各一张约 75.7%。六张普通化劲来源里，两张攻击牌是截击和铁板桥。</p>
 <p>普通狂战士由借相之法每战提供一次。启动牌可保留，须作为任意回合首张牌打出。奖励牌不再负责启动。</p>
@@ -175,7 +211,9 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 <label for="general">通用规范</label><textarea id="general" rows="3" placeholder="例如希望统一的动词、数字空格、断行和标点……"></textarea>
 </details>
 <details><summary>关键词 · 6 条</summary>
-<p><b>狂战士</b>　攻击伤害提高35%，生命低于一半时改为提高70%。敌方回合因攻击失去生命，下回合获得1点临时力量，每轮至多一次。化劲转为普通格挡，常规发劲失效。持续整场战斗。</p>
+<div class="bookGrid"><div class="bookBox qin"><small>非常见药水　 /　 常规掉落与商店</small><h2>灰天使</h2><p>失去 4 点生命，本场获得 4 点力量。主动失血可以跨过半血线，不触发受击奖励。</p></div><div class="bookBox sha"><small>特殊药水　 /　 第三幕首家商店 · 基价 100 金币</small><h2>黑天使</h2><p>获得 3 点能量，本回合攻击造成双倍伤害，可以化劲和发劲。覆盖当前倍率。</p><p>回合或战斗结束时，永久移除小芹、舒莎、艾米的金色牌各 1 张。缺人则死亡，不移牌。可复活。<a href="player-guide.html#angels">查看金卡名单与结算</a></p></div></div>
+<p><b>清醒狂战士</b>　0 费，保留，消耗。升级前须作为首张牌打出。攻击伤害提高50%，可化劲和发劲。</p>
+<p><b>普通狂战士</b>　攻击伤害提高35%，生命低于一半时改为提高70%。敌方回合因攻击失去生命，下回合获得1点临时力量，每轮至多一次。化劲转为普通格挡，常规发劲失效。持续整场战斗。</p>
 <p><b>化劲</b>　优先消耗的格挡。每挡住1点攻击伤害，积蓄1点发劲。仅靠化劲挡完一段才算完全化解。</p>
 <p><b>发劲</b>　下回合可用，余量在该回合结束时清空。通常每点加 1 总伤。殃及池鱼按 60% 群伤，浸透劲每点追加 2 穿透伤害。右上角是消耗上限，X 为全部。没有发劲也能打出。</p>
 <p><b>命令</b>　发令后照常出牌。当回合达成条件就领奖，未完成自动失效。多项可同时推进，混沌药水等自动出牌也算。</p>
@@ -282,6 +320,21 @@ const live=[
   ],
   "raw": "保留 。 NL 只能作为本回合首张牌打出。 NL 进入 wocai:狂战士 模式。 NL 消耗 。",
   "note": "每战给一次。首张错过可保留至后续回合。不能重复开启。"
+ },
+ {
+  "key": "C100",
+  "name": "清醒狂战士",
+  "who": "叶麟",
+  "rarity": "遗物生成",
+  "type": "技能",
+  "cost": "0",
+  "id": "wocai:ClearBerserker",
+  "desc": [
+   "保留。\n只能作为本回合首张牌打出。\n进入清醒狂战士模式。\n消耗。",
+   "保留。\n进入清醒狂战士模式。\n消耗。"
+  ],
+  "raw": "保留 。 NL 只能作为本回合首张牌打出。 NL 进入 wocai:清醒狂战士 模式。 NL 消耗 。",
+  "note": "艾米的胖次每战生成1张。攻击伤害提高50%，化劲和发劲照常结算。升级后可在本回合其他牌之后打出。"
  },
  {
   "key": "C06",
@@ -505,21 +558,6 @@ const live=[
   "raw": "失去2点生命。 NL 造成 !D! 点伤害。"
  },
  {
-  "key": "C25",
-  "name": "硬碰硬",
-  "who": "叶麟",
-  "rarity": "普通",
-  "type": "攻击",
-  "cost": "2",
-  "id": "wocai:HeadOn",
-  "desc": [
-   "造成14点伤害。\n若目标意图攻击，获得5点格挡。",
-   "造成18点伤害。\n若目标意图攻击，获得7点格挡。"
-  ],
-  "raw": "造成 !D! 点伤害。 NL 若目标意图攻击，获得 !B! 点 格挡 。",
-  "note": "敌人意图攻击时才有格挡。"
- },
- {
   "key": "C26",
   "name": "血海尸山",
   "who": "叶麟",
@@ -716,21 +754,6 @@ const live=[
    "造成 11 点伤害。\n若本回合上一张打出的是叶麟牌，再造成5点伤害。"
   ],
   "raw": "造成 !D! 点伤害。 NL 若本回合上一张打出的是叶麟牌，再造成5点伤害。"
- },
- {
-  "key": "C44",
-  "name": "火上浇油",
-  "who": "叶麟",
-  "rarity": "罕见",
-  "type": "技能",
-  "cost": "0",
-  "id": "wocai:FanTheFlames",
-  "desc": [
-   "抽1张牌。\n若上个敌方回合因攻击失去过生命，获得1点能量。\n消耗。",
-   "抽2张牌。\n若上个敌方回合因攻击失去过生命，获得1点能量。\n消耗。"
-  ],
-  "raw": "抽 !M! 张牌。 NL 若上个敌方回合因攻击失去过生命，获得 [R] 。 NL 消耗 。",
-  "note": "全挡、主动失血和反伤都不触发。无需先开模式。"
  },
  {
   "key": "C45",
@@ -1034,11 +1057,11 @@ const live=[
   "cost": "2",
   "id": "wocai:RageRelease",
   "desc": [
-   "造成14点伤害。\n发劲。狂战士模式下，失去生命补满发劲，每点生命补3点。\n消耗。",
-   "造成20点伤害。\n发劲。狂战士模式下，失去生命补满发劲，每点生命补3点。\n消耗。"
+   "造成14点伤害。\n发劲。仅在普通狂战士模式下，失去生命补满发劲，每点生命补3点。\n消耗。",
+   "造成20点伤害。\n发劲。仅在普通狂战士模式下，失去生命补满发劲，每点生命补3点。\n消耗。"
   ],
-  "raw": "造成 !D! 点伤害。 NL wocai:发劲 。 wocai:狂战士 模式下，失去生命补满发劲，每点生命补3点。 NL 消耗 。",
-  "note": "出牌时锁定倍率。先花真实发劲，不足再扣血，可能致死。",
+  "raw": "造成 !D! 点伤害。 NL wocai:发劲 。 仅在普通 wocai:狂战士 模式下，失去生命补满发劲，每点生命补3点。 NL 消耗 。",
+  "note": "仅普通狂战士会扣血补足发劲。常态、清醒和真·狂战士只用已有发劲。",
   "cap": [
    12,
    12
@@ -1505,6 +1528,51 @@ const live=[
    "若敌人意图攻击，尝试将其改为非攻击意图。\n可被人工制品抵消。消耗。"
   ],
   "note": "第三幕事件专属。非攻击目标不触发。按敌人自身行动规则最多重选8次，仍是攻击则恢复原意图，不强制跳过行动。"
+ },
+ {
+  "key": "C101",
+  "name": "飞天之舞",
+  "who": "小芹",
+  "rarity": "稀有",
+  "type": "攻击",
+  "cost": "1",
+  "id": "wocai:FlyingDance",
+  "desc": [
+   "造成9点伤害。\n本回合你每造成过1次伤害，此牌伤害增加2点。\n消耗。",
+   "造成12点伤害。\n本回合你每造成过1次伤害，此牌伤害增加3点。\n消耗。"
+  ],
+  "raw": "造成 !D! 点伤害。 NL 本回合你每造成过1次伤害，此牌伤害增加 !M! 点。 NL 消耗 。",
+  "note": "本回合逐段、逐个敌人计算实际伤害，含并肩作战等追击。全挡不算，抽到前的伤害也算。打出后此牌消耗，已有次数保留，其他副本仍可受益。"
+ },
+ {
+  "key": "C102",
+  "name": "逃出生天",
+  "who": "艾米",
+  "rarity": "稀有",
+  "type": "技能",
+  "cost": "1",
+  "id": "wocai:SafeExtraction",
+  "desc": [
+   "抽2张牌。\n命令：再打出2张技能牌，选择获得10点格挡或逃离战斗。\n消耗。",
+   "抽3张牌。\n命令：再打出2张技能牌，选择获得10点格挡或逃离战斗。\n消耗。"
+  ],
+  "raw": "抽 !M! 张牌。 NL wocai:命令 ：再打出2张技能牌，选择获得10点 格挡 或逃离战斗。 NL 消耗 。",
+  "note": "不计本牌。逃离会失去战斗奖励。首领战或受背后攻击等不能逃离时，直接获得10点格挡。黑天使仍会结算。"
+ },
+ {
+  "key": "C103",
+  "name": "驻留程序",
+  "who": "小茵",
+  "rarity": "商店 · 无色",
+  "type": "技能",
+  "cost": "0",
+  "id": "wocai:ResidentProgram",
+  "desc": [
+   "查看抽牌堆顶的3张牌，选择1张加入手牌。\n消耗。",
+   "查看抽牌堆顶的5张牌，选择1张加入手牌。\n消耗。"
+  ],
+  "raw": "查看抽牌堆顶的 !M! 张牌，选择 1 张加入手牌。 NL 消耗 。",
+  "note": "获得手表后的下一家商店额外出售，固定 50 金币。其余牌顺序不变，不触发抽牌，也不刷新弃牌堆。小茵不计入铁血孤狼的七位伙伴。"
  }
 ],drafts=[
  {
@@ -1776,7 +1844,7 @@ const live=[
  {
   "key": "D30",
   "who": "庄妮",
-  "name": "黑天使",
+  "name": "黑天使（旧技能稿，已改为药水）",
   "t": "1 费技能。本回合获得 5（7）力量，下回合失去 1 能量。消耗。",
   "src": "对话草案"
  },
@@ -1846,7 +1914,7 @@ const live=[
  {
   "key": "D40",
   "who": "叶麟",
-  "name": "硬碰硬",
+  "name": "硬碰硬（旧稿，已撤下）",
   "t": "2 费打 15（20），若目标意图攻击，再打 5。",
   "src": "交手取材 · 336《为了正义》、337《惨胜》"
  },
@@ -2338,7 +2406,7 @@ const whoOf=c=>c.who.split(' · ')[0], costOf=c=>c.cost.split(' ')[0]+' 费';
 const options=(id,title,rows)=>{for(const s of ['',...rows])el(id).add(new Option(s||title,s))};
 options('whoPick','全部角色',[...new Set(live.map(whoOf))]);
 buildSkills(el('skillPick'));
-options('scopePick','所有来源',['奖励牌','基础牌','特殊来源','事件','生成']);
+options('scopePick','所有来源',['奖励牌','基础牌','特殊来源','事件','商店','生成']);
 options('typePick','所有类型',['攻击','技能','能力']);
 options('costPick','升级前费用',['0 费','1 费','2 费','3 费','X 费']);
 options('tierPick','全部稀有度',['普通','罕见','稀有']);
@@ -2418,7 +2486,7 @@ function summary(title,keys,value){
  tag(col,'strong','',title);
  for(const k of keys)filterButton(col,k,rewards.filter(c=>value(c)===k),true,({'人物':'whoPick','类型':'typePick','费用':'costPick','稀有度':'tierPick'})[title]);
 }
-summary('人物',['叶麟','小芹','舒莎','庄妮','艾米组','熊瑶月','宫彩彩','苏巧'],c=>c.who.startsWith('艾米')?'艾米组':c.who);
+summary('人物',['叶麟','小芹','舒莎','庄妮','艾米组','熊瑶月','宫彩彩','苏巧','小茵'],c=>c.who.startsWith('艾米')?'艾米组':c.who);
 summary('类型',['攻击','技能','能力'],c=>c.type);
 summary('费用',['0 费','1 费','2 费','3 费','X 费'],c=>c.cost.split(' ')[0]+' 费');
 summary('稀有度',['普通','罕见','稀有'],c=>c.rarity);
@@ -2432,7 +2500,7 @@ for(const k of ['化劲相关','化劲联动','命令'])filterButton(paths,k,rew
 filterButton(paths,'基础牌',basics);
 filterButton(paths,'奖励牌',rewards);
 filterButton(paths,'特殊来源',live.filter(c=>!basics.includes(c)&&!rewards.includes(c)));
-const rageCards=live.filter(c=>["C05","C04","C25","C26","C27","C28","C44","C45","C64","C65","C66","C67","C68","C69","C75"].includes(c.key));filterButton(paths,'狂战士改版',rageCards);
+const rageCards=live.filter(c=>["C05","C100","C04","C26","C27","C28","C45","C64","C65","C66","C67","C68","C69","C75"].includes(c.key));filterButton(paths,'狂战士改版',rageCards);
 filterButton(paths,'涉及阴阳散手',rewards.filter(c=>/wocai:(化劲|发劲)/.test(c.raw)));
 filterButton(paths,'直接给化劲',rewards.filter(c=>c.raw.includes('wocai:化劲')&&c.raw.includes('!B!')));
 filterButton(paths,'发劲攻击',rewards.filter(c=>c.type==='攻击'&&c.raw.includes('wocai:发劲')&&!c.id.endsWith(':IronBridge')));
@@ -2470,6 +2538,11 @@ function draw(){
    const meta=tag(row,'div','meta');
    tag(meta,'small','',c.key+'　'+c.who);
    tag(meta,'h2','',c.name);
+   if(showDraft||showProposal)tag(meta,'small','','方案或旧稿 · 不在现行池');
+   else if(installCheck.game){
+     const pending=installCheck.missing.includes(c.id.slice(6));
+     tag(meta,'span',pending?'pendingInstall':'inGame',pending?'已实装 · 待安装':'游戏已注册');
+   }
    tag(meta,'div','',showDraft?c.src:c.cost+' 费 · '+c.type+' · '+c.rarity);
    if(c.cap)tag(meta,'div','jin', '发劲上限　'+c.cap[0]+(c.cap[1]===c.cap[0]?'':' → '+c.cap[1]));
    if(!showDraft&&!showProposal){
@@ -2511,18 +2584,18 @@ const bookEntries = [
  ["R08","那只小兔子","已实装","宫彩彩","第一幕 · 兔子最重要","战斗开始时，获得 1 层人工制品。","沿用原版人工制品规则，可抵消一次符合条件的负面效果。第 515、793、1195 章回扣。","E09","wocai:LittleRabbit"],
  ["R09","保证书","已舍弃","宫彩彩","旧第二幕提案","保证书随关联事件一并撤下。","原候选每回合未出攻击或出过宫彩彩牌时获得 5 格挡。","E10"],
  ["R10","第三十二代传人","已实装","叶麟","第二幕 · 第 1002～1004 章","回合结束时，保留本场战斗剩余的发劲。","只保留金色发劲。青色化劲仍由融入本能保留，数值上限和狂战士限制不变。","E11","wocai:Successor"],
- ["R11","超级小茵","候选","庄妮 · 小茵","第二幕 · 备用电源","查看抽牌顺序、看穿符文圆顶。代价候选为每场战斗由小茵代打第一张牌。","第 911 章兰图传信，第 959 章揭秘。第 1007 章赠表，第 1027 章已同阵营。第 1247 章庄妮指点、叶麟接电让她重启。|可用黑底金纹的智能手表作图标。后门联动尚在讨论。","E16"],
- ["R12","拳击杂志","候选","叶麟","常规掉落候选 · 第 1、1036 章","非伙伴攻击牌伤害提高 3 点。","第 1 章《我一生的宿敌》115 行，原文　「至于买拳击杂志在课堂上偷看之类的，省略不提。」|第 1036 章《三秒钟之内》149476 行，叶麟还从武侠电影和《人与自然》学招。原文摘录　「刺拳、勾拳、蹬步、无影脚、铁头功、猩猩拳、河马咬」|图标建议　翻开的旧杂志，一页拳手剪影，一页脚步图。按段还是按整张加伤待定，另需区分叶麟专属与所有无伙伴标签的外来牌。","find-叶麟"],
- ["R13","街机游戏币","候选","熊瑶月","获得时生效 · 获取池待选","获得时，将当前持有的金币翻倍一次。","第 246 章《胜之不武》39856～39860 行，维尼用自己的币会全力守擂。原文摘录　「为了让我的一块钱死得有价值，我会竭尽全力用这一个币玩更多的时间」|翻倍是玩法改编。建议进入常规掉落池。若商店购入，需说明先扣价再翻倍，黑卡欠债时不扩大负数。","find-熊瑶月"],
- ["R14","千夫长瑞士军刀","候选","叶麟 · 吴升","常规掉落候选 · 第 455～456 章","首测建议　每场战斗第一次打出攻击牌后，抽 1 张牌。","第 456 章《重要道具》69800～69808 行，吴升赠送定制军刀。原文摘录　「111毫米的最大型号，百夫长的定制升级版“千夫长”」|第 526 章也写过「千人长」。第 641 章 98867 行用军刀自带的小手电照明。图标可画黑色刀柄、盾形十字标与手电光束。","find-叶麟"],
- ["R15","小心形石","候选","任小芹","常规掉落候选 · 第 600 章","首测建议　每场战斗首次连续打出两名不同角色的牌时，获得 1 点能量。","第 600 章《你的心，我的心》92178～92248 行。原文摘录　「自己的心，才是要送给别人的。」|小芹打磨一大一小两颗石头，叶麟留下小的，把大的送回。图标以不太规整的小心形石为主体，背景映出大心的轮廓。建议叶麟也算一名角色。","find-小芹"],
- ["R16","救生哨","候选","任小芹","常规掉落候选 · 第 1196 章","首测建议　每场战斗首次因敌人攻击失去生命后，从抽牌堆随机取 1 张伙伴牌加入下回合手牌。","第 1196 章《小芹的危机感》168558～168566 行，香港的纪念品。原文摘录　「一定要及时吹响它让我来救你啊！」|图标画白色哨子和声波。不限小芹牌，避免只能在单一构筑中生效。无伙伴目标时是否改为抽 1 张待定。","find-小芹"],
- ["R17","试作体一号","候选","任小芹","常规掉落候选 · 第 1219 章","首测建议　每场战斗第一次没有格挡地结束回合时，获得 8 点格挡。","第 1219 章《初雪》171391～171407 行，小芹和妈妈合织的长灰围巾。原文摘录　「不太平整，但是用料很不错也织得很密，单单是拿在手里就很暖和。」|小芹先踮脚，再站上花坛替叶麟整理。图标用灰色厚针织、略歪的边缘和一片雪花。","find-小芹"],
- ["R18","两张旧照片","候选","舒莎","常规掉落备选 · 第 237 章","每场战斗首次在未打出攻击牌的回合结束时，下回合多抽 2 张牌。","第 237 章《童年萌照》38749～38805 行。舒哲卖给叶麟两张舒莎的童年照片，叶麟当晚买了相册收好。第 970、971 章再次提到。|试算。纯防守和瞄准回合都能触发，不要求有舒莎牌。图标用两张交错的白边照片。","find-舒莎"],
- ["R19","艾米的胖次","已定待做","艾米 · 叶麟","首领替换 · 第 336～337 章","替换「借相之法」。每场战斗开始时改给 1 张「清醒狂战士」。","已定方向为清醒时允许化劲与常规发劲。|试算　0 费，保留，消耗。本场攻击伤害提高 50%，能化劲和发劲。替代普通模式，不叠乘，不再随血量变化。","R01"],
+ ["R11","小茵的智能手表","已实装","小茵","事件 · 第二幕","可以查看抽牌堆顺序和敌人意图。下一家商店额外出售「驻留程序」。","看穿符文圆顶，仍保留其能量。无需由小茵代打。|第 1007 章《手腕上的高科技》146049～146053 行，小茵赠表。第 1009 章《人肉搜索》146249 行，小茵将部分程序驻留在表里。|驻留程序是 0 费无色技能，固定 50 金币，只在下一家商店出售。查看抽牌堆顶 3（5）张，选 1 张入手，消耗。","E43","wocai:XiaoyinWatch"],
+ ["R12","拳击杂志","候选","叶麟","火堆训练 · 第 1、1036 章","玩家提议在火堆加力量。建议在火堆升级攻击牌时，今后每场战斗开始多获得 1 点力量。最多 2 点。","第 1 章《我一生的宿敌》115 行，原文　「至于买拳击杂志在课堂上偷看之类的，省略不提。」|第 1036 章《三秒钟之内》149476 行，叶麟还从武侠电影和《人与自然》学招。原文摘录　「刺拳、勾拳、蹬步、无影脚、铁头功、猩猩拳、河马咬」|图标建议　翻开的旧杂志，一页拳手剪影，一页脚步图。|原版壶铃已有单独训练。附带在升级攻击牌上，保留锻造收益，调低上限。|上轮方案（已替换）　每回合打出的第一张叶麟攻击牌，每段伤害提高 3 点。","find-叶麟"],
+ ["R13","街机游戏币","已实装","熊瑶月","商店专属 · 第 246 章","每赢得一场战斗，存入 15 金币。进入下一家商店时，收回买价和存款，随后失效。","第 246 章《胜之不武》39856～39860 行，维尼用自己的币会全力守擂。原文摘录　「为了让我的一块钱死得有价值，我会竭尽全力用这一个币玩更多的时间」||角标为下次可领取的总额，含折后实付价。撤离不计，未赢也返还买价。运通黑卡优先还款，灵体外质会阻止获得金币。","find-熊瑶月","wocai:ArcadeToken"],
+ ["R14","千夫长瑞士军刀","已实装","叶麟 · 吴升","普通 · 第 456 章","每场战斗首次打出攻击牌后，获得 1 点能量。","第 456 章《重要道具》69800～69808 行，吴升赠送定制军刀。原文摘录　「111毫米的最大型号，百夫长的定制升级版“千夫长”」|第 526 章也写过「千人长」。第 641 章 98867 行用军刀自带的小手电照明。图标可画黑色刀柄、盾形十字标与手电光束。|首张攻击打出后回能，连击只触发一次。","find-叶麟","wocai:CenturionKnife"],
+ ["R15","小心形石","已实装","任小芹","罕见 · 第 600 章","拾起时，随机获得 2 张已升级的小芹牌。","第 600 章《你的心，我的心》92178～92248 行。原文摘录　「自己的心，才是要送给别人的。」|小芹打磨一大一小两颗石头，叶麟留下小的，把大的送回。图标以不太规整的小心形石为主体，背景映出大心的轮廓。|只抽常规奖励牌，同次不重名，可获得稀有牌。第 1359 章《你不要死》188253 行再次提到这对石头。","find-小芹","wocai:HeartStone"],
+ ["R16","救生哨","候选","任小芹","敏捷备选 · 第 1196 章","玩家提议战斗开始时获得 1 点敏捷。","第 1196 章《小芹的危机感》168558～168566 行，香港的纪念品。原文摘录　「一定要及时吹响它让我来救你啊！」|图标画白色哨子和声波。|与原版意外光滑的石头相同。备选为每场战斗首次因敌人的攻击失去生命后，获得 2 点敏捷。第 1359 章《你不要死》188255 行作为纪念品再次出现，未查到吹哨求救的场面。|上轮方案（已替换）　每场战斗首次因敌人的攻击失去生命时，下回合开始时从抽牌堆随机取 1 张伙伴牌加入手牌。","find-小芹"],
+ ["R17","试作体一号","已实装","任小芹","罕见 · 第 1219 章","每场战斗首次在没有格挡且有敌人意图攻击时结束回合，获得 12 点化劲。","第 1219 章《初雪》171391～171407 行，小芹和妈妈合织的长灰围巾。原文摘录　「不太平整，但是用料很不错也织得很密，单单是拿在手里就很暖和。」|小芹先踮脚，再站上花坛替叶麟整理。图标用灰色厚针织、略歪的边缘和一片雪花。|敌人都不攻击时不会消耗次数。普通狂战士模式下改为普通格挡。第 1359 章《你不要死》188255 行再见围巾。","find-小芹","wocai:PrototypeScarf"],
+ ["R18","两张旧照片","已实装","舒莎","罕见 · 第 237 章","拾起时，随机获得 2 张已升级的舒莎牌。","第 237 章《童年萌照》38749～38805 行。舒哲卖给叶麟两张舒莎的童年照片，叶麟当晚买了相册收好。第 970、971 章再次提到。|图标用两张交错的白边照片。|只抽常规奖励牌，同次不重名，可获得稀有牌。第 237 章 38781～38805 行，叶麟花 200 元买下两张照片，收进相册。","find-舒莎","wocai:OldPhotographs"],
+ ["R19","艾米的胖次","已实装","艾米 · 叶麟","首领替换 · 第 336～337 章","替换「借相之法」。每场战斗开始时，将 1 张「清醒狂战士」加入手牌。","0 费，保留，消耗。须首张打出，升级后解除限制。|整场攻击伤害提高 50%，保留化劲与发劲。无半血增幅或受击临时力量。","card-C100","wocai:AmyPanties"],
  ["R20","手工能量块","候选","任小芹","第 1085 章 · 玩具分支","每回合首次打出小芹牌后，下一张叶麟攻击牌或技能牌本回合费用减少 1，最低 0。","和留下玩具给无色牌的方案二选一，前移高中篇意象。","E04"],
  ["R21","蓝海豚","候选","艾米","第 247 章","每回合首次连续打出两张攻击牌或两张技能牌时，对随机敌人造成 4 点伤害。","抓错了的同类牌路线。","E19"],
- ["R22","紫河马","候选","熊瑶月","第 247 章","每回合首次紧接攻击牌打出技能牌时，获得 4 点格挡。","抓错了的交替路线。旧案为攻技切换抽 1，或接维尼攻击出技能回 1 费，每回合 1 次，每战最多 3 次。三选一。","E19"],
+ ["R22","紫色的河马","已实装","熊瑶月 · 小茵","稀有 · 第 247 章","不是海豚。","第 247 章《失踪》39883～39901 行，熊瑶月夹错了玩偶。作者形象为玩家提供的联想。没有开局送牌效果。|隐藏条件　同时持有紫色的河马和小茵的智能手表，永久牌组中有驻留程序和庄妮的后门。临时生成的牌不算。|在玩家回合空闲时右键点击河马，可直接击败场上所有敌人，包括首领。仍会结算黑天使。","R11","wocai:PurpleHippo"],
  ["R23","门禁卡","候选","庄妮","电子门 · 重谈条件","每场战斗首次手动打出庄妮牌时，先失去 3 点生命，获得 2 点能量并抽 2 张牌。","可能致命。营火重谈后，若本回合已打出另一位伙伴牌，免去 3 点生命损失。","E20"],
  ["R24","挑战信","旧案需重做","叶麟","早期伙伴稿 · 未排期","首次打出攻击牌时获得 8 点格挡，每战 1 次。","保留原稿供对照，涉及的旧卡与旧初始条件可能已撤回。","R01"],
  ["R25","脚边的纸条","旧案需重做","任小芹","早期伙伴稿 · 未排期","每回合首次打出上回合保留的牌时，获得 5 点格挡。","保留原稿供对照，涉及的旧卡与旧初始条件可能已撤回。","E24"],
@@ -2554,10 +2627,10 @@ const bookEntries = [
  ["E13","关键字是六","已实装","舒莎","第二幕 · 叶麟问号房 · 第 932～934 章","一辈子只能送一次，关键字是六…… 我还以为是钻戒呢。 NL 叶麟！你来探病，居然送我一把警用左轮？！ NL 虽然他答应让彭透斯把枪还给警方，可是让他揣着枪在大街上走，我怎么放心……","接受保管　获得警用左轮。1 费，给予 6（8）层瞄准，重复 6 次，消耗。|拒绝　回复 12 点生命。当前在第二幕，提议移到第一幕后段。","card-C86","wocai:KeywordSix"],
  ["E14","48.9克","暂缓","苏巧","第 270、272、380～381 章","暂缓栽赃事件。","无色牌将功折罪及付费删诅咒均未投放。","find-苏巧"],
  ["E15","撤出大厦","候选","艾米 · 彭透斯","第三幕 · 第 1314～1317 章","叶麟想让彭透斯护送艾米。艾米却坚持把他留给哥哥。","第 1315 章《反击的希望》182951 行。艾米坚持让彭透斯陪叶麟去。已有「唯一的保镖」取材于此，可暂缓。|试算　接受护送，获得无色技能「护送撤离」。1 费，获得 14（18）点格挡，从弃牌堆取回 1 张伙伴牌，消耗。|另案　让他保护艾米，升级 1 张伙伴牌。可离开。","card-C90"],
- ["E16","备用电源","候选","庄妮 · 小茵","第二幕 · 第 1246～1247 章","小茵休眠，庄妮指出逼兔可以供电，叶麟接线使她恢复。","第 1247 章《尊严和角度》174587～174597 行。这里是恢复供电，不是初次结盟。|原文　「插好电源三分钟以后，小茵的瞳孔重新亮了起来。」|接线 · 试算　获得超级小茵，代价为每场战斗自动打出首张牌。或保留备用电力，回复 10 点生命。|有后门时可改为逐张提示，仍由玩家打牌。此联动未定。","R11"],
- ["E17","灰天使","转为药水","艾淑乔 · 郑唯尊","第 963 章 · 药水待定","灰天使改作失去生命换取力量的药水。","移出随机事件。失去生命、力量和稀有度尚未确定。","find-叶麟"],
+ ["E16","备用电源","暂缓","庄妮 · 小茵","旧案 · 第二幕 · 第 1246～1247 章","小茵休眠，庄妮指出逼兔可以供电，叶麟接线使她恢复。","历史对照，当前提案见「真正的名字」。|第 1247 章《尊严和角度》174587～174597 行。这里是恢复供电，不是初次结盟。|原文　「插好电源三分钟以后，小茵的瞳孔重新亮了起来。」|接线 · 试算　获得超级小茵，代价为每场战斗自动打出首张牌。或保留备用电力，回复 10 点生命。|有后门时可改为逐张提示，仍由玩家打牌。此联动未定。","R11"],
+ ["E17","灰天使","转为药水","艾淑乔 · 郑唯尊","第 963 章 · 药水已实装","失去 4 点生命，本场获得 4 点力量。","不占事件位。叶麟专属非常见药水，常规掉落或商店取得。","find-叶麟"],
  ["E18","爱情魔药","已实装","庄妮","第三幕 · 第 1338～1339 章","带走样品，获得无色技能「爱情魔药」。或直接离开。","1（0）费，消耗。只在目标意图攻击时尝试改变意图，人工制品可挡。按敌人自身行为重选，最多 8 次，找不到非攻击行动则保留原行动。","card-C99","wocai:LoveDrug"],
- ["E19","抓错了","候选","熊瑶月 · 艾米","第一幕建议 · 第 247 章","支付 55 金币，在蓝海豚与紫河马中选 1 件。或离开。","蓝海豚每回合首次连出两攻或两技能随机打 4。紫河马每回合首次攻击后接技能获得 4 格挡。","R21"],
+ ["E19","抓错了","暂缓","熊瑶月 · 艾米","旧案 · 第一幕建议 · 第 247 章","支付 55 金币，在蓝海豚与紫河马中选 1 件。或离开。","历史对照，当前提案见稀有遗物「紫色的河马」。|蓝海豚每回合首次连出两攻或两技能随机打 4。紫河马每回合首次攻击后接技能获得 4 格挡。","R21"],
  ["E20","电子门","候选","庄妮","第二幕建议 · 休息处后续","签约获得门禁卡。或撕掉条件离开。","下一次休息处可放弃 1 次行动重谈，翻面后有条件免除失血。","R23"],
  ["E21","还是哥们","候选","熊瑶月","第二幕建议 · 第 985～987 章","道歉，解开西瓜汁的误会。","试算　和好后从 3 张维尼牌中选 1 张，或坐下来休息，回复 8 点生命。","find-熊瑶月"],
  ["E22","忍痛割爱","候选","艾米","第一幕建议 · 第 336～337、350 章","留下纪念品获得「以妹妹之名」，或转手换 100 金币。","试算　1 费能力，每回合首次连出两张攻击牌，获得 1 点临时力量和 4 点格挡。与首领替换撞题，建议二选一。","R19"],
@@ -2580,11 +2653,23 @@ const bookEntries = [
  ["E39","我本来是不想演的","候选","苏巧 · 艾米","第一幕建议 · 第 200 章","失去 5 点生命获得 1 张升级的苏巧牌，或喊停回复 8 点生命。","可复用「一杯不落+」，无需增加常规牌。","find-苏巧"],
  ["E40","保镖见习","候选","熊瑶月 · 彭透斯","第 1279 章","跟叶麟练配合，升级 1 张技能牌。跟彭透斯练拳，升级 1 张攻击牌。","可离开。两项均无目标时不出现。","find-熊瑶月"],
  ["E41","一百零一分","候选","艾米 · 熊瑶月","第 314～315 章","当靶子，失去 5 点生命，自选 1 张升级的艾米、彭透斯或维尼牌。","或去玩别的，离开。","find-艾米"],
+ ["E43","真正的名字","已实装","小茵 · 方信","第二幕 · 独立梦境事件","【叶麟】回复 10 点生命。　【野驴】获得小茵的智能手表。","第 955 章《机器人》139977 行，方信提醒叶麟找回真正的名字。第 958 章《世界毁灭》140302、140378～140404 行，叶麟听出鱼斯拉在喊「野驴」，想起小芹。|独立于「走入暴雪」。原著第 1007 章才收到手表，事件压缩了时间线。","R11","wocai:TrueName"],
+ ["E44","复健第一课","候选","彭透斯 · 叶麟","第三幕 · 彭透斯的无色技能","【跟着节拍】获得「瑜伽呼吸法」。　【休息】回复 8 点生命。","瑜伽呼吸法　1（0）费无色技能。下回合开始时，移除所有负面效果。消耗。|第 1179 章《古印度的智慧》166573～166587 行，检索「5、3、2—5、1、1」。彭透斯在复健时教叶麟，后来叶麟借此恢复握拳。第 1181 章《白日做梦》166855 行说明无法免疫麻药。第 1211 章《差点就变叶琳了》170305～170343 行，拖时间恢复右臂控制。|给负面状态一次生效的窗口，能清除敌人该回合施加的负面。与「抱枕？！」的即时解除区分。事件选项和效果均为改编。","find-艾米"],
+ ["R39","网店屏风","候选","叶麟 · 网店","普通 · 网店","每场战斗首次抽到状态牌或诅咒牌时，丢弃它，抽 1 张牌。","第 211 章《惩恶扬善》35367 行，检索「找出一面屏风」。叶麟在家中用屏风挡住堆积的货箱，免得客人看到商品外包装。丢弃不取消已经触发的抽牌效果。","find-叶麟"],
+ ["R40","破掉的气球","候选","叶麟 · 网店","普通 · 网店","每家商店首次购买商品后，返还最多 20 金币。","第 419 章《支持国货》64297～64315 行，检索「按照损失给他们退了货款」。两个气球在运输途中破裂，顾客留言，叶麟遵守老爸的诚信原则退款。|按成交价返还，不超过 20，不含删牌。卖家的退款经历转为玩家的买家福利。","find-叶麟"],
+ ["R41","防震气泡薄膜","候选","艾米","普通 · 片场","每场战斗前 3 次将因敌人攻击失去生命时，少失去 2 点生命。","第 488 章《流行游戏》74578～74589 行，检索「防震气泡薄膜」。艾米拿出一张捏破了一半的气泡膜，拿片场的解压游戏逗叶麟。与网店运输无关。|按段触发，完全挡住不扣次数。每场最多免 6 点。|纯彩蛋备选　没有减伤。点一下，啪。气泡按完只剩一张空膜。","find-艾米"],
+ ["R42","绑腿沙袋","候选","叶麟","普通 · 日常训练","每场战斗第 2 回合开始时，获得 3 点临时力量。","第 1 章《我一生的宿敌》113 行，检索「脚脖子上还绑着」。绕冬山湖跑三圈，从 5 斤练到 10 斤。第 4 章《我的天才计划》600 行直接称「绑腿沙袋」。|只持续 1 回合。给叶麟留出首回合启动能力的时间。","find-叶麟"],
+ ["R43","三班的班服","候选","牛十力 · 庄妮 · 舒莎","纪念品 · 班级合照","数字 3 上的王冠有点歪。打出舒莎牌时，她会把它扶正。翻到背面，风吹起一缕头发。","第 368 章《班服》55378～55398 行，牛十力提议给数字 3 戴王冠。舒莎希望戴正，又不想强迫全班。第 400 章《斯巴达房东》61384 行，庄妮画出新设计。|第 579 章《莫名挨打》88921 行记载班服正反面。第 611 章《未来的约定》93957～93967 行，舒莎的长发被微风吹起，只露出「在一起」。|原著班服定稿的王冠已经戴正。先歪再扶是彩蛋改编。无战斗收益，优先作为班级事件的额外纪念。","find-舒莎"],
+ ["R44","我去年买了个表","候选","舒哲 · 叶麟","纪念品 · 网店","进入商店，叶麟会抢在商人之前介绍自家生意。","第 210 章《菊之爱》35340～35350 行。叶麟亮出手腕上的表，向舒哲谎称自家网店卖表，还临时编了个店名。|原著里是叶麟已有的腕表，和小茵的智能手表无关。只冒对话框，价格、货物与金币不变。","find-叶麟"],
+ ["R45","导演的扩音喇叭","候选","艾米 · 彭透斯","纪念品 · 翠松山","战斗开始时，远处传来艾米的喊话。遇上首领，她会喊得更大声。","第 602 章《灰机，灰机》92596～92598 行，第 603 章《从天而降》92613～92615、92669 行。彭透斯在直升机舱门抱住艾米，艾米用片场喇叭冲山顶喊话。|建议随艾米剧情赠送。只放一个短气泡，不下达命令，不中断出牌。首领战加大字号，文字为改编。","find-艾米"],
+ ["R46","五块钱的蓝气球","已实装","叶麟 · 小芹","商店 · 固定 5 金币","每过一幕就瘪一点。没有战斗效果。","第一幕完整，第二幕缩小，第三幕起瘪掉。风味文字随幕数变化。折扣和进阶涨价都不会改变 5 金币的售价。|第 174 章《气球和棉花糖》30932～30936 行买下气球。第 181 章 31829～31835 行放弃戳破。第 409 章《又看到了气球》62941～62949 行只比拳头大一点。第 1359 章《你不要死》188259 行已经瘪掉。","find-小芹","wocai:BlueBalloon"],
  ["E42","妹妹的担心","候选","熊瑶月","第 503～504 章","陪跑获得「传球」，或先去检查回复 12 点生命。","传球草案　1 费技能，获得 6（9）点格挡。若本回合上一张是攻击牌，获得 1 点能量。","find-熊瑶月"]
 ].map(([key,name,state,who,origin,short,more,link,id])=>({key,name,state,who,origin,short,more,link,id,t:[state,origin,short,...more.split('|')].join('\n')}));
 
 // 固定编号和旧批注。分组只表示讨论范围，不改变游戏投放。
 const pickGroups=[
+ ["本轮实装 · 纪念品与小茵","R46 R22 E43 R11"],
+ ["另存候选 · 网店与日常物件","R43 R44 R45 R41 E44 R39 R40 R42"],
  ["常规掉落与商店","R18 R12 R13 R14 R15 R16 R17"],
  ["初始与首领替换","R01 R19"],
  ["实装事件遗物","R03 R02 R08 R06 R10 R05"],
@@ -2592,7 +2677,7 @@ const pickGroups=[
  ["第二幕","E05 E11 E07 E13"],
  ["第二幕末 · 强制结算","E03"],
  ["第三幕","E18"],
- ["补充备选 · 遗物","R04 R11 R20 R21 R22 R23 R35 R36 R38"],
+ ["补充备选 · 遗物","R04 R20 R21 R23 R35 R36 R38"],
  ["补充备选 · 事件与分支","E15 E16 E19 E20 E21 E22 E23 E34 E35 E36 E37 E38 E39 E40 E41 E42"],
  ["暂缓与移出 · 含药水方向","E06 E14 E17 E08 R07 E10 R09"],
  ["早期遗物 · 旧稿","R24 R25 R26 R27 R28 R29 R30 R31 R32 R33 R34 R37"],
@@ -2618,10 +2703,54 @@ function pickLines(all){
  }
  return lines;
 }
+function previewSouvenir(box,id){
+ const scene={
+   R43:['打出舒莎牌','王冠有点歪。','「这样戴着，稳当多了。」','那些年，我们在一起','在一起'],
+   R44:['进商店','舒哲问起了你家的网店。','叶麟　“我们家的网店么，其实是卖表的！”','舒哲　“那我只用当手模就行了？”'],
+   R45:['开始战斗','直升机的舱门打开了。','“死男仆！别以为可以自己玩得这么开心！”','“喂！那个大个子！离我的男仆远点！”'],
+   R46:['进入下一幕','买的时候，好像就有点漏气。','她居然还留着。','他一眼就认出了它。'],
+   R41:['','还剩六个气泡。'],
+   R22:['集齐另外三件','不是海豚。','作者通道已解锁。']
+ }[id];
+ if(!scene)return;
+ const d=tag(box,'div','souvenir');
+ tag(d,'small','',id==='R22'?'网页试演 · 隐藏条件':id==='R41'?'另一版 · 取消基础收益，仅试演彩蛋':'网页试演 · 无战斗效果');
+ const icon=tag(d,'div','');
+ const out=tag(d,'output','',scene[1]);out.setAttribute('aria-live','polite');
+ if(id==='R41'){
+   function fill(){
+     icon.replaceChildren();out.textContent=scene[1];let n=6;
+     for(let i=0;i<6;i++){
+       const pop=tag(icon,'button','bubble','');pop.setAttribute('aria-label','捏破第 '+(i+1)+' 个气泡');
+       pop.onclick=()=>{pop.disabled=true;out.textContent=--n?'啪！还剩 '+n+' 个。':'啪！……这下真没什么用了。'};
+     }
+   }
+   fill();tag(d,'button','','重看试演').onclick=fill;return;
+ }
+ let step=0;
+ const ctl=tag(d,'button','',scene[0]);
+ function show(){
+   out.textContent=scene[step+1];icon.replaceChildren();
+   ctl.textContent=step===scene.length-2?'重看试演':scene[0];
+   if(id==='R43'&&step<2){
+     const c=tag(icon,'b','crown','♛');if(step)c.style.transform='rotate(0deg)';
+     tag(icon,'strong','','3').style.fontSize='26px';
+   }
+   if(id==='R43'&&step===1)ctl.textContent='翻到背面';
+   if(id==='R43'&&step===2)ctl.textContent='风吹过来';
+   if(id==='R43'&&step===3)out.style.letterSpacing='.35em';else out.style.letterSpacing='';
+   if(id==='R44'&&step===1)ctl.textContent='听舒哲怎么说';
+   if(id==='R45'){if(step===1)ctl.textContent='进入首领战';out.style.fontSize=step===2?'21px':'';}
+   if(id==='R46'){
+     const balloon=tag(icon,'span','','');balloon.style.cssText='display:inline-block;background:#6099cc;margin:10px auto 0;border-radius:52% 52% 45% 45%;width:'+ [38,22,19][step]+'px;height:'+ [45,25,5][step]+'px';
+   }
+ }
+ ctl.onclick=()=>{step=(step+1)%(scene.length-1);show()};show();
+}
 function pickPage(b){
  const n=bookEntries.filter(c=>c.key[0]==='R').length;
  b.innerHTML=
- '<div class="bookHero"><div><small>三幕主表　/　7 件常规备选 · 10 个实装问号事件 · 1 次结算</small><h1>遗物与事件选稿</h1><p>牛肉在第一幕，左轮在第二幕。虚拟班长独立于舒莎。括号内为升级值。试算只供挑选，来源事件与遗物可以分别取舍。</p></div><div><div class="bookNumbers"><div><b>'+n+'</b>件遗物</div><div><b>'+(bookEntries.length-n)+'</b>项事件及分支</div></div><p>总数含现有内容、补充备选和早期旧稿</p></div></div>'+
+ '<div class="bookHero"><div><small>三幕主表　/　已实装 16 件遗物 · 11 个问号事件 · 1 次结算</small><h1>遗物与事件选稿</h1><p><a href="player-guide.html#angels">清醒狂战士、灰天使与黑天使 ↗</a>　牛肉在第一幕，左轮在第二幕。虚拟班长独立于舒莎。括号内为升级值。试算只供挑选，来源事件与遗物可以分别取舍。</p></div><div><div class="bookNumbers"><div><b>'+n+'</b>件遗物</div><div><b>'+(bookEntries.length-n)+'</b>项事件及分支</div></div><p>总数含现有内容、补充备选和早期旧稿</p></div></div>'+
  '<div class="pickTools"><div class="bookRow"><select id="pScope" aria-label="方案范围"><option>三幕主表</option><option>补充备选</option><option>暂缓与旧稿</option><option>全部方案</option></select><select id="pKind" aria-label="内容类型"><option>遗物和事件</option><option>仅遗物</option><option>仅事件</option></select><select id="pWho" aria-label="人物"><option value="">全部人物</option></select><select id="pPhase" aria-label="开发进度"><option value="">全部进度</option><option>已实装</option><option>已注册 · 未投放</option><option>已定待做</option><option>候选</option><option>已舍弃</option><option>暂缓</option><option>转为药水</option><option>旧案需重做</option></select><select id="pState" aria-label="我的决定"><option value="">全部决定</option>'+pickTypes.map(v=>'<option>'+v+'</option>').join('')+'<option>已批注</option></select><input id="pQ" type="search" placeholder="名称、效果、章号、批注…" aria-label="搜索选稿"><button id="pAll">看全部</button></div><div class="bookRow"><strong id="pStat" role="status"></strong><button id="pSave">导出选稿 .md</button></div><small id="pHint"></small></div><div id="pBody"></div>';
  const scope=el('pScope'),kind=el('pKind'),who=el('pWho'),phase=el('pPhase'),state=el('pState'),q=el('pQ'),body=el('pBody');
  for(const person of new Set(bookEntries.flatMap(c=>c.who.split(' · '))))tag(who,'option','',person);
@@ -2630,7 +2759,7 @@ function pickPage(b){
    let visible=0;
    const text=q.value.trim().toLowerCase();
    for(const {box,c,i} of entries){
-     const scopeId=i<7?0:i<9?1:2;
+     const scopeId=i<9?0:i<11?1:2;
      box.hidden=!(scope.selectedIndex===3||scope.selectedIndex===scopeId)
        || (kind.selectedIndex>0&&c.key[0]!==['','R','E'][kind.selectedIndex])
        || !c.who.includes(who.value) || (phase.value&&phase.value!==c.state)
@@ -2658,6 +2787,7 @@ function pickPage(b){
      tag(row,'small','',id+'　'+c.who);tag(box,'h3','',c.name);
      tag(box,'small','',c.origin);
      tag(box,'p','pickMain',c.short.replace(/ NL /g,' '));
+     previewSouvenir(box,id);
      const detail=id[0]==='R'&&!['R05','R07','R19','R23','R38'].includes(id)?tag(box,'details',''):box;
      if(detail!==box)tag(detail,'summary','','出处与细则');
      for(const s of c.more.split('|'))tag(detail,'p','',s);
@@ -2668,6 +2798,9 @@ function pickPage(b){
      }
      const votes=tag(box,'div','pickVote');votes.setAttribute('role','group');votes.setAttribute('aria-label',c.name+'取舍');
      for(const v of pickTypes)tag(votes,'button','',v).onclick=()=>{edit('pick-'+id,v==='未选'?'':v);updatePicks()};
+     if(installCheck.pending.some(([,link])=>link==='#'+c.key)) {
+       tag(box.querySelector('.bookRow'),'small','','待安装');
+     }
      bookNote(box,c);
    }
  });
@@ -2691,7 +2824,7 @@ const aimNotes=[
  ['B07','鹰眼','2 费稀有能力。回合末若未打攻击牌，给予全体 6（9）层瞄准。若预见过，给予全体 3 层瞄准。']
 ].map(([key,name,t])=>({key,name,t}));
 function balancePage(b){
- b.innerHTML=bookHeader('校对台　 /　 牌池与能量','哪些牌值得先测？','伙伴改版已实装，旧牌仅供对照。清醒狂战士和黑天使仍在规划中。点击条目下方可写修改意见。')+
+ b.innerHTML=bookHeader('校对台　 /　 牌池与能量','哪些牌值得先测？','伙伴改版已实装，旧牌仅供对照。清醒狂战士和两种天使药水已实装，待实机验证。点击条目下方可写修改意见。')+
  '<div class="bookRow"><a href="#card-C87">铁血孤狼</a><button id="watch">优先测试</button><button id="replaceCards">取材与替换</button><button id="newAmy">艾米与苏巧</button></div>'+
  '<div class="bookBox"><h2>同样的能量，换来多少伤害？</h2><p><a href="berserker-review.html#lab">血线和临时力量试算 ↗</a>　以下使用新版普通狂战士。</p><p>原版 1 费头槌 9（12）并将弃牌置顶，双重打击 10（14），御血术用 2 点生命换 15（20）。2 费残杀 20（28）有虚无，3 费重锤 32（42）。这些是比较点，不能当成固定上限。</p>'+
  '<p>单体无格挡，无易伤、发劲或受击奖励。先发制人按首张攻击计算。怒意释放按出牌前血线计算，狂战士下另扣4点生命。多段逐段取整。</p>'+
@@ -2700,7 +2833,7 @@ function balancePage(b){
  const lv=el('lv9'),str=el('str9'),up=el('up9');lv.value='2';
  function draw(){
   const n=+lv.value,u=up.checked,s=+str.value;
-  const rows=[['打击',1,u?9:6],['先发制人',1,u?12:9],['硬碰硬',2,u?18:14],['残血反杀',n%2?1:2,u?9:7,2],['怒意释放',2,(u?20:14)+(n>=2?12:0)],['除草机之刑',3,u?11:8,3],['彭透斯，动手！',1,u?18:14],['西瓜别跑',1,u?18:14],['卖个破绽',0,u?12:9]];
+  const rows=[['打击',1,u?9:6],['先发制人',1,u?12:9],['断骨飞踢',2,u?17:13],['残血反杀',n%2?1:2,u?9:7,2],['怒意释放',2,(u?20:14)+(n>=2?12:0)],['除草机之刑',3,u?11:8,3],['彭透斯，动手！',1,u?18:14],['西瓜别跑',1,u?18:14],['卖个破绽',0,u?12:9]];
   el('cost9').innerHTML='<table><thead><tr><th>牌名</th><th>费</th><th>伤害</th><th>伤害 / 费</th></tr></thead><tbody>'+rows.map(([title,c,v,t=1])=>{let d=Math.floor((v+s)*[100,100,135,170][n]/100)*t;return '<tr><td>'+title+'</td><td>'+c+'</td><td>'+d+'</td><td>'+(c?+(d/c).toFixed(1):'—')+'</td></tr>'}).join('')+'</tbody></table>';
  }
  lv.onchange=str.onchange=up.onchange=draw;draw();
@@ -2807,18 +2940,18 @@ const proposals9=[
  [
   "A02",
   "硬碰硬",
-  "优先测试 · 普通",
+  "已撤下 · 留档",
   "2费14（18），目标意图攻击时获得5（7）格挡。",
   "观察只靠伤害是否值得抓，以及对攻击意图的防守收益。",
-  "C25"
+  null
  ],
  [
   "A03",
   "火上浇油",
-  "优先测试 · 启动",
+  "已撤下 · 留档",
   "0费抽1（2），上个敌方回合因攻击失去生命再回1费。消耗。",
   "检查多段、全挡和主动失血。",
-  "C44"
+  null
  ],
  [
   "A04",
@@ -3001,7 +3134,7 @@ const partnerIdeas=[
  ],
  [
   "QIN2",
-  "飞天之舞",
+  "飞天之舞（旧版回收方案，现行见 C101）",
   "小芹 · 普通攻击 · 1 费",
   "造成 5（8）点伤害。若本回合上一张牌是对同一敌人打出的单体攻击，将它从弃牌堆放回手牌。",
   "第684章《天谴请收好》末尾引出记者赵遥。第685章《空中飞人》105179～105225行，任老爷子托起赵遥，小芹从对面顺着转向出拳。力道大半用来维持旋转。收尾是上勾拳，最后外公把人稳稳接住。正文也称这段为“飞天之舞”。",
@@ -3244,7 +3377,7 @@ const beforeOrders=live.filter(c=>!ordersNew.includes(c)).concat([
 ]);
 const beforeRewards=beforeOrders.filter(c=>['普通','罕见','稀有'].includes(c.rarity));
 function partnerPage(b,live=beforeOrders,rewards=beforeRewards){
- b.innerHTML=bookHeader('上轮方案存档　 /　 飞天之舞暂缓','小芹、舒莎与艾米','先看三个人各自改变了哪一次出牌决定。括号内为升级值。这里的开关只预览牌池，不会改游戏或原牌面。');
+ b.innerHTML=bookHeader('上轮方案存档　 /　 飞天之舞已改为 C101','小芹、舒莎与艾米','先看三个人各自改变了哪一次出牌决定。括号内为升级值。这里的开关只预览牌池，不会改游戏或原牌面。');
  const controls=tag(b,'div','bookRow');
  const labels=['小芹与戒指','舒莎的攻击','艾米的命令','叶麟的牌位'];
  const sections=[];
@@ -3414,7 +3547,7 @@ const thirtyIdeas=[
 ].map(([id,who,name,kind,body,scene,trade])=>({key:'PL'+id.slice(1),id,who,name,kind,body,scene,trade,t:[who+' · '+kind,body,scene,trade].join('\n\n')}));
 const thirtyOdds={"3":{"cmd":["17.6%","25.0%","33.9%","40.0%","47.3%","52.3%"],"yin":["40.0%","38.2%"]},"6":{"cmd":["33.9%","45.4%","56.9%","64.5%","72.2%","77.2%"],"yin":["76.6%","75.7%"]},"9":{"cmd":["47.3%","60.4%","72.0%","79.1%","85.3%","89.1%"],"yin":["90.7%","90.4%"]}};
 function thirtyPage(b,live=beforeOrders,rewards=beforeRewards){
- b.innerHTML=bookHeader('伙伴改版　/　旧版试算','叶麟 30 张，命令可以不接','只算 76 张常规奖励牌。初始、生成和事件牌不动。飞天之舞暂存旧稿，塑料戒指另议。下方默认展示现行牌池。取消勾选可比较旧牌，改版对照和单卡批注分别保存。');
+ b.innerHTML=bookHeader('伙伴改版　/　旧版试算','叶麟 30 张，命令可以不接','只算 76 张常规奖励牌。初始、生成和事件牌不动。当时未加入飞天之舞，现已实装 C101。下方只展示当时的快照。取消勾选可比较旧牌，改版对照和单卡批注分别保存。');
  const bar=tag(b,'div','bookRow');
  const jump=(name,anchor)=>{tag(bar,'button','',name).onclick=()=>el(anchor).scrollIntoView({block:'start'})};
  tag(bar,'a','bookLink','查看本轮 12 张牌').href='#orders-new';jump('七个牌位','slots30');jump('命令与维尼','amy30');jump('查看保留牌','left30');
@@ -3427,7 +3560,7 @@ function thirtyPage(b,live=beforeOrders,rewards=beforeRewards){
    container.append(' '+c.name);return x
  });
  const controls=tag(stat,'div','bookRow');
- for(const [name,checked] of [['改版前 37 张',false],['现行 30 张',true]])tag(controls,'button','',name).onclick=()=>{for(const x of picks)x.checked=checked;update()};
+ for(const [name,checked] of [['改版前 37 张',false],['当时 30 张',true]])tag(controls,'button','',name).onclick=()=>{for(const x of picks)x.checked=checked;update()};
  const odds=tag(stat,'div','bookLine');const intro=tag(odds,'strong','');
  const nums=tag(odds,'p',''),period=tag(odds,'div','bookRow');
  let n=6;
@@ -3501,30 +3634,35 @@ function bookHome(b){
  <h1>我才 · 叶麟</h1><p>75 点生命　·　3 点能量　·　12 张起始牌</p>
  <p>5 张打击，5 张防御，化劲和先发制人各 1 张。<br>借相之法在每场战斗开始时另给 1 张狂战士模式。</p>
  ${bookLink('compare','对照小芹与舒莎')}</div>
- <div class="bookNumbers"><a href="#cards-list"><b>${live.length}</b>种卡牌</a><a href="#relics"><b>7</b>件已注册遗物</a>
- <a href="#events"><b>11</b>个实装事件</a><a href="#mods"><b>5</b>个机制参考</a></div></div>
+ <div class="bookNumbers"><a href="#cards-list"><b>${live.length}</b>种卡牌</a><a href="#relics"><b>16</b>件已注册遗物</a>
+ <a href="#events"><b>12</b>个实装事件</a><a href="player-guide.html#angels"><b>2</b>种专属药水</a></div></div>
+ <div class="bookTitle"><h2>本轮新增 · 真正的名字</h2></div><div class="bookGrid"><div class="bookBox"><h2>风雪里的声音</h2><p>第二幕选择「野驴」获得手表。下一家商店可以用 50 金币购买驻留程序。</p>${bookLink('E43','真正的名字')} ${bookLink('R11','小茵的智能手表')} ${bookLink('card-C103','驻留程序')}</div><div class="bookBox"><h2>一只气球和一只河马</h2><p>蓝气球固定 5 金币，每过一幕瘪一点。河马平常只有一句话。</p>${bookLink('R46','五块钱的蓝气球')} ${bookLink('R22','紫色的河马')}</div></div>
+ <div class="bookTitle"><h2>常规与商店 · 上轮五件遗物</h2></div>
+ <div class="bookGrid"><div class="bookBox"><h2>常规掉落</h2><p>军刀在首张攻击后回能，围巾在敌人准备攻击且你没有格挡时提供化劲。心形石和旧照片各给两张不同的升级牌。</p>${bookLink('R14','千夫长瑞士军刀')} ${bookLink('R17','试作体一号')} ${bookLink('R15','小心形石')} ${bookLink('R18','两张旧照片')}</div><div class="bookBox"><h2>商店 · 街机游戏币</h2><p>按折后买价起算，每胜一场存 15 金币，进入下一家商店兑现一次。花 150 金币，赢 5 场后可领 225 金币。</p>${bookLink('R13','街机游戏币')}</div></div>
+ <div class="bookTitle"><h2>上轮换牌</h2></div><div class="bookGrid"><div class="bookBox qin"><h2>小芹 · 飞天之舞</h2><p>1 费稀有攻击，9（12）点伤害。本回合此前每次实际造成伤害，增加 2（3）点。消耗。</p>${bookLink('card-C101','查看飞天之舞')}</div><div class="bookBox sha"><h2>艾米 · 逃出生天</h2><p>1 费稀有技能，抽 2（3）张。再打两张技能牌，选择获得 10 点格挡或撤离。</p>${bookLink('card-C102','查看逃出生天')}</div></div><p>硬碰硬、火上浇油已从源码奖励池撤下，旧存档仍可读取。常规奖励 26 普通、35 罕见、14 稀有。</p>
  <div class="bookTitle"><h2>角色与奖励池</h2>${bookLink('cards-list','查看所有卡牌')}</div>
- <p>常规牌 ${regCount} 种，其中 ${basics.length} 种基础、${rewards.length} 种可抓。其余 ${live.length-regCount} 种来自遗物、事件和战斗生成。下方数字只计奖励牌，点击查看该角色的所有牌。</p>
+ <p>常规牌 ${regCount} 种，其中 ${basics.length} 种基础、${rewards.length} 种可抓。其余 ${live.length-regCount} 种来自遗物、事件、商店和战斗生成。下方数字只计奖励牌，点击查看该角色的所有牌。</p>
  <div class="bookRow">${party.map(w=>bookLink('find-'+w,w+'　'+rewards.filter(c=>c.who.startsWith(w)).length)).join('')}</div>
- <div class="bookBox"><small>01　 /　 狂战士</small><h2>选择开启时机</h2>
+ <div class="bookBox"><small>01　 /　 狂战士</small><h2>选择开启时机</h2><p>清醒版整场攻击伤害提高50%，允许化劲和发劲。普通版按以下规则结算。</p>
  <p>攻击伤害提高35%，生命低于一半时改为提高70%。敌方回合因攻击失去生命，下回合获得1点临时力量，每轮至多一次。化劲转为普通格挡，常规发劲失效。持续整场战斗。</p>
- <p>只能首张启动。主动失血不触发临时力量。没有免疫、降层或战后扣上限。</p>${bookLink('rage-new','查看仍在池的15张牌')}</div>
+ <p>只能首张启动。主动失血不触发临时力量。没有免疫、降层或战后扣上限。</p>${bookLink('rage-new','查看14张相关牌')}</div>
  <div class="bookBox"><small>02　 /　 阴阳散手</small><h2>化劲接招，发劲借力</h2><p>青色太极优先抵挡敌方普通攻击。每挡 1 点积蓄 1 点发劲。仅用化劲完整挡住一段才算成功。初始「化劲」的额外抽牌每回合最多一次，下回合生效。</p>
  <p>12 点化劲接 10 点伤害，余 2 点化劲并积蓄 10 点发劲。接 30 点则积蓄 12 点，未完整化解。没有传人遗物时，金色太极保留至下一玩家回合结束，发劲按可用量结算，无点数也能出牌。</p>${bookLink('find-发劲','看发劲牌')}</div>
  <div class="bookBox qin"><small>03　 /　 伙伴</small><h2>看角色，也看时机</h2>
  <p>角色名显示在关键词旁。彭透斯归艾米，维尼单列熊瑶月。小芹的「并肩作战」已实装。舒莎用瞄准在玩家回合结束时射击，随后清空层数。两者都已加入源码。</p>
  <p>「彭透斯，动手！」打出后，本回合再打两张攻击牌可追加群伤。所有命令均可放弃，维尼的「消消气」能替你完成一项。</p>${bookLink('compare','试算双女主')}${bookLink('shusha','查看舒莎新牌')}</div>
- <div class="bookBox sha"><small>04　 /　 爬塔路线</small><h2>两件能拿到的遗物</h2>
- <p>开局带借相之法。第一幕「活动基金」可接运通黑卡，第一幕「班长留的那一碗」可拿土豆炖牛肉，第二幕「关键字是六」可拿警用左轮或回复 12 点生命。第二幕末「断义酒」结清黑卡。</p>
+ <div class="bookBox sha"><small>04　 /　 爬塔路线</small><h2>从初始遗物到首领替换</h2>
+ <p>开局带借相之法。首领遗物「艾米的胖次」可将它替换，每战改给 1 张清醒狂战士。第一幕「活动基金」可接运通黑卡，第一幕「班长留的那一碗」可拿土豆炖牛肉，第二幕「关键字是六」可拿警用左轮或回复 12 点生命。第二幕末「断义酒」结清黑卡。</p>
  <p>第一幕取回玩具会锁定后续小芹事件。第二幕可获戒指、传功和虚拟班长，第三幕解锁两种支援与爱情魔药事件。</p>${bookLink('relics','遗物与效果')}${bookLink('events','事件与分支')}</div></div>
+ <div class="bookGrid"><div class="bookBox qin"><small>非常见药水　 /　 常规掉落与商店</small><h2>灰天使</h2><p>失去 4 点生命，本场获得 4 点力量。主动失血可以跨过半血线，不触发受击奖励。</p></div><div class="bookBox sha"><small>特殊药水　 /　 第三幕首家商店 · 基价 100 金币</small><h2>黑天使</h2><p>获得 3 点能量，本回合攻击造成双倍伤害，可以化劲和发劲。覆盖当前倍率。</p><p>回合或战斗结束时，永久移除小芹、舒莎、艾米的金色牌各 1 张。缺人则死亡，不移牌。可复活。<a href="player-guide.html#angels">查看金卡名单与结算</a></p></div></div>
  <div class="bookTitle"><h2>开发索引</h2></div><div class="bookRow"><a href="card-sources.html">原著与漫画定位</a>　<a href="console.html">控制台指令</a>　<a href="gong-caicai.html">宫彩彩事件稿</a>　<a href="decisions.md">设计记录</a></div>
  <p class="bookNote">数据按当前项目源码整理，游戏里安装的版本可能更早。已实装只说明代码已写入，不代表已经过实机验证。待做和候选均不计入实装数量。</p>`;
 }
 function bookList(b,group,focus){
  const relic=group==='relics', rows=bookEntries.filter(c=>c.key[0]===(relic?'R':'E'));
  b.innerHTML=bookHeader('叶麟　 /　 '+(relic?'持有物':'剧情'),relic?'遗物图鉴':'事件路线',relic?
- '已注册 7 件，含初始 1 件与事件遗物 6 件。其余为已定待做、普通掉落候选与旧稿。可搜章号、角色名或物品名核对出处。':
- '已实装 11 个。其中 10 个为问号房，断义酒是第二幕末的黑卡结算。其余是剧情方向，标题可能暂定。')+
+ '已注册 16 件，含初始 1 件、首领替换 1 件、事件 7 件、常规 5 件和商店专属 2 件。拳击杂志和救生哨仍为候选。可搜章号、角色名或物品名核对出处。':
+ '已实装 12 个。其中 11 个为问号房，断义酒是第二幕末的黑卡结算。其余是剧情方向，标题可能暂定。')+
  '<div class="bookFilters"><input id="bookQuery" type="search" aria-label="搜索图鉴" placeholder="搜名称、角色、效果、章号…"><select id="bookState" aria-label="筛选状态"><option value="">全部状态</option><option>已实装</option>'+(relic?'<option>已注册 · 未投放</option>':'')+'<option>已定待做</option><option value="待选">候选及旧案</option><option>已批注</option></select><button id="bookClear">重置</button></div><p id="bookResult" role="status"></p><div class="bookGrid" id="bookRows"></div>';
  el('bookRows').before(Object.assign(document.createElement('a'),{className:'bookLink',href:'#picks',textContent:'打开遗物与事件选稿 · 标记取舍并导出 ↗'}));
  const query=el('bookQuery'),state=el('bookState'),grid=el('bookRows');
@@ -3536,8 +3674,11 @@ function bookList(b,group,focus){
      if(v==='已批注'?!comments[c.key]:v==='待选'?!['候选','题材待定效果','旧案需重做'].includes(c.state):v&&c.state!==v)continue;
      const box=tag(grid,'div','bookBox');box.id='entry-'+c.key;
      const next=bookEntries.find(r=>r.key===c.link);
-     const title=next?next.name:c.link==='card-C88'?'你不准死':c.link==='card-C99'?'爱情魔药':c.link==='card-C90'?'唯一的保镖':c.link==='card-C86'?'警用左轮':c.link==='card-C10'?'土豆炖牛肉':c.link==='card-C05'?'狂战士模式':c.link.slice(5)+'相关牌';
+     const title=next?next.name:c.link==='card-C88'?'你不准死':c.link==='card-C99'?'爱情魔药':c.link==='card-C90'?'唯一的保镖':c.link==='card-C86'?'警用左轮':c.link==='card-C10'?'土豆炖牛肉':c.link==='card-C05'?'狂战士模式':c.link==='card-C100'?'清醒狂战士':c.link.slice(5)+'相关牌';
      box.innerHTML='<div class="bookRow">'+bookStatus(c.state)+'<small>'+c.key+'　'+c.who+'</small></div><h2>'+c.name+'</h2><small>'+c.origin+'</small><p><strong>'+c.short+'</strong></p>'+c.more.split('|').map(x=>'<p>'+x+'</p>').join('')+'<div class="bookRow">'+bookLink(c.link,title)+(c.id?'<code>'+c.id+'</code>':'')+'</div>';
+     if(installCheck.pending.some(([,link])=>link==='#'+c.key)) {
+       tag(box.querySelector('.bookRow'),'small','','待安装');
+     }
      bookNote(box,c);
    }
    el('bookResult').textContent=grid.childElementCount?'显示 '+grid.childElementCount+' / '+rows.length+' 条':'没有匹配条目，请更换关键词或重置。';
@@ -3550,7 +3691,7 @@ function bookCompare(b){
  `<div class="bookGrid">
  <div class="bookBox qin"><div class="bookRow">${bookStatus('已实装')}<small>任小芹　·　2（1）费稀有能力</small></div>
  <h2>并肩作战</h2><p>每打出 1 张攻击牌，获得 2 点化劲。每打出 1 张基础格挡大于 0 的技能牌，对随机敌人造成 3 点伤害。</p>
- <p>连击只计一张。纯抽牌技能不触发。升级只降低费用。狂战士模式下获得普通格挡。</p>
+ <p>连击只计一张。纯抽牌技能不触发。升级只降低费用。仅普通狂战士模式下获得普通格挡。</p>
  <div class="bookLine"><strong>关系遗物 / 塑料戒指</strong><p>每战首张叶麟牌和首张小芹牌各 0 费。若取回玩具，本局不再遇到戒指。</p>${bookLink('R06','戒指')}${bookLink('R07','纸条')}${bookLink('find-小芹','小芹牌')}</div></div>
  <div class="bookBox sha"><div class="bookRow">${bookStatus('历史候选')}<small>舒莎　·　3 费稀有能力</small></div>
  <h2>远近配合 · 分目标版</h2><p>回合末逐个检查有攻击意图的敌人。攻击牌命中过的每名敌人给你 5（7）格挡，其余每名受到 12（16）点固定伤害。</p>

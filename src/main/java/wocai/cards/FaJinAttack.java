@@ -37,7 +37,7 @@ public abstract class FaJinAttack extends ConditionalStrike {
     }
 
     protected boolean canRelease(AbstractPlayer player) {
-        return !BerserkerModePower.active(player);
+        return !BerserkerModePower.uncontrolled(player);
     }
 
     @Override protected int extraDamage(AbstractMonster target) {

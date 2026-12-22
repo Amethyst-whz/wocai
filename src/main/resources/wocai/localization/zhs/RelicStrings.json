@@ -64,5 +64,76 @@
       "最后的警告",
       "第5回合开始时，对随机敌人造成200点伤害。发射后永久失效。"
     ]
+  },
+  "wocai:AmyPanties": {
+    "NAME": "艾米的胖次",
+    "FLAVOR": "这绝对不是我的特殊癖好！这是为了保持理智！",
+    "DESCRIPTIONS": [
+      "替换 #y借相之法 。 NL 每场战斗开始时，将1张 #y清醒狂战士 加入手牌。"
+    ]
+  },
+  "wocai:ArcadeToken": {
+    "NAME": "街机游戏币",
+    "FLAVOR": "这一个币，怎么也得玩个够。",
+    "DESCRIPTIONS": [
+      "每赢得一场战斗，存入 #b15 金币。进入下一家商店时，收回买价和存款，随后失效。",
+      "已兑现。"
+    ]
+  },
+  "wocai:CenturionKnife": {
+    "NAME": "千夫长瑞士军刀",
+    "FLAVOR": "刀柄上镶着一枚盾形十字标。",
+    "DESCRIPTIONS": [
+      "每场战斗首次打出攻击牌后，获得 [R] 。"
+    ]
+  },
+  "wocai:HeartStone": {
+    "NAME": "小心形石",
+    "FLAVOR": "自己的心，才是要送给别人的。",
+    "DESCRIPTIONS": [
+      "拾起时，随机获得 #b2 张已升级的小芹牌。"
+    ]
+  },
+  "wocai:PrototypeScarf": {
+    "NAME": "试作体一号",
+    "FLAVOR": "还没等她织好第二条，初雪就落下来了。",
+    "DESCRIPTIONS": [
+      "每场战斗首次在没有 #y格挡 且有敌人意图攻击时结束回合，获得 #b12 点 #y化劲 。"
+    ]
+  },
+  "wocai:OldPhotographs": {
+    "NAME": "两张旧照片",
+    "FLAVOR": "那时她笑起来，肩上还没有那么多担子。",
+    "DESCRIPTIONS": [
+      "拾起时，随机获得 #b2 张已升级的舒莎牌。"
+    ]
+  },
+  "wocai:BlueBalloon": {
+    "NAME": "五块钱的蓝气球",
+    "FLAVOR": "买的时候，好像就有点漏气。",
+    "DESCRIPTIONS": [
+      "它似乎有点漏气。",
+      "只比拳头大一点了。",
+      "早就瘪了。",
+      "买的时候，好像就有点漏气。",
+      "她居然还留着。",
+      "他一眼就认出了它。"
+    ]
+  },
+  "wocai:XiaoyinWatch": {
+    "NAME": "小茵的智能手表",
+    "FLAVOR": "“有了这个，咱们俩就可以经常通讯了。”",
+    "DESCRIPTIONS": [
+      "可以查看抽牌堆顺序和敌人的意图。",
+      " NL 下一家商店额外出售 #y驻留程序 。"
+    ]
+  },
+  "wocai:PurpleHippo": {
+    "NAME": "紫色的河马",
+    "FLAVOR": "“海马？”",
+    "DESCRIPTIONS": [
+      "不是海豚。",
+      "作者权限已获取。 NL 在你的回合 #y右键点击 此遗物，立即赢得本场战斗。"
+    ]
   }
 }

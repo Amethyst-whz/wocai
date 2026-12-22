@@ -261,7 +261,7 @@
   },
   "wocai:RageRelease": {
     "NAME": "怒意释放",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。 wocai:狂战士 模式下，失去生命补满发劲，每点生命补3点。 NL 消耗 。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。 仅在普通 wocai:狂战士 模式下，失去生命补满发劲，每点生命补3点。 NL 消耗 。"
   },
   "wocai:KillingIntent": {
     "NAME": "纯粹的杀意",
@@ -451,5 +451,31 @@
   "wocai:LovePotion": {
     "NAME": "爱情魔药",
     "DESCRIPTION": "若敌人意图攻击，尝试将其改为非攻击意图。 NL 可被 人工制品 抵消。 NL 消耗 。"
+  },
+  "wocai:ClearBerserker": {
+    "NAME": "清醒狂战士",
+    "DESCRIPTION": "保留 。 NL 只能作为本回合首张牌打出。 NL 进入 wocai:清醒狂战士 模式。 NL 消耗 。",
+    "UPGRADE_DESCRIPTION": "保留 。 NL 进入 wocai:清醒狂战士 模式。 NL 消耗 。"
+  },
+  "wocai:FlyingDance": {
+    "NAME": "飞天之舞",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 本回合你每造成过1次伤害，此牌伤害增加 !M! 点。 NL 消耗 。"
+  },
+  "wocai:SafeExtraction": {
+    "NAME": "逃出生天",
+    "DESCRIPTION": "抽 !M! 张牌。 NL wocai:命令 ：再打出2张技能牌，选择获得10点 格挡 或逃离战斗。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "留下迎战",
+      "获得%d点 格挡 。",
+      "立即撤离",
+      "逃离这场战斗。 NL 失去战斗奖励。 NL 黑天使仍会结算。"
+    ]
+  },
+  "wocai:ResidentProgram": {
+    "NAME": "驻留程序",
+    "DESCRIPTION": "查看抽牌堆顶的 !M! 张牌，选择 1 张加入手牌。 NL 消耗 。",
+    "EXTENDED_DESCRIPTION": [
+      "选择一张牌加入手牌。其余牌的顺序不变。"
+    ]
   }
 }

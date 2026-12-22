@@ -30,6 +30,10 @@ public class YeLinEnums {
     @SpireEnum(name = "WOCAI_SU_QIAO")
     public static AbstractCard.CardTags SU_QIAO;
 
+    // Story guest. Does not increase the seven partner slots.
+    @SpireEnum(name = "WOCAI_XIAO_YIN")
+    public static AbstractCard.CardTags XIAO_YIN;
+
     @SpireEnum(name = "WOCAI_FA_JIN")
     public static AbstractCard.CardTags FA_JIN;
 

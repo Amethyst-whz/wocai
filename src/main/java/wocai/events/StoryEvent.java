@@ -41,6 +41,8 @@ public abstract class StoryEvent extends AbstractImageEvent {
                 .spawnCondition(() -> missing(Successor.ID)).create());
         BaseMod.addEvent(event(Blizzard.ID, Blizzard.class, TheCity.ID)
                 .spawnCondition(() -> missing(VirtualMonitor.ID)).create());
+        BaseMod.addEvent(event(TrueName.ID, TrueName.class, TheCity.ID)
+                .spawnCondition(() -> missing(XiaoyinWatch.ID)).create());
         BaseMod.addEvent(event(Potion.ID, Potion.class, TheBeyond.ID).create());
     }
 
@@ -178,6 +180,27 @@ public abstract class StoryEvent extends AbstractImageEvent {
         @Override void resolve(int choice) {
             if (choice == 0) obtain(new VirtualMonitor(), 0);
             else leave();
+        }
+    }
+
+    public static class TrueName extends StoryEvent {
+        public static final String ID = "wocai:TrueName";
+
+        public TrueName() {
+            super(ID);
+            imageEventText.setDialogOption(text.OPTIONS[0]);
+            imageEventText.setDialogOption(text.OPTIONS[1], new XiaoyinWatch());
+        }
+
+        @Override void resolve(int choice) {
+            if (choice == 1 && missing(XiaoyinWatch.ID)) {
+                obtain(new XiaoyinWatch(), 0);
+            } else {
+                int before = player.currentHealth;
+                player.heal(10);
+                logMetricHeal(ID, "Ye Lin", player.currentHealth - before);
+                showProceedScreen(text.DESCRIPTIONS[2]);
+            }
         }
     }
 

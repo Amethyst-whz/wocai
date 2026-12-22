@@ -13,6 +13,16 @@ public final class BerserkerRules {
         return base * (belowHalf(hp, maxHp) ? 170 : 135) / 100f;
     }
 
+    public enum Mode {
+        ORDINARY, CLEAR, TRUE;
+
+        public float damageFor(float base, int hp, int maxHp) {
+            if (this == TRUE) return base * 2;
+            if (this == CLEAR) return base * 1.5f;
+            return damage(base, hp, maxHp);
+        }
+    }
+
     public static int shieldBonus(int lastKillMaxHp) {
         return lastKillMaxHp / 5;
     }

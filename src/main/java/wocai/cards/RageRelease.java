@@ -16,12 +16,12 @@ public class RageRelease extends FaJinAttack {
     @Override protected boolean canRelease(AbstractPlayer player) { return true; }
 
     @Override protected int extraDamage(AbstractMonster target) {
-        return BerserkerModePower.active(AbstractDungeon.player) ? jinLimit() : super.extraDamage(target);
+        return BerserkerModePower.uncontrolled(AbstractDungeon.player) ? jinLimit() : super.extraDamage(target);
     }
 
     @Override protected void beforeRelease(AbstractPlayer player, int paid) {
         // Only the actual payment contributes to Borrow Momentum.
-        int loss = BerserkerRules.missingHealthCost(BerserkerModePower.active(player), paid, jinLimit());
+        int loss = BerserkerRules.missingHealthCost(BerserkerModePower.uncontrolled(player), paid, jinLimit());
         if (loss > 0) addToBot(new LoseHPAction(player, player, loss));
     }
 

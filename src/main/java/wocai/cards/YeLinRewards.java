@@ -28,6 +28,22 @@ public class YeLinRewards {
         rewards.put(card.cardID, card);
     }
 
+    // Sample the registered rewards only. Event and generated cards may carry the same tag.
+    public static List<AbstractCard> upgradedPair(AbstractCard.CardTags tag) {
+        List<AbstractCard> pool = new ArrayList<>();
+        for (AbstractCard card : rewards.values()) {
+            if (card.hasTag(tag)) pool.add(card);
+        }
+        List<AbstractCard> result = new ArrayList<>(2);
+        while (!pool.isEmpty() && result.size() < 2) {
+            int index = AbstractDungeon.cardRandomRng.random(pool.size() - 1);
+            AbstractCard copy = pool.remove(index).makeCopy();
+            copy.upgrade();
+            result.add(copy);
+        }
+        return result;
+    }
+
     // Keep red rendering without putting Ironclad cards in Ye Lin's live or source pools.
     public static void Postfix() {
         boolean yeLin = AbstractDungeon.player instanceof YeLin;

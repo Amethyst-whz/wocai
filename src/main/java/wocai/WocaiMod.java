@@ -83,6 +83,7 @@ public class WocaiMod implements
                 .dungeonID(com.megacrit.cardcrawl.dungeons.TheCity.ID)
                 .create());
         wocai.events.StoryEvent.register();
+        wocai.potions.AngelShop.register();
         //This loads the image used as an icon in the in-game mods menu.
         Texture badgeTexture = TextureLoader.getTexture(imagePath("badge.png"));
         //Set up the mod information displayed in the in-game mods menu.
@@ -313,6 +314,7 @@ public class WocaiMod implements
         // 加上这一行：注册化劲！
         basemod.BaseMod.addCard(new wocai.cards.HuaJin());
         BaseMod.addCard(new wocai.cards.BerserkerMode());
+        BaseMod.addCard(new wocai.cards.ClearBerserker());
         BaseMod.addCard(new wocai.cards.OpeningStrike());
         BaseMod.addCard(new wocai.cards.DefendYeLin());
         YeLinRewards.register(new wocai.cards.NamelessBullet());
@@ -351,7 +353,7 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.KnowingLook());
         YeLinRewards.register(new wocai.cards.LaserSight());
         YeLinRewards.register(new wocai.cards.OpeningGambit());
-        YeLinRewards.register(new wocai.cards.HeadOn());
+        YeLinRewards.register(new wocai.cards.FlyingDance());
         YeLinRewards.register(new wocai.cards.SeaOfBlood());
         YeLinRewards.register(new wocai.cards.NumbPain());
         YeLinRewards.register(new wocai.cards.Unstoppable());
@@ -369,7 +371,7 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.PincerAttack());
         YeLinRewards.register(new wocai.cards.ChalkTip());
         YeLinRewards.register(new wocai.cards.LeftAndRight());
-        YeLinRewards.register(new wocai.cards.FanTheFlames());
+        YeLinRewards.register(new wocai.cards.SafeExtraction());
         YeLinRewards.register(new wocai.cards.KillingIntent());
         YeLinRewards.register(new wocai.cards.LegSweep());
         YeLinRewards.register(new wocai.cards.HumanShield());
@@ -396,16 +398,26 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.QuietPrayer());
         BaseMod.addCard(new wocai.cards.LawOfAttraction());
         BaseMod.addCard(new wocai.cards.WishGranted());
+        BaseMod.addCard(new wocai.cards.ResidentProgram());
     }
 
     @Override
     public void receiveEditRelics() {
         // 告诉游戏把这个遗物加进池子里（设为 SHARED 通用池，防止因为职业颜色问题报错）
+        BaseMod.addRelic(new wocai.relics.BlueBalloon(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.PurpleHippo(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.XiaoyinWatch(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.ArcadeToken(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.CenturionKnife(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.HeartStone(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.PrototypeScarf(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.OldPhotographs(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.PlasticRing(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.Successor(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.LittleRabbit(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.VirtualMonitor(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.BlackGoldCard(), basemod.helpers.RelicType.SHARED);
+        BaseMod.addRelic(new wocai.relics.AmyPanties(), basemod.helpers.RelicType.SHARED);
         BaseMod.addRelic(new wocai.relics.BorrowedImage(), basemod.helpers.RelicType.SHARED);
         basemod.BaseMod.addRelic(new wocai.relics.YeLin_Relic(), basemod.helpers.RelicType.SHARED);
     }

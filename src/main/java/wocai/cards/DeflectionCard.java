@@ -11,7 +11,7 @@ abstract class DeflectionCard extends DuelCard {
     }
 
     protected void deflect(AbstractPlayer player, boolean starter) {
-        if (!BerserkerModePower.active(player)) {
+        if (!BerserkerModePower.uncontrolled(player)) {
             addToBot(new HuaJinBlock(player, block, starter));
         } else {
             addToBot(new GainBlockAction(player, player, block));

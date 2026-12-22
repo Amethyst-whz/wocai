@@ -115,6 +115,7 @@ public class CalmAmyPower extends AbstractPower {
                     break;
                 case COMMISSION:
                 case YELIN: addToBot(new GainBlockAction(player, player, n)); break;
+                case EXTRACT: addToBot(wocai.cards.SafeExtraction.reward(n)); break;
                 case MIX: addToBot(new GainEnergyAction(n)); break;
                 case TEAM:
                     addToBot(new ApplyPowerAction(player, player, new DrawCardNextTurnPower(player, n), n));
@@ -148,6 +149,7 @@ public class CalmAmyPower extends AbstractPower {
             case YELIN:  return String.format(t[3], o.reward);
             case MIX:    return t[4 + o.progress()];
             case TEAM:   return String.format(t[7], o.progress());
+            case EXTRACT: return String.format(t[10], o.progress(), o.reward);
             default: throw new AssertionError(o.kind);
         }
     }

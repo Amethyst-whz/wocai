@@ -30,6 +30,7 @@ article h2{margin-top:0}ol{margin:0;padding-left:22px}li+li{margin-top:6px}
 <main>
 <header><img src="../src/main/resources/wocai/images/relics/blackGold.png" alt="运通黑卡"><div><small>我才 · 叶麟　/　SLAY THE SPIRE Ⅰ</small><h1>实机测试指令</h1></div></header>
 <p>用叶麟开测试局。按 <kbd>&#96;</kbd> 打开 BaseMod 控制台，按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴一条命令，按 <kbd>Enter</kbd> 执行。切换房间或幕会中断当前流程。</p>
+<p id="installInfo"><!--build-state-->2026-12-22 核对游戏包 2E6774BE4ECC　·　本批新增内容已安装　·　卡牌指令按源码列出。<!--end-build-state--></p>
 <h2>卡牌</h2>
 <p>战斗中选「手牌」可以立即试用。选「牌组」会把牌加入本局永久牌组。升级版命令末尾的两个 1 分别表示一张、升级一次。</p>
 <div class="controls">
@@ -51,10 +52,13 @@ article h2{margin-top:0}ol{margin:0;padding-left:22px}li+li{margin-top:6px}
 <li>正常领战斗奖励，选择或跳过首领遗物，再领附带奖励。「小屋子」的 50 金要实际领取才计入。<strong>离开首领宝箱房时</strong>才结算。不要直接跳第三幕。</li>
 <li>余额为 0 或正数可以继续。仍欠钱会触发「五百万美元」并结束本局。想测试还清路线，可在离场前用 <code>gold add 50</code> 补款，数量可改。灵体外质会阻止获得金币。</li>
 </ol></article>
+<h2>药水</h2><p>0 代表第一个药水栏，会覆盖原有药水。用测试存档，黑天使会永久删牌或导致死亡。</p><section id="potions"></section>
+<article><h2>金卡快测</h2><p>飞天之舞　「农夫三拳」三段与「并肩作战」一次追击均打穿格挡时，基础伤害应为 17（24）。打出后进入消耗堆。另一张飞天之舞仍累计次数，下回合归零后回到 9（12）。</p><p>逃出生天　打出后再打两张技能牌。普通战斗可选格挡或撤离，首领战直接获得 10 格挡。撤离会失去战斗奖励并触发黑天使结算。</p></article>
 <h2>辅助指令</h2>
 <section id="extra"></section>
 <script>
 const groups = [
+ ['新增金卡 · 小芹与艾米', [['飞天之舞','wocai:FlyingDance'],['逃出生天','wocai:SafeExtraction']]],
 ["伙伴改版 · 七张新牌",[["粉笔头","wocai:ChalkTip"],["警用过肩摔","wocai:PoliceThrow"],["激光定位","wocai:LaserSight"],["哥哥真好骗","wocai:EasyToFool"],["你左我右","wocai:LeftAndRight"],["破门而入","wocai:BreakIn"],["指挥官艾米","wocai:CommanderAmy"]]],
 ["熊瑶月 · 维尼",[["一币到底","wocai:OneCredit"],["消消气","wocai:CalmDownAmy"],["人肉大风车","wocai:WindmillKick"],["一个眼色","wocai:KnowingLook"]]],
 ["宫彩彩 · 常规奖励",[["我能吃掉这个子吗？","wocai:MayICapture"],["杀人小夜曲","wocai:KillerSerenade"],["虔诚祈祷","wocai:QuietPrayer"]]],
@@ -62,14 +66,15 @@ const groups = [
 ["阴阳散手 · 部分抵挡与连携",[["陪练","wocai:Sparring"],["截击","wocai:Intercept"],["以柔克刚","wocai:YieldToForce"],["绵绵不绝","wocai:EndlessFlow"],["并肩作战","wocai:SideBySide"]]],
 ["狂战士 · 受击与连击",[["扫堂腿","wocai:LegSweep"],["人肉盾牌","wocai:HumanShield"],["断片","wocai:Blackout"],["残血反杀","wocai:LastStand"],["凑个整","wocai:RoundTen"],["怒意释放","wocai:RageRelease"]]],
 ["阴阳散手 · 新增四张",[["铁板桥","wocai:IronBridge"],["连退五步","wocai:FiveStepRetreat"],["肋下追踢","wocai:RibKick"],["浸透劲","wocai:PenetratingPalm"]]],
-["狂战士与阴阳散手",[["火上浇油","wocai:FanTheFlames"],["纯粹的杀意","wocai:KillingIntent"],["卸力","wocai:YieldForce"],["拆招","wocai:CounterMove"],["后发先至","wocai:DelayedCounter"],["农夫三拳","wocai:FarmersFists"],["饱含愤怒之拳","wocai:FistOfFury"]]],
+["狂战士与阴阳散手",[["纯粹的杀意","wocai:KillingIntent"],["卸力","wocai:YieldForce"],["拆招","wocai:CounterMove"],["后发先至","wocai:DelayedCounter"],["农夫三拳","wocai:FarmersFists"],["饱含愤怒之拳","wocai:FistOfFury"]]],
 ["叶麟 · 街头格斗",[["铁血孤狼","wocai:LoneWolf"],["除草机之刑","wocai:Lawnmower"],["断骨飞踢","wocai:BoneBreakingKick"],["膝撞","wocai:KneeStrike"],]],
-["叶麟 · 狂战士",[["卖个破绽","wocai:OpeningGambit"],["硬碰硬","wocai:HeadOn"],["血海尸山","wocai:SeaOfBlood"],["无痛无惧","wocai:NumbPain"],["挡我者死","wocai:Unstoppable"]]],
+["叶麟 · 狂战士",[["卖个破绽","wocai:OpeningGambit"],["血海尸山","wocai:SeaOfBlood"],["无痛无惧","wocai:NumbPain"],["挡我者死","wocai:Unstoppable"]]],
 ["叶麟 · 阴阳散手",[["顺水推舟","wocai:RedirectForce"],["借力打力","wocai:BorrowForce"],["殃及池鱼","wocai:CollateralDamage"],["融入本能","wocai:Instinct"]]],
 ["任小芹",[["分筋错骨手","wocai:JointLock"],["手刀","wocai:QuickChop"],["祸水东引","wocai:Diversion"],["瞬间三杀","wocai:DiaryHero"],["前后夹击","wocai:PincerAttack"]]],
  ['初始牌', [['打击','wocai:Strike_YeLin'],['防御','wocai:DefendYeLin'],['化劲','wocai:HuaJin'],['先发制人','wocai:OpeningStrike']]],
- ['遗物生成', [['狂战士模式','wocai:BerserkerMode']]],
+ ['遗物生成', [['狂战士模式','wocai:BerserkerMode'],['清醒狂战士','wocai:ClearBerserker']]],
  ['舒莎', [['准星偏了一度','wocai:OffCenter'],['两本相册','wocai:TwoAlbums'],['接住！','wocai:CatchThis'],['有备无患','wocai:StockUp'],['鹰眼','wocai:EagleEye'],['没让你当打手！','wocai:ComeToYourSenses'],['暂停体委职务','wocai:MedicalLeave'],['飞石脱手','wocai:FlyingStone'],['袖中飞镖','wocai:SleeveDarts'],['抱枕？！','wocai:HugPillow'],['无名的子弹','wocai:NamelessBullet'],['警用左轮（事件牌）','wocai:PoliceRevolver'],['土豆炖牛肉（事件牌）','wocai:BeefStew']]],
+ ['小茵', [['驻留程序（商店牌）','wocai:ResidentProgram']]],
  ['庄妮', [['吐血给你们看','wocai:BloodBluff'],['西瓜别跑','wocai:RunawayMelon'],['后门','wocai:Backdoor'],['爱情魔药','wocai:LovePotion']]],
  ['艾米与彭透斯', [['艾米的委托','wocai:AmyCommission'],['彭透斯，动手！','wocai:PentosStrike'],['这是小费！','wocai:JustATip'],["你不准死","wocai:DontYouDie"],["所有人火力全开！","wocai:AllOutFire"],["唯一的保镖","wocai:OnlyBodyguard"]]],
  ['苏巧', [['一杯不落','wocai:CatchEveryCup']]]
@@ -99,6 +104,14 @@ function render(){
  }
 }
 get('target').onchange=get('upgrade').onchange=render;render();
+row('potions','灰天使','potion 0 wocai:GrayAngel','失去4生命，获得4力量。');
+row('potions','黑天使','potion 0 wocai:BlackAngel','永久牌组先加入并肩作战、鹰眼、你不准死。战斗手牌不算。');
+row('relics','街机游戏币','relic add wocai:ArcadeToken','控制台生成时本金为 0。每胜一场存 15，下家店兑现。验证折后本金需实际购买。');
+row('relics','千夫长瑞士军刀','relic add wocai:CenturionKnife','每场战斗首次打出攻击牌后，获得 1 点能量。');
+row('relics','小心形石','relic add wocai:HeartStone','拾起时，随机获得 2 张已升级的小芹牌。');
+row('relics','试作体一号','relic add wocai:PrototypeScarf','每场战斗首次在没有格挡且有敌人意图攻击时结束回合，获得 12 点化劲。');
+row('relics','两张旧照片','relic add wocai:OldPhotographs','拾起时，随机获得 2 张已升级的舒莎牌。');
+row('relics','艾米的胖次','relic add wocai:AmyPanties','替换借相之法。下场战斗应只收到一张清醒狂战士。');
 row('relics','借相之法','relic add wocai:BorrowedImage','叶麟开局自带，无需重复拿');
 row('relics','擎天柱大哥','relic add wocai:YeLin_Relic','每场2点金属化。测试路线互斥请走拿回玩具事件');
 row('relics','运通黑卡','relic add wocai:BlackGoldCard','建议第一幕或第二幕使用');
@@ -114,6 +127,10 @@ row('events','兔子最重要','event wocai:RabbitBridge','第一幕，付50金�
 row('events','倒下的树','event wocai:FallenTree','第一幕，扣3最大生命拿牌或失去5生命');
 row('events','地摊上的戒指','event wocai:StreetRing','第二幕，2金币');
 row('events','传功','event wocai:Transmission','第二幕');
+row('events','真正的名字','event wocai:TrueName','第二幕。叶麟回复 10 点生命，野驴获得手表。');
+row('relics','小茵的智能手表','relic add wocai:XiaoyinWatch','检查抽牌堆顺序和符文圆顶。下一家商店应有驻留程序。');
+row('relics','五块钱的蓝气球','relic add wocai:BlueBalloon','进店实购验证 5 金币。三幕依次检查图标和风味。');
+row('relics','紫色的河马','relic add wocai:PurpleHippo','同时持有手表，用 deck add 将后门、驻留程序加入永久牌组。在自己回合右键点击河马。');
 row('events','走入暴雪','event wocai:Blizzard','第二幕');
 row('events','爱情魔药','event wocai:LoveDrug','第三幕，卡牌指令为 deck add wocai:LovePotion');
 row('events','断义酒',null,'专用结算事件，没有独立 event 命令');

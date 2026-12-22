@@ -46,6 +46,21 @@ public final class AmyOrderChecks {
         book.finish();
         check(book.pending().isEmpty() && !book.completed(), "expire after turn");
 
+        book.issue(EXTRACT, 10);
+        check(book.play(true, false, false, "AMY").isEmpty(), "attack does not advance rescue");
+        check(book.play(false, true, false, "SHU_SHA").isEmpty(), "first rescue skill");
+        check(book.pending().get(0).progress() == 1, "one skill left");
+        check(book.play(false, false, false, null).isEmpty(), "intervening power");
+        done = book.play(false, true, true, "YE_LIN");
+        check(done.size() == 1 && done.get(0).kind == EXTRACT && done.get(0).reward == 10,
+                "second skill offers one rescue choice");
+        check(book.play(false, true, false, "AMY").isEmpty(), "no repeat");
+        book.issue(EXTRACT, 10);
+        check(book.assist(book.pending().get(0)).get(0).kind == EXTRACT, "Winnie can finish rescue");
+        book.issue(EXTRACT, 10);
+        book.play(false, true, true, "YE_LIN");
+        book.finish();
+        check(book.play(false, true, true, "YE_LIN").isEmpty() && book.pending().isEmpty(), "no carry");
         AmyOrders.Tips tips = new AmyOrders.Tips();
         check(tips.complete(TEAM) == 0 && tips.complete(TEAM) == 0, "record before playing tips");
         check(tips.activate() == 10 && tips.activate() == 0, "one payout even with duplicate tips");

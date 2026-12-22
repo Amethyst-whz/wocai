@@ -13,6 +13,8 @@ public final class LegacyCaiCaiCards {
     public static AbstractCard Postfix(AbstractCard __result, String key) {
         if (__result != null || key == null) return __result;
         switch (key) {
+            case HeadOn.ID: return new HeadOn();
+            case FanTheFlames.ID: return new FanTheFlames();
             case Uppercut.ID: return new Uppercut();
             case BackTraining.ID: return new BackTraining();
             case BalanceTraining.ID: return new BalanceTraining();

@@ -15,16 +15,23 @@ public class BerserkerMode extends CharacterCard {
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 
     public BerserkerMode() {
-        super(ID, TEXT.NAME, "wocai/images/cards/skill/default.png", 1, TEXT.DESCRIPTION,
+        this(ID, TEXT, 1);
+    }
+
+    protected BerserkerMode(String id, CardStrings text, int cost) {
+        super(id, text.NAME, "wocai/images/cards/skill/default.png", cost, text.DESCRIPTION,
                 CardType.SKILL, CardColor.RED, CardRarity.SPECIAL, CardTarget.SELF, YeLinEnums.YE_LIN);
         selfRetain = true;
         exhaust = true;
     }
 
+    protected boolean requiresFirst() { return true; }
+    protected BerserkerRules.Mode mode() { return BerserkerRules.Mode.ORDINARY; }
+
     @Override public boolean canUse(AbstractPlayer player, AbstractMonster target) {
         int played = AbstractDungeon.actionManager == null ? 0 : AbstractDungeon.actionManager.cardsPlayedThisTurn.size();
         boolean active = BerserkerModePower.active(player);
-        if (!BerserkerRules.canStart(active, played)) {
+        if (!BerserkerRules.canStart(active, requiresFirst() ? played : 0)) {
             cantUseMessage = TEXT.EXTENDED_DESCRIPTION[active ? 1 : 0];
             return false;
         }
@@ -33,8 +40,8 @@ public class BerserkerMode extends CharacterCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         // Also guard forced plays that bypass canUse.
-        if (AbstractDungeon.actionManager.cardsPlayedThisTurn.size() <= 1 && !BerserkerModePower.active(player))
-            addToBot(new ApplyPowerAction(player, player, new BerserkerModePower(player)));
+        if ((!requiresFirst() || AbstractDungeon.actionManager.cardsPlayedThisTurn.size() <= 1) && !BerserkerModePower.active(player))
+            addToBot(new ApplyPowerAction(player, player, new BerserkerModePower(player, mode())));
     }
 
     @Override public void upgrade() {

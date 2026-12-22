@@ -81,11 +81,11 @@ public class HuaJinBlock extends GainBlockAction {
     }
 
     public static void armRetreat(AbstractPlayer player) {
-        if (!BerserkerModePower.active(player))
+        if (!BerserkerModePower.uncontrolled(player))
             ensureHistory(player).armRetreat();
     }
 
-    // Entering Berserker mode revokes the mark, not block or an already earned draw.
+    // Entering ordinary Berserker mode revokes the mark, not block or an already earned draw.
     public static void stopDeflecting(AbstractCreature creature) {
         HuaJinCounter counter = history(creature);
         if (counter == null) return;
@@ -104,14 +104,14 @@ public class HuaJinBlock extends GainBlockAction {
     }
 
     @Override public void update() {
-        if (!started && amount > 0 && !BerserkerModePower.active(target)) {
+        if (!started && amount > 0 && !BerserkerModePower.uncontrolled(target)) {
             amount += SparringPower.bonus(target);
         }
         started = true;
         int before = target.currentBlock;
         super.update();
         int gained = target.currentBlock - before;
-        if (gained <= 0 || BerserkerModePower.active(target)) return;
+        if (gained <= 0 || BerserkerModePower.uncontrolled(target)) return;
 
         HuaJinCounter counter = ensureHistory(target);
         SparringPower.afterGain(target);
