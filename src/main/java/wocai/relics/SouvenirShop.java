@@ -19,18 +19,20 @@ public final class SouvenirShop {
         return !owned && (firstShop < 0 || firstShop == floor);
     }
 
-    // Append after price jitter and ascension. Standard purchases still handle credit, metrics and refunds.
+    // Vanilla picks the SHOP relic. Correct its price after jitter, ascension and discounts.
+    private static void fixBalloonPrice(ArrayList<StoreRelic> relics) {
+        for (StoreRelic item : relics)
+            if (item.relic instanceof BlueBalloon) item.price = BALLOON_PRICE;
+    }
+
     @SpirePatch(clz = ShopScreen.class, method = "init")
     public static class Stock {
-        public static void Postfix(ShopScreen shop, ArrayList<StoreRelic> ___relics) {
+        // SpirePatch binds all original arguments by position before injecting ___relics.
+        public static void Postfix(ShopScreen shop, ArrayList<AbstractCard> coloredCards,
+                                   ArrayList<AbstractCard> colorlessCards, ArrayList<StoreRelic> ___relics) {
             AbstractPlayer p = AbstractDungeon.player;
             if (p == null || p.chosenClass != YeLinEnums.YELIN) return;
-            if (!p.hasRelic(BlueBalloon.ID) && ___relics.stream().noneMatch(r -> r.relic instanceof BlueBalloon)) {
-                // StoreRelic uses slot only for x. Skip the purge card at x=1554.
-                StoreRelic balloon = new StoreRelic(new BlueBalloon(), 5, shop);
-                balloon.price = BALLOON_PRICE;
-                ___relics.add(balloon);
-            }
+            fixBalloonPrice(___relics);
             if (!p.hasRelic(XiaoyinWatch.ID)) return;
             XiaoyinWatch watch = (XiaoyinWatch) p.getRelic(XiaoyinWatch.ID);
             if (watch.counter < 0) watch.setCounter(AbstractDungeon.floorNum);
@@ -61,9 +63,9 @@ public final class SouvenirShop {
 
     @SpirePatch(clz = ShopScreen.class, method = "applyDiscount")
     public static class FixedPrices {
-        public static void Postfix(ShopScreen shop, ArrayList<StoreRelic> ___relics) {
-            for (StoreRelic item : ___relics)
-                if (item.relic instanceof BlueBalloon) item.price = BALLOON_PRICE;
+        public static void Postfix(ShopScreen shop, float multiplier, boolean affectPurge,
+                                   ArrayList<StoreRelic> ___relics) {
+            fixBalloonPrice(___relics);
             for (AbstractCard c : shop.colorlessCards)
                 if (c instanceof ResidentProgram) c.price = PROGRAM_PRICE;
         }

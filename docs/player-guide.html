@@ -14,7 +14,32 @@ button,input,select{font:inherit;color:inherit}button,select,input[type=search]{
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{position:relative;border:1px solid #d9dccc;border-top:3px solid var(--tone);padding:18px 20px;background:#fffef8;border-radius:7px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}.card h3{font-size:20px;margin:0;line-height:1.55}.topline{justify-content:flex-start;gap:12px}.topline b{background:var(--tone);color:#fff;display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border-radius:50%;font-size:18px}.cap{font-size:13px;color:#865311;font-weight:bold;margin-left:auto;white-space:nowrap}.card small{color:var(--tone);font-size:13px;letter-spacing:1px}.card p{white-space:pre-line;line-height:1.7;font-size:15px;flex:1}.card footer{border-top:1px solid #e8e5d9;padding-top:9px;display:flex;gap:8px;justify-content:space-between;align-items:center}.card a{font-size:13px;color:var(--muted)}.card:target{box-shadow:0 0 0 3px #ca8137}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}details{align-self:start;border:1px solid var(--fine);background:#fffcf4;border-radius:7px;padding:13px 18px}details p{padding-top:10px;font-size:15px;color:#405650}summary{font-weight:bold;color:var(--jade)}.end{padding:25px 0 50px;color:var(--muted);font-size:14px}.end a{float:right}
 @media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{right:-12%;width:110%}.hero:before{background:linear-gradient(90deg,#103a38 4%,#103a38e6 30%,#103a3800 90%)}.hero p{max-width:54%}}
 @media(max-width:680px){header .wrap{min-height:55px}.brand{font-size:0}.stamp{font-size:16px;margin:0}nav{font-size:14px;gap:15px}.hero .wrap{padding:38px 0 96px}.hero h1{font-size:53px}.hero a+a{background:#113634db}.hero a{font-size:14px;gap:12px;padding:8px 12px}.hero p{max-width:95%;font-size:15px}.scene{height:75%;width:112%;right:-9%;bottom:-18%}.hero:before{background:linear-gradient(#103a38 34%,#103a3890 63%,#103a3800)}section{padding:30px 0}.grid,.two,.lab{grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{font-size:15px;padding:9px}.filters input{flex-basis:100%}.filters select{flex-basis:28%;font-size:14px;padding:6px}.row{gap:10px}h2{font-size:27px}.card{padding:15px}.end a{float:none;display:block;margin-bottom:8px}}
-.rate{color:#785119;font-size:13px;display:block;margin:0 0 9px}#exampleJin{max-width:100%;min-width:0;padding:5px} #demo label:has(#exampleJin){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}</style></head>
+.rate{color:#785119;font-size:13px;display:block;margin:0 0 9px}#exampleJin{max-width:100%;min-width:0;padding:5px} #demo label:has(#exampleJin){display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}</style><style>
+/* Finder start */
+.finder{--ink:#18483f;--rule:#dce6df;display:block;width:100%;margin:12px 0;background:#fff;border:1px solid #cbdad3;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #12382b06;color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+.findTop,.findLine,.findChoices,.findModes{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.findTop{gap:12px;padding:10px 17px;background:#eef5f0}
+.findTop strong{font-size:15px;letter-spacing:.04em}
+.findTip{font-size:13px;color:#506761;margin-left:auto}
+.findLine{flex-wrap:nowrap;align-items:flex-start;border-top:1px solid var(--rule);padding:10px 16px;gap:12px}
+.findName{flex:none;width:76px;font-weight:650;padding:5px 0 0;line-height:1.5}
+.findChoices{gap:5px;min-width:0}
+.finder button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;padding:5px 10px;background:#f3f6f4;border-radius:7px;color:#23483e;cursor:pointer;font:inherit;line-height:1.45;white-space:nowrap}
+.findModes{gap:0;background:white;border-radius:8px;padding:2px}
+.findModes button{background:transparent;padding:3px 16px}
+.finder button:hover{border-color:#719c8d}
+.finder button:focus-visible{outline:2px solid #aa6420;outline-offset:1px}
+.finder button[aria-pressed=true]{background:var(--ink);color:white}
+.findCount{font-size:12px;opacity:.76;font-variant-numeric:tabular-nums}
+.findName button{display:block;font-size:12px;margin-top:6px;padding:2px 5px;background:#fff1db;color:#8b521e}
+.findName button[aria-pressed=true]{background:#8b521e}
+@media(max-width:650px){
+.findTop,.findLine{padding:10px;gap:8px}.findTip{margin:0;width:100%;font-size:12px}
+.findName{width:54px;font-size:13px}.findName button{padding:2px;font-size:11px}
+.findChoices{gap:4px}.findChoices button{gap:4px;padding:5px 7px;font-size:13px}
+}
+/* Finder end */
+.two details[hidden]{display:none} .finder button{min-height:0} .two summary small{margin:3px 0 0;font-size:12px;color:#4d6e64;letter-spacing:0}</style></head>
 <body>
 <header><div class="wrap"><a href="#home" class="brand" aria-label="我才首页"><span class="stamp">我才</span>旅人手册</a>
 <nav><a href="#rules">机制</a><a href="#cards">卡牌</a><a href="#story">奇遇</a><a href="#keepsakes">遗物</a><a href="#angels">药水</a><a href="#faq">细则</a></nav></div></header>
@@ -48,14 +73,12 @@ button,input,select{font:inherit;color:inherit}button,select,input[type=search]{
 <div class="lab"><div class="guide" id="explain"></div><div class="calc" id="demo"></div></div>
 </section>
 <section id="cards"><div class="row"><div><small>02　 /　牌库</small><h2>叶麟的卡牌</h2></div><p id="pool"></p></div>
-<div class="chips" id="roles"></div><div class="filters">
+<div id="roles"></div><div class="filters">
 <input id="q" type="search" placeholder="搜牌名、招式或效果" aria-label="搜索卡牌">
-<select id="skill" aria-label="卡牌机制"></select>
 <select id="type" aria-label="卡牌类型"><option value="">所有类型</option><option>攻击</option><option>技能</option><option>能力</option></select>
-<select id="rarity" aria-label="稀有度"></select>
 <select id="cost" aria-label="能量费用"></select><button id="reset">清除筛选</button></div>
 <div class="counter"><strong id="count" aria-live="polite"></strong><label><input type="checkbox" id="plus"> 查看升级后</label></div>
-<div id="list" class="grid"></div></section><section id="story"><div class="row"><div><small>03　 /　奇遇</small><h2>问号房里的故事</h2></div><p>展开查看选择结果，包含剧情提示。</p></div>
+<div id="list" class="grid"></div></section><section id="story"><div class="row"><div><small>03　 /　奇遇</small><h2>剧情事件与结算</h2></div><p>事件按奖励分类。展开可查看选择结果，含剧情提示。</p></div>
 <div class="two">
 <details><summary>第一幕　活动基金</summary><p>接过艾米的运通黑卡，可以透支消费。之后获得的金币会先抵债。也可以婉拒。</p></details>
 <details><summary>第一幕　班长留的那一碗</summary><p>洗手吃饭，获得无色牌「土豆炖牛肉」。也可以直接离开。</p></details>
@@ -70,9 +93,18 @@ button,input,select{font:inherit;color:inherit}button,select,input[type=search]{
 <details><summary>第三幕　爱情魔药</summary><p>获得无色技能「爱情魔药」。仅对攻击意图尝试改招，人工制品可抵消。最多重选 8 次，仍为攻击则恢复原意图。</p></details>
 <details><summary>第二幕末　断义酒</summary><p>持有运通黑卡时，在首领遗物选择结束后结账。必须还清全部欠款才能继续上塔。欠债会直接结束这一局。</p></details>
 </div></section>
-<section id="keepsakes"><div class="row"><div><small>叶麟专属</small><h2>常规与商店遗物</h2></div><p>两件信物只从对应伙伴的常规牌中抽取，可能获得金卡。</p></div>
+<section id="keepsakes"><div class="row"><div><small>叶麟专属</small><h2>遗物图鉴</h2></div><p>两件信物只从对应伙伴的常规牌中抽取，可能获得金卡。</p></div>
 <div class="two">
-<details open><summary>五块钱的蓝气球 · 商店</summary><p>售价始终为 5 金币。它会随幕数逐渐漏气。留着吧。</p></details>
+<details><summary>借相之法 · 初始</summary><p>每场战斗开始时，获得 1 张「狂战士模式」。</p></details>
+<details><summary>艾米的胖次 · 首领</summary><p>替换借相之法。每场战斗改为获得「清醒狂战士」，攻击伤害提高 50%，保留化劲与发劲。</p></details>
+<details><summary>运通黑卡 · 事件</summary><p>第一幕「活动基金」。可透支购物，收入优先还债。第二幕末仍有欠款会导致本局失败。</p></details>
+<details><summary>擎天柱大哥 · 事件</summary><p>第一幕取回玩具，每场战斗开始获得 2 层金属化。本局后续小芹专属事件不再出现。</p></details>
+<details><summary>那只小兔子 · 事件</summary><p>第一幕「兔子最重要」。每场战斗开始获得 1 层人工制品。</p></details>
+<details><summary>塑料戒指 · 事件</summary><p>第二幕「地摊上的戒指」。每场战斗的首张小芹牌和首张叶麟牌各 0 费。</p></details>
+<details><summary>虚拟班长 · 事件</summary><p>第二幕「走入暴雪」。有敌人攻击时预见并抽牌，第三幕可改选鱼雷或核弹支援。</p></details>
+<details><summary>第三十二代传人 · 事件</summary><p>第二幕「传功」。回合结束时保留本场战斗剩余的发劲。</p></details>
+<details><summary>小茵的智能手表 · 事件</summary><p>第二幕「真正的名字」。可查看抽牌顺序和敌人意图，下一家商店额外出售「驻留程序」。</p></details>
+<details open><summary>五块钱的蓝气球 · 商店</summary><p>随机出现在商店的遗物栏，售价始终为 5 金币。它会随幕数逐渐漏气。留着吧。</p></details>
 <details><summary>紫色的河马 · 稀有（展开查看彩蛋）</summary><p>获得河马和小茵的智能手表，让「后门」和「驻留程序」同时留在永久牌组。轮到你操作时，右键点击河马即可击败本场敌人。仍需结算黑天使的代价。</p></details>
 <details open><summary>街机游戏币 · 商店专属</summary><p>每赢得一场战斗，存入 15 金币。进入下一家商店时，收回买价和存款，随后失效。</p><p>角标为下次可领取的总额，含折后实付价。撤离不计，未赢也返还买价。运通黑卡优先还款，灵体外质会阻止获得金币。 例如花 150 金币买入，胜利 5 场后可领 225 金币。</p></details>
 <details open><summary>千夫长瑞士军刀 · 普通</summary><p>每场战斗首次打出攻击牌后，获得 1 点能量。</p></details>
@@ -109,7 +141,7 @@ const groups=[
  ['伙伴','独自上塔，或是结伴同行','伙伴按主牌组中出现的不同女角色计数。一张小芹和三张小芹都只算一人。','稀有能力「铁血孤狼」消耗 3 点能量，升级后 2 点。每缺一名伙伴给 1 点力量，每有一名给 1 点敏捷。','partner','铁血孤狼']
 ];
 // Shared card filters and previews (copied into player-guide.html by build-player-guide.cjs).
-const skillGroups=['阴阳散手','化劲相关','直接给化劲','化劲联动','发劲攻击','狂战士','命令','瞄准','预见','抽牌','弃牌'];
+const skillGroups=['阴阳散手','化劲相关','直接给化劲','化劲联动','发劲相关','发劲攻击','狂战士','命令','瞄准','预见','抽牌','弃牌','回能','回复','保留','消耗','格挡','失去生命','力量','金币'];
 function cardGroups(c){
  const text=c.desc.join(''), shield=text.includes('化劲'), direct=shield && !c.cap && c.type!=='能力' && /获得\s*\d+\s*点\s*化劲/.test(text);
  return skillGroups.filter(k=>{
@@ -118,6 +150,10 @@ function cardGroups(c){
    case '化劲相关':return shield;
    case '直接给化劲':return direct;
    case '化劲联动':return shield&&!direct;
+   case '发劲相关':return text.includes('发劲')||!!c.cap;
+   case '失去生命':return /失去(?:\s*\d+\s*点)?生命/.test(text);
+   case '回能':return /获得\s*\d+\s*点能量/.test(text);
+   case '消耗':return /消耗\s*[。！]|消耗\s*$|消耗\s*\d+\s*张/.test(text);
    case '发劲攻击':return !!c.cap;
    case '抽牌':return /抽\s*(?:\d+|等量|牌|取|[一二三两])/.test(text.replaceAll('抽牌堆',''));
    case '弃牌':return /丢弃|弃掉/.test(text);
@@ -125,10 +161,80 @@ function cardGroups(c){
   }
  });
 }
-function buildSkills(select){
- select.add(new Option('所有机制',''));
- for(const v of skillGroups)select.add(new Option(v,v));
+// Each facet has independent selections. Empty facets never take part in a union.
+function facetPicker(root,rows,definitions,redraw){
+ const groups=definitions.map(([key,title,values,read,combine])=>{
+   const data=new Map(rows.map(c=>[c,read(c)]));
+   const choices=values.filter(v=>rows.some(c=>data.get(c).includes(v)));
+   return {key,title,data,choices,combine,selected:new Set(),all:false};
+ });
+ let union=false;
+ const node=(parent,tag,cls,text)=>{
+   const n=document.createElement(tag);n.className=cls;n.textContent=text||'';parent.append(n);return n;
+ };
+ const button=(parent,text,action)=>{
+   const b=node(parent,'button','',text);b.type='button';b.onclick=()=>{action();redraw()};return b;
+ };
+ root.classList.add('finder');
+ const head=node(root,'div','findTop');
+ node(head,'strong','','组合筛选');
+ const mode=node(head,'div','findModes');
+ const and=button(mode,'交集',()=>union=false),or=button(mode,'并集',()=>union=true);
+ const tip=node(head,'span','findTip');
+ for(const g of groups){
+   const line=node(root,'div','findLine');line.dataset.facet=g.key;
+   line.setAttribute('role','group');line.setAttribute('aria-label',g.title);
+   const name=node(line,'div','findName',g.title);
+   if(g.combine)g.toggle=button(name,'',()=>g.all=!g.all);
+   const chips=node(line,'div','findChoices');
+   g.any=button(chips,'全部',()=>g.selected.clear());
+   g.buttons=g.choices.map(v=>{
+     const b=button(chips,v,()=>g.selected.has(v)?g.selected.delete(v):g.selected.add(v));
+     b.value=v;
+     return {v,b,n:node(b,'span','findCount')};
+   });
+ }
+ const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
+ function accepts(c,omit){
+   const tests=[];
+   for(const g of groups){
+     if(g===omit||!g.selected.size)continue;
+     const tags=g.data.get(c);
+     tests.push([...g.selected][g.all?'every':'some'](v=>tags.includes(v)));
+   }
+   return !tests.length||(union?tests.some(Boolean):tests.every(Boolean));
+ }
+ function paint(base=rows){
+   pressed(and,!union);pressed(or,union);
+   tip.textContent=union?'任一栏符合即可，搜索条件始终生效':'各栏同时满足，同栏多选默认取并集';
+   for(const g of groups){
+     const other=union?base:base.filter(c=>accepts(c,g));
+     pressed(g.any,!g.selected.size);
+     if(g.toggle){
+       pressed(g.toggle,g.all);
+       g.toggle.textContent=g.all?'全部满足':'任一满足';
+       g.toggle.title='切换同栏多选的交集或并集';
+       g.toggle.setAttribute('aria-label',g.title+'内多选，当前'+g.toggle.textContent);
+     }
+     for(const {v,b,n} of g.buttons){
+       const count=other.filter(c=>g.data.get(c).includes(v)&&(!g.all||[...g.selected].every(t=>g.data.get(c).includes(t)))).length;
+       n.textContent=count;pressed(b,g.selected.has(v));
+       b.title=v+' · '+count+' 项'+(union?'（单独匹配）':'（结合其他栏）');
+     }
+   }
+ }
+ const get=key=>groups.find(g=>g.key===key)?.selected;
+ function reset(){union=false;for(const g of groups){g.selected.clear();g.all=false}}
+ function set(key,value){const s=get(key);s.clear();if(value)s.add(value)}
+ return {matches:c=>accepts(c),paint,reset,get,set,summary:()=>groups.filter(g=>g.selected.size)
+   .map(g=>[...g.selected].join(g.all?' 且 ':' / ')).join(union?' ∪ ':' ∩ ')};
 }
+const cardFacets=[
+ ['whoPick','角色',['叶麟','小芹','舒莎','艾米','彭透斯','熊瑶月','宫彩彩','庄妮','苏巧','小茵'],c=>c.who.split(' · ')],
+ ['skillPick','机制',skillGroups,cardGroups,true],
+ ['tierPick','稀有度',['初始','普通','罕见','稀有','事件','商店','生成'],c=>[c.rarity.includes('生成')?'生成':c.rarity.split(' ')[0]]]
+];
+
 function jinRule(c){
  switch(c.key){
   case 'C33':return '每个目标额外伤害为消耗点数的 60%，四舍五入';
@@ -153,6 +259,28 @@ function jinResult(c,u,balance,loss=0){
  }
  if(c.key==='C32'&&paid>=2)effect='获得 '+Math.floor(paid/2)+' 化劲';
  return {paid,left:balance-paid,hit,effect};
+}
+// Events have no native rarity. Classify them by their rewards.
+function storyRank(c){
+ if(c.key.startsWith('E')){
+   if(c.key==='E03')return '条件结算';
+   if(c.link.startsWith('R'))return '特殊遗物';
+   if(c.link==='card-C88')return '稀有牌';
+   return '事件无色牌';
+ }
+ const rank={R01:'初始',R13:'商店',R14:'普通',R15:'罕见',R17:'罕见',R18:'罕见',R19:'首领',R22:'稀有',R46:'商店'};
+ return rank[c.key]||'特殊';
+}
+const storyWho=c=>c.who.split(' · ').map(s=>s==='任小芹'?'小芹':s);
+const storyAct=c=>c.origin.slice(0,3);
+const relicSource=c=>({特殊:'事件',普通:'常规',罕见:'常规',稀有:'常规'}[storyRank(c)]||storyRank(c));
+function storyFacets(relic){
+ const role=['storyRole','角色',['叶麟','小芹','舒莎','虚拟班长','艾米','熊瑶月','宫彩彩','庄妮','小茵','吴升','方信'],storyWho];
+ return relic?[role,
+  ['storyTier','稀有度',['初始','普通','罕见','稀有','首领','商店','特殊'],c=>[storyRank(c)]],
+  ['storySource','获取',['初始','常规','首领','商店','事件'],c=>[relicSource(c)]]]:
+ [role,['storyAct','幕次',['第一幕','第二幕','第三幕'],c=>[storyAct(c)]],
+  ['storyTier','奖励稀有度',['特殊遗物','稀有牌','事件无色牌','条件结算'],c=>[storyRank(c)]]];
 }
 // End shared card filters
 const range=(key,title,max,start)=>'<label>'+title+'　<b id="'+key+'Num"></b><input type="range" id="'+key+'" min="0" max="'+max+'" value="'+start+'"></label>';
@@ -191,16 +319,44 @@ function demo(i){
 }
 function button(row,name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;$(row).append(b);return b}
 groups.forEach((g,i)=>button('tabs',g[0],()=>demo(i)));demo(0);
-let role='';
-buildSkills($('skill'));
+const storyData=[{"key":"R01","name":"借相之法","who":"叶麟","origin":"初始遗","link":"card-C05"},{"key":"R02","name":"运通黑卡","who":"艾米","origin":"第一幕","link":"E03"},{"key":"R03","name":"擎天柱大哥","who":"任小芹","origin":"第一幕","link":"E04"},{"key":"R05","name":"虚拟班长","who":"虚拟班长","origin":"第二幕","link":"E07"},{"key":"R06","name":"塑料戒指","who":"任小芹","origin":"第二幕","link":"E05"},{"key":"R08","name":"那只小兔子","who":"宫彩彩","origin":"第一幕","link":"E09"},{"key":"R10","name":"第三十二代传人","who":"叶麟","origin":"第二幕","link":"E11"},{"key":"R11","name":"小茵的智能手表","who":"小茵","origin":"事件 ","link":"E43"},{"key":"R13","name":"街机游戏币","who":"熊瑶月","origin":"商店专","link":"find-熊瑶月"},{"key":"R14","name":"千夫长瑞士军刀","who":"叶麟 · 吴升","origin":"普通 ","link":"find-叶麟"},{"key":"R15","name":"小心形石","who":"任小芹","origin":"罕见 ","link":"find-小芹"},{"key":"R17","name":"试作体一号","who":"任小芹","origin":"罕见 ","link":"find-小芹"},{"key":"R18","name":"两张旧照片","who":"舒莎","origin":"罕见 ","link":"find-舒莎"},{"key":"R19","name":"艾米的胖次","who":"艾米 · 叶麟","origin":"首领替","link":"card-C100"},{"key":"R22","name":"紫色的河马","who":"熊瑶月 · 小茵","origin":"稀有 ","link":"R11"},{"key":"E01","name":"活动基金","who":"艾米","origin":"第一幕","link":"R02"},{"key":"E02","name":"班长留的那一碗","who":"舒莎","origin":"第一幕","link":"card-C10"},{"key":"E03","name":"断义酒","who":"艾米","origin":"第二幕","link":"R02"},{"key":"E04","name":"要不要取回擎天柱？","who":"任小芹","origin":"第一幕","link":"R03"},{"key":"E05","name":"地摊上的戒指","who":"任小芹","origin":"第二幕","link":"R06"},{"key":"E07","name":"走入暴雪","who":"虚拟班长","origin":"第二幕","link":"R05"},{"key":"E09","name":"兔子最重要","who":"宫彩彩","origin":"第一幕","link":"R08"},{"key":"E11","name":"传功","who":"叶麟","origin":"第二幕","link":"R10"},{"key":"E12","name":"倒下的树","who":"艾米","origin":"第一幕","link":"card-C88"},{"key":"E13","name":"关键字是六","who":"舒莎","origin":"第二幕","link":"card-C86"},{"key":"E18","name":"爱情魔药","who":"庄妮","origin":"第三幕","link":"card-C99"},{"key":"E43","name":"真正的名字","who":"小茵 · 方信","origin":"第二幕","link":"R11"},{"key":"R46","name":"五块钱的蓝气球","who":"叶麟 · 小芹","origin":"商店 ","link":"find-小芹"}];
+function addStoryFilter(section,relic){
+ const parent=$(section),list=parent.querySelector('.two');
+ const rows=storyData.filter(c=>c.key.startsWith(relic?'R':'E'));
+ const finder=document.createElement('div'),tools=document.createElement('div');
+ tools.className='counter';
+ tools.innerHTML='<strong aria-live="polite"></strong><button>清除筛选</button>';
+ list.before(finder,tools);
+ for(const c of rows){
+   const box=[...list.children].find(d=>d.querySelector('summary').textContent.includes(c.name));
+   if(!box)throw Error('找不到图鉴条目 '+c.key);
+   c.box=box;box.id=c.key;
+   const label=document.createElement('small');
+   label.textContent=c.who+' · '+storyRank(c);
+   label.style.display='block';
+   box.querySelector('summary').append(label);
+ }
+ const facets=facetPicker(finder,rows,storyFacets(relic),render);
+ function render(){
+   facets.paint();
+   for(const c of rows)c.box.hidden=!facets.matches(c);
+   const n=rows.filter(c=>!c.box.hidden).length;
+   tools.firstChild.textContent=(n?'显示 '+n+' / '+rows.length:'没有匹配项')+'　'+facets.summary();
+ }
+ tools.lastChild.onclick=()=>{facets.reset();render()};
+ render();
+}
+addStoryFilter('story',false);
+addStoryFilter('keepsakes',true);
+const cardFinder=facetPicker($('roles'),cards,cardFacets,draw);
 const regular=c=>['普通','罕见','稀有'].includes(c.rarity);
 $('pool').textContent='4 种基础牌，'+cards.filter(regular).length+' 种奖励牌。另有 3 种事件牌、1 种商店牌和 4 种生成牌。';
-function selectRole(r){role=r;[...$('roles').children].forEach(b=>b.setAttribute('aria-pressed',b.value===r));draw()}
-for(const r of ['','叶麟','小芹','舒莎','艾米','熊瑶月','宫彩彩','庄妮','苏巧'])button('roles',r||'全部角色',()=>selectRole(r)).value=r;
-for(const [id,opts] of [['rarity',['所有来源','初始','普通','罕见','稀有','事件','商店','生成']],['cost',['所有费用','0','1','2','3','X']]])opts.forEach((v,i)=>$(id).add(new Option(v+(id==='cost'&&i?' 费':''),i?v:'')));
+for(const v of ['','0','1','2','3','X'])$('cost').add(new Option(v?v+' 费':'所有费用',v));
 function draw(){
  const up=+$('plus').checked,query=$('q').value.trim(),cost=c=>c.cost.split(' → ')[up]||c.cost.split(' → ')[0];
- const rows=cards.filter(c=>(!$('skill').value||cardGroups(c).includes($('skill').value))&&c.who.includes(role)&&c.type.includes($('type').value)&&c.rarity.includes($('rarity').value)&&(!$('cost').value||cost(c)===$('cost').value)&&[c.name,c.who,...c.desc].join('').includes(query));
+ const base=cards.filter(c=>c.type.includes($('type').value)&&(!$('cost').value||cost(c)===$('cost').value)&&[c.key,c.name,c.who,...c.desc].join('').toLowerCase().includes(query.toLowerCase()));
+ cardFinder.paint(base);
+ const rows=base.filter(cardFinder.matches);
  $('count').textContent='找到 '+rows.length+' / '+cards.length+' 种卡牌';
  $('list').innerHTML=rows.map(c=>{
  const color={攻击:'#a1442d',技能:'#19675d',能力:'#635584'}[c.type];
@@ -208,9 +364,9 @@ function draw(){
  return '<article class="card" style="--tone:'+color+'" id="'+c.key+'"><div class="topline"><b>'+cost(c)+'</b><h3>'+c.name+(up?'+':'')+'</h3>'+(c.cap?'<span class="cap">发劲 '+c.cap[up]+'</span>':'')+'</div><p>'+c.desc[up]+'</p>'+(c.cap?'<small class="rate">'+jinRule(c)+'</small>':'')+'<footer><small>'+c.who+' · '+c.type+' · '+c.rarity+'</small>'+(link?'<a href="#'+link+'">'+ref+' ↗</a>':'')+'</footer></article>'
  }).join('')||'<p>没有匹配的卡牌，请调整筛选条件。</p>';
 }
-function reset(){for(const i of ['q','cost','rarity','type','skill'])$(i).value='';$('plus').checked=false;selectRole('')}
-$('reset').onclick=reset;for(const k of ['q','type','rarity','cost','skill','plus'])$(k).oninput=draw;reset();
-function go(){const key=location.hash.slice(1);if(!key)return;if(/^C\d+$/.test(key)&&!$(key))reset();const e=$(key);if(!e)return;if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView()}
+function reset(){for(const i of ['q','cost','type'])$(i).value='';$('plus').checked=false;cardFinder.reset();draw()}
+$('reset').onclick=reset;for(const k of ['q','type','cost','plus'])$(k).oninput=draw;reset();
+function go(){const key=location.hash.slice(1);if(!key)return;if(/^C\d+$/.test(key)&&!$(key))reset();const e=$(key);if(!e)return;if(e.tagName==='DETAILS'){if(e.hidden)e.closest('section').querySelector('.counter button').click();e.open=true;}e.scrollIntoView()}
 window.addEventListener('hashchange',go);go();
 </script>
 </body></html>

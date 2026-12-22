@@ -54,7 +54,7 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 #bookNav a,.bookLink{font-size:14px;text-decoration:none;padding:7px 12px;border-radius:7px;font-weight:600}
 #bookNav a:hover,#atlas a.bookLink:hover{background:#dcebe4}
 #bookNav a[aria-current=page]{background:#16453e;color:#fff}
-#atlas [hidden],#reviewPane[hidden],#atlas[hidden]{display:none}
+#atlas [hidden],#reviewPane [hidden],#reviewPane[hidden],#atlas[hidden]{display:none!important}
 #atlas{--ocean:#26517a;--cinnabar:#934728;--deep:#123c36;overflow-wrap:anywhere}
 #atlas h1,#atlas h2,#atlas h3{line-height:1.36}
 #atlas h2{font-size:23px;margin:0 0 8px}
@@ -162,20 +162,110 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 #buildChanges a,.pendingInstall{color:#85490b;background:#ffebc5;border-radius:5px;padding:2px 7px;text-decoration:none;font-size:13px}
 #buildChanges a:hover{text-decoration:underline}.inGame{color:#206047;background:#e4f2e9;border-radius:5px;padding:2px 7px;font-size:13px}
 </style>
-</head>
+<style>
+/* Finder start */
+.finder{--ink:#18483f;--rule:#dce6df;display:block;width:100%;margin:12px 0;background:#fff;border:1px solid #cbdad3;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #12382b06;color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+.findTop,.findLine,.findChoices,.findModes{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.findTop{gap:12px;padding:10px 17px;background:#eef5f0}
+.findTop strong{font-size:15px;letter-spacing:.04em}
+.findTip{font-size:13px;color:#506761;margin-left:auto}
+.findLine{flex-wrap:nowrap;align-items:flex-start;border-top:1px solid var(--rule);padding:10px 16px;gap:12px}
+.findName{flex:none;width:76px;font-weight:650;padding:5px 0 0;line-height:1.5}
+.findChoices{gap:5px;min-width:0}
+.finder button{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;padding:5px 10px;background:#f3f6f4;border-radius:7px;color:#23483e;cursor:pointer;font:inherit;line-height:1.45;white-space:nowrap}
+.findModes{gap:0;background:white;border-radius:8px;padding:2px}
+.findModes button{background:transparent;padding:3px 16px}
+.finder button:hover{border-color:#719c8d}
+.finder button:focus-visible{outline:2px solid #aa6420;outline-offset:1px}
+.finder button[aria-pressed=true]{background:var(--ink);color:white}
+.findCount{font-size:12px;opacity:.76;font-variant-numeric:tabular-nums}
+.findName button{display:block;font-size:12px;margin-top:6px;padding:2px 5px;background:#fff1db;color:#8b521e}
+.findName button[aria-pressed=true]{background:#8b521e}
+@media(max-width:650px){
+.findTop,.findLine{padding:10px;gap:8px}.findTip{margin:0;width:100%;font-size:12px}
+.findName{width:54px;font-size:13px}.findName button{padding:2px;font-size:11px}
+.findChoices{gap:4px}.findChoices button{gap:4px;padding:5px 7px;font-size:13px}
+}
+/* Finder end */
+#bookNav{gap:12px;margin:0 0 12px;padding-bottom:12px}
+#bookNav details{padding:5px 10px;margin:0;font-size:14px;background:transparent}
+#bookNav details[open]{width:100%}
+#bookNav details div{margin:6px 0}
+#reviewPane header{margin-bottom:10px}
+#reviewPane h1,.bookHead h1{font-size:28px}
+#reviewPane>details,#archiveCards{margin:7px 0}
+#bar{position:static;padding:0 0 6px;border:0;gap:8px}
+#bar #facets{display:flex;flex-wrap:wrap;align-items:center}
+#facets .finder{margin:0}
+#facets select{flex:0 1 auto;padding:5px 10px}
+#bar button:not(.finder button),#catalogTools button,#catalogTools input,#bar input{font-size:14px}
+#catalogTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#catalogTools input{flex:1;min-width:150px}
+#catalogTools .bookLink{margin-left:auto}
+#bar #q{min-width:158px}
+#archiveCards{padding:6px 12px;font-size:14px}
+#archiveCards[open]{width:100%}
+#archiveCards summary{color:#66533c}
+#archiveCards button{margin:6px 6px 0 0}
+#shortcut{padding-top:4px}
+#bookRows .bookBox h2{margin:6px 0}
+#bookRows .bookBox,.reserve .bookBox{min-width:0;overflow-wrap:anywhere}
+#bookRows .bookBox .bookRow,.reserve .bookRow{gap:6px}
+#atlas .reserve{margin:14px 0;background:#f2f0eb;border-color:#ddd9ce}
+#atlas .reserve>summary{display:list-item;font-size:15px;color:#6a563d}
+#atlas .reserve>details{background:transparent;margin:6px 0;border:0;border-top:1px solid #dfd9cc;padding:10px 0}
+#atlas .reserve .bookGrid{margin-top:10px}
+#bookResult{font-weight:600;color:#26594f}
+#bookRows>.bookBox{border-top:3px solid #87afa0}
+#atlas .rankTag{display:inline-block;border-radius:5px;color:#285e52;background:#eaf3ef;letter-spacing:0;padding:2px 7px;font-size:13px}
+[data-tier="稀有"] .meta h2,[data-tier="稀有"] .rankTag{color:#916314!important}
+[data-tier="罕见"] .meta h2,[data-tier="罕见"] .rankTag{color:#316294!important}
+#jumpTop{position:fixed;right:14px;bottom:18px;z-index:4;border-radius:24px;box-shadow:0 3px 14px #28463722;color:#fff;background:#195748;font-size:14px}
+@media(max-width:650px){main{padding-top:12px}#bookNav div{gap:2px}#bookNav a{font-size:13px;padding:5px 7px}#bar #q{width:100%;flex-basis:100%}#facets select{flex:1 1 28%;padding:5px 2px;font-size:13px}#atlas .reserve{padding:9px}#reviewPane header{gap:4px}#jumpTop{font-size:12px;bottom:10px;right:10px}}
+
+</style><style>
+.buildBar{padding:6px 14px;margin:6px 0 12px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;justify-content:space-between}.buildBar strong{font-size:14px}.buildBar small{font-weight:400;letter-spacing:0}#buildChanges:empty{display:none}#atlas .reserve .pickTitle{display:list-item;margin:0;padding:0;border:0}#atlas .reserve .pickTitle small{margin-left:8px}#jinLab{padding:0;border:0;background:none}#jinFold{margin:5px 0}#jinFold[open] summary{margin-bottom:8px}#advancedInfo summary,#jinFold summary{font-size:14px}#advancedInfo{padding:6px 14px}#archiveBook #reserveList details[hidden]{display:none}#pBody>details[hidden]{display:none}
+</style><style>
+#atlas .bookHero p a{color:#fff5d6}
+#atlas .bookHead{margin-bottom:12px}
+#atlas .bookHead p{margin-bottom:6px}
+#archiveBook{scroll-margin-top:16px}
+#atlas .archiveJump{font-size:14px;margin:0 0 8px 10px;padding:3px 10px}
+#bookResult{display:inline-block}
+#atlas .reserve .pickTitle small{display:inline}
+#bookNav details:not([open]) summary{list-style-position:inside}
+@media(max-width:650px){
+#bookNav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px;padding-bottom:6px;margin-bottom:6px}
+#bookNav>div{grid-column:1 / -1;grid-row:2;justify-content:space-between}
+#bookNav details:not([open]){grid-column:2;grid-row:1;font-size:12px}
+#bookNav details[open]{grid-column:1 / -1}
+#bookNav a{padding:4px}
+.buildBar{padding:4px 8px;gap:2px;margin:5px 0 8px}.buildBar small{display:none}
+.buildBar strong{font-size:12px}#buildStamp{margin:0;display:block;line-height:1.4}
+#reviewPane header small,.bookHead>small{display:none}
+#reviewPane h1,.bookHead h1{font-size:21px}#save{font-size:12px;padding:5px}
+#reviewPane header{margin:0 0 6px}
+#bar{gap:5px}#bar button:not(.finder button),#archiveCards{font-size:12px;padding:5px 7px;margin:0}
+#bar input{padding:6px}
+#catalogTools .bookLink{margin:0;padding:4px}
+#catalogTools input{flex-basis:100%}
+#atlas #catalogTools button{padding:5px 8px}
+}
+</style></head>
 <body>
 <main>
 <nav id="bookNav" aria-label="我才图鉴导航">
-  <b>我才 / 叶麟</b><a href="#partner-lab">伙伴改版 · 历史试算</a>
-  <div><a class="manual" href="player-guide.html">玩家手册 ↗</a><a href="#balance">强度与换牌</a><a href="#guide">图鉴总览</a><a href="#cards-list">卡牌校对</a><a href="#yl-hua">叶麟 · 化劲</a><a href="#all-jin">发劲试算</a><a href="#picks">遗物与事件选稿</a><a href="#relics">遗物</a><a href="#events">事件</a><a href="#compare">双女主对照</a><a href="#mods">社区机制</a></div>
+  <b>我才 / 叶麟</b>
+  <div><a href="#guide">总览</a><a href="#cards-list">卡牌</a><a href="#relics">遗物</a><a href="#events">事件</a><a href="#picks">选稿</a><a href="player-guide.html">玩家手册 ↗</a></div>
+  <details id="navArchive"><summary>试算与历史资料</summary><div><a href="#yl-hua">叶麟 · 化劲</a><a href="#all-jin">发劲试算</a><a href="#balance">强度与换牌</a><a href="#partner-lab">伙伴改版 · 历史试算</a><a href="#compare">双女主对照</a><a href="#mods">社区机制</a></div></details>
 </nav>
 <aside class="buildBar" id="buildBar" aria-label="本机安装核对">
 <div><strong id="buildTitle">本机安装核对</strong><span id="buildStamp"></span></div>
 <div id="buildChanges"></div>
-<small>按上次核对时的注册清单显示。已安装不代表已实测，候选和旧稿不计入现行牌池。</small>
+<small>按最近一次核对显示，实机效果待验证。</small>
 </aside>
 <script>
-const installCheck=/*installed*/{"date":"2026-12-22","game":"2E6774BE4ECC","missing":[],"pending":[],"retired":[]}/*end-installed*/;
+const installCheck=/*installed*/{"date":"2026-12-22","game":"F0AA62C00A29","missing":[],"pending":[],"retired":[]}/*end-installed*/;
 function showInstallCheck(){
  const report=installCheck, host=document.getElementById('buildChanges');
  if(!report.game)return;
@@ -193,12 +283,39 @@ showInstallCheck();
 </script>
 <div id="atlas" hidden></div>
 <div id="reviewPane">
-<header><div><small>我才　 /　叶麟　 ·　文案校对</small><h1>卡牌原文与升级对照</h1></div><button id="save">导出修改意见 .md</button></header>
+<header><div><small>我才　 /　卡牌校对</small><h1>卡牌图鉴与升级对照</h1></div><button id="save">导出修改意见 .md</button></header>
+<div id="bar">
+ <input id="q" type="search" placeholder="搜牌名、角色、效果或编号" aria-label="搜索">
+ <button id="resetPicks">清空筛选</button><button id="marked">仅看批注</button><button id="raw">原始文本</button>
+ <details id="archiveCards"><summary>旧稿与备选</summary><button id="live">已实装</button><button id="proposal">舒莎初稿 5</button><button id="draft">草案与旧稿</button></details>
+ <select id="kind" aria-label="筛选旧稿"></select>
+ <div id="facets"><div id="cardFinder"></div>
+  <select id="scopePick" aria-label="来源"></select><select id="typePick" aria-label="类型"></select><select id="costPick" aria-label="费用"></select>
+  <span id="choiceText" aria-live="polite"></span>
+ </div>
+</div>
+<section id="shortcut">
+ <div class="filterLine"><b>常用组合</b><button data-preset="yl-hua">叶麟 · 化劲</button><button data-preset="qin-hua">小芹 · 化劲</button><button data-preset="all-jin">发劲攻击</button><button data-preset="order-cards">命令</button><button data-preset="test-changes">本轮改动</button></div>
+ <div id="jinLab" hidden><details id="jinFold"><summary>化劲与发劲试算</summary>
+  <div class="filterLine"><strong>阴阳散手试算</strong>
+   <label>现有化劲 <input type="number" min="0" max="999" value="12" id="huaInput"></label>
+   <label>敌人单段攻击 <input type="number" min="0" max="999" value="10" id="hitInput"></label>
+   <button id="smallJin">只挡 4 点</button><button id="bigJin">挡下重击</button>
+  </div>
+  <div id="jinMath" aria-live="polite"></div>
+  <p>每挡 1 点攻击积蓄 1 点发劲。完整化解才触发额外奖励。剩余化劲通常在下回合开始时清除，发劲在下回合结束时清除。</p>
+  <p id="jinHelp">下表每张牌单独使用同一笔发劲。按常态、无其他格挡或伤害修正试算，连击分摊总加伤，群攻逐个目标计算。</p></details>
+ </div>
+</section>
+<div id="proposedInfo" hidden><h2>舒莎 · 五张初稿</h2><p>S01、S03 和 S05 后来有新提案。这里保留初稿和原批注，<a href="#compare">查看最新讨论版及试算</a>。</p><p>下方是历史方案。舒莎与小芹现各有 11 张常规奖励牌。土豆炖牛肉单独统计。每张牌可分别批注，或按 S01～S05 在对话中反馈。</p>
+<p><b>出牌示例</b>　「两本相册」找到「准星偏了一度」，本回合就能打 14（17）点。「远近配合」已在场时，也可以暂不出手，保留这张攻击，获得 4（6）点格挡。下回合这张牌变为 0 费，预见条件需重新满足。</p></div>
+<p id="draftHint" hidden>这里汇总有明确牌名或效果的历史提案，括号内是升级值。部分牌已有替代方案，部分仅有机制方向。旧稿与现行规则冲突时以当前实装为准。</p>
+<details id="advancedInfo"><summary>牌池统计、机制说明与通用批注</summary>
 <p>共 87 种已实装牌，含 3 种事件牌、1 种商店牌和 4 种生成牌。下表展开了数值与换行，能量图标写作「1 点能量」。攻击数值取基础值，实战会受狂战士等效果影响。点击「原始文本」可核对游戏标记。</p>
 <section id="overview">
 <div class="tally"><div><b id="regular"></b>　<span id="progress"></span></div><button id="resetView">查看全部已实装牌</button></div>
 <div class="stats" id="stats"></div>
-<p id="reviewHint">上方统计仅含奖励牌。下方可叠加角色、机制、来源、类型、费用和稀有度。角色筛选默认含初始牌，单看可抓的牌请选择「奖励牌」。直接给化劲只看打出即起防的牌，化劲联动包含回补、触发和保留。</p>
+<p id="reviewHint">统计仅含奖励牌。角色筛选默认含初始牌，单看可抓的牌请选择「奖励牌」。直接给化劲只看打出即起防的牌，化劲联动包含回补、触发和保留。</p>
 <div id="paths"></div>
 <details style="padding:14px;background:#edf5f1;border-radius:9px;margin-bottom:16px"><summary>上一批 · 10 张修改、1 张撤下、1 张事件牌，另有 3 条讨论</summary><p>彭透斯改为两张攻击牌，出处见第 1316 章。委托先得钱，完成后得格挡。小费按本战命令类型去重。你不准死、消消气、一个眼色、一杯不落、没让你当打手、围棋牌与保镖已更新。撤下一生的宿敌，增加爱情魔药。<a href="#picks">查看事件与遗物</a></p><p>待选 · 第 407～408 章舒莎掷石，叶麟借力让两敌相撞。远近配合可试 1 费打 6（9），给另一名敌人 5（7）层瞄准，单敌则给原目标。第 1138 章瞬间三杀是小芹救舒哲，保留原归属。艾米仍有攻技各一的你左我右。若缺纯技能命令，可试把哥哥真好骗的条件改为打出 1 张技能牌。</p></details><div id="edition"><span>本次校对</span><button id="orders-new">七张换牌与命令 · 12 张</button><button id="rage-new">狂战士 · 15 张在池</button><a href="berserker-review.html">狂战士改版 · 17 张对照 ↗</a><button id="new-text">艾米与苏巧 · 已加入</button><a href="#balance">强度与换牌提案</a><button id="aim-new">瞄准与左轮 · 5 张</button><a href="#E13">关键字是六 · 事件</a><button id="winnie">维尼四张 · 已加入</button><button id="shusha">舒莎五张 · 已加入</button></div>
 <details><summary>抓牌机会　·　六场普通战试算</summary>
@@ -210,7 +327,7 @@ showInstallCheck();
 <p>①「失去生命」绕过格挡。②「消耗」可能指这张牌自身，也可能指另一张手牌。③ 区分打出前、打出时和打出后，写清每回合的次数限制。④ 长句可以按动作先后拆行。</p>
 <label for="general">通用规范</label><textarea id="general" rows="3" placeholder="例如希望统一的动词、数字空格、断行和标点……"></textarea>
 </details>
-<details><summary>关键词 · 6 条</summary>
+<details><summary>关键词与药水</summary>
 <div class="bookGrid"><div class="bookBox qin"><small>非常见药水　 /　 常规掉落与商店</small><h2>灰天使</h2><p>失去 4 点生命，本场获得 4 点力量。主动失血可以跨过半血线，不触发受击奖励。</p></div><div class="bookBox sha"><small>特殊药水　 /　 第三幕首家商店 · 基价 100 金币</small><h2>黑天使</h2><p>获得 3 点能量，本回合攻击造成双倍伤害，可以化劲和发劲。覆盖当前倍率。</p><p>回合或战斗结束时，永久移除小芹、舒莎、艾米的金色牌各 1 张。缺人则死亡，不移牌。可复活。<a href="player-guide.html#angels">查看金卡名单与结算</a></p></div></div>
 <p><b>清醒狂战士</b>　0 费，保留，消耗。升级前须作为首张牌打出。攻击伤害提高50%，可化劲和发劲。</p>
 <p><b>普通狂战士</b>　攻击伤害提高35%，生命低于一半时改为提高70%。敌方回合因攻击失去生命，下回合获得1点临时力量，每轮至多一次。化劲转为普通格挡，常规发劲失效。持续整场战斗。</p>
@@ -219,29 +336,7 @@ showInstallCheck();
 <p><b>命令</b>　发令后照常出牌。当回合达成条件就领奖，未完成自动失效。多项可同时推进，混沌药水等自动出牌也算。</p>
 <p><b>瞄准</b>　你的回合结束时，造成等同于层数的伤害，随后清空。可被格挡。</p>
 <p><b>伙伴</b>　主牌组中有对应卡牌的女角色，共7名可收集。同一人只算一次。</p><a href="player-guide.html#rules">查看机制详解和试算</a></details>
-<div id="bar"><button id="live" class="active">已实装 85</button><button id="proposal">舒莎初稿 5</button><button id="draft">草案与旧稿 87</button><input id="q" type="search" placeholder="搜牌名、角色、措辞或编号" aria-label="搜索"><select id="kind" aria-label="筛选"></select><button id="raw">原始文本</button><button id="marked">仅看批注</button>
-<div id="facets">
-  <select id="whoPick" aria-label="角色"></select><select id="skillPick" aria-label="机制"></select><select id="scopePick" aria-label="来源"></select>
-  <select id="typePick" aria-label="类型"></select><select id="costPick" aria-label="费用"></select><select id="tierPick" aria-label="稀有度"></select>
-  <button id="resetPicks">清空筛选</button>
-</div>
-</div>
-<section id="shortcut">
- <div class="filterLine"><b>常用组合</b><button data-preset="yl-hua">叶麟 · 化劲</button><button data-preset="qin-hua">小芹 · 化劲</button><button data-preset="all-jin">发劲攻击</button><button data-preset="order-cards">命令</button><button data-preset="test-changes">本轮改动</button><span id="choiceText" aria-live="polite"></span></div>
- <div id="jinLab" hidden>
-  <div class="filterLine"><strong>阴阳散手试算</strong>
-   <label>现有化劲 <input type="number" min="0" max="999" value="12" id="huaInput"></label>
-   <label>敌人单段攻击 <input type="number" min="0" max="999" value="10" id="hitInput"></label>
-   <button id="smallJin">只挡 4 点</button><button id="bigJin">挡下重击</button>
-  </div>
-  <div id="jinMath" aria-live="polite"></div>
-  <p>每挡 1 点攻击积蓄 1 点发劲。完整化解才触发额外奖励。剩余化劲通常在下回合开始时清除，发劲在下回合结束时清除。</p>
-  <p id="jinHelp">下表每张牌单独使用同一笔发劲。按常态、无其他格挡或伤害修正试算，连击分摊总加伤，群攻逐个目标计算。</p>
- </div>
-</section>
-<div id="proposedInfo" hidden><h2>舒莎 · 五张初稿</h2><p>S01、S03 和 S05 后来有新提案。这里保留初稿和原批注，<a href="#compare">查看最新讨论版及试算</a>。</p><p>下方是历史方案。舒莎与小芹现各有 11 张常规奖励牌。土豆炖牛肉单独统计。每张牌可分别批注，或按 S01～S05 在对话中反馈。</p>
-<p><b>出牌示例</b>　「两本相册」找到「准星偏了一度」，本回合就能打 14（17）点。「远近配合」已在场时，也可以暂不出手，保留这张攻击，获得 4（6）点格挡。下回合这张牌变为 0 费，预见条件需重新满足。</p></div>
-<p id="draftHint" hidden>这里汇总有明确牌名或效果的历史提案，括号内是升级值。部分牌已有替代方案，部分仅有机制方向。旧稿与现行规则冲突时以当前实装为准。</p>
+</details>
 <div id="status" role="status"></div>
 <div class="legend" id="legend"></div><div id="cards"></div>
 <p>批注只用于校对，不会改动游戏。浏览器可能限制本地保存，离开前请导出修改意见。也可以直接在聊天里按 C01、C02 等编号告诉我改法。</p>
@@ -2353,7 +2448,7 @@ document.getElementById('progress').textContent=basics.length+' 种基础牌 ＋
 document.getElementById('live').textContent='已实装 '+live.length;
 document.getElementById('draft').textContent='草案与旧稿 '+drafts.length;
 // Shared card filters and previews (copied into player-guide.html by build-player-guide.cjs).
-const skillGroups=['阴阳散手','化劲相关','直接给化劲','化劲联动','发劲攻击','狂战士','命令','瞄准','预见','抽牌','弃牌'];
+const skillGroups=['阴阳散手','化劲相关','直接给化劲','化劲联动','发劲相关','发劲攻击','狂战士','命令','瞄准','预见','抽牌','弃牌','回能','回复','保留','消耗','格挡','失去生命','力量','金币'];
 function cardGroups(c){
  const text=c.desc.join(''), shield=text.includes('化劲'), direct=shield && !c.cap && c.type!=='能力' && /获得\s*\d+\s*点\s*化劲/.test(text);
  return skillGroups.filter(k=>{
@@ -2362,6 +2457,10 @@ function cardGroups(c){
    case '化劲相关':return shield;
    case '直接给化劲':return direct;
    case '化劲联动':return shield&&!direct;
+   case '发劲相关':return text.includes('发劲')||!!c.cap;
+   case '失去生命':return /失去(?:\s*\d+\s*点)?生命/.test(text);
+   case '回能':return /获得\s*\d+\s*点能量/.test(text);
+   case '消耗':return /消耗\s*[。！]|消耗\s*$|消耗\s*\d+\s*张/.test(text);
    case '发劲攻击':return !!c.cap;
    case '抽牌':return /抽\s*(?:\d+|等量|牌|取|[一二三两])/.test(text.replaceAll('抽牌堆',''));
    case '弃牌':return /丢弃|弃掉/.test(text);
@@ -2369,10 +2468,80 @@ function cardGroups(c){
   }
  });
 }
-function buildSkills(select){
- select.add(new Option('所有机制',''));
- for(const v of skillGroups)select.add(new Option(v,v));
+// Each facet has independent selections. Empty facets never take part in a union.
+function facetPicker(root,rows,definitions,redraw){
+ const groups=definitions.map(([key,title,values,read,combine])=>{
+   const data=new Map(rows.map(c=>[c,read(c)]));
+   const choices=values.filter(v=>rows.some(c=>data.get(c).includes(v)));
+   return {key,title,data,choices,combine,selected:new Set(),all:false};
+ });
+ let union=false;
+ const node=(parent,tag,cls,text)=>{
+   const n=document.createElement(tag);n.className=cls;n.textContent=text||'';parent.append(n);return n;
+ };
+ const button=(parent,text,action)=>{
+   const b=node(parent,'button','',text);b.type='button';b.onclick=()=>{action();redraw()};return b;
+ };
+ root.classList.add('finder');
+ const head=node(root,'div','findTop');
+ node(head,'strong','','组合筛选');
+ const mode=node(head,'div','findModes');
+ const and=button(mode,'交集',()=>union=false),or=button(mode,'并集',()=>union=true);
+ const tip=node(head,'span','findTip');
+ for(const g of groups){
+   const line=node(root,'div','findLine');line.dataset.facet=g.key;
+   line.setAttribute('role','group');line.setAttribute('aria-label',g.title);
+   const name=node(line,'div','findName',g.title);
+   if(g.combine)g.toggle=button(name,'',()=>g.all=!g.all);
+   const chips=node(line,'div','findChoices');
+   g.any=button(chips,'全部',()=>g.selected.clear());
+   g.buttons=g.choices.map(v=>{
+     const b=button(chips,v,()=>g.selected.has(v)?g.selected.delete(v):g.selected.add(v));
+     b.value=v;
+     return {v,b,n:node(b,'span','findCount')};
+   });
+ }
+ const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on));
+ function accepts(c,omit){
+   const tests=[];
+   for(const g of groups){
+     if(g===omit||!g.selected.size)continue;
+     const tags=g.data.get(c);
+     tests.push([...g.selected][g.all?'every':'some'](v=>tags.includes(v)));
+   }
+   return !tests.length||(union?tests.some(Boolean):tests.every(Boolean));
+ }
+ function paint(base=rows){
+   pressed(and,!union);pressed(or,union);
+   tip.textContent=union?'任一栏符合即可，搜索条件始终生效':'各栏同时满足，同栏多选默认取并集';
+   for(const g of groups){
+     const other=union?base:base.filter(c=>accepts(c,g));
+     pressed(g.any,!g.selected.size);
+     if(g.toggle){
+       pressed(g.toggle,g.all);
+       g.toggle.textContent=g.all?'全部满足':'任一满足';
+       g.toggle.title='切换同栏多选的交集或并集';
+       g.toggle.setAttribute('aria-label',g.title+'内多选，当前'+g.toggle.textContent);
+     }
+     for(const {v,b,n} of g.buttons){
+       const count=other.filter(c=>g.data.get(c).includes(v)&&(!g.all||[...g.selected].every(t=>g.data.get(c).includes(t)))).length;
+       n.textContent=count;pressed(b,g.selected.has(v));
+       b.title=v+' · '+count+' 项'+(union?'（单独匹配）':'（结合其他栏）');
+     }
+   }
+ }
+ const get=key=>groups.find(g=>g.key===key)?.selected;
+ function reset(){union=false;for(const g of groups){g.selected.clear();g.all=false}}
+ function set(key,value){const s=get(key);s.clear();if(value)s.add(value)}
+ return {matches:c=>accepts(c),paint,reset,get,set,summary:()=>groups.filter(g=>g.selected.size)
+   .map(g=>[...g.selected].join(g.all?' 且 ':' / ')).join(union?' ∪ ':' ∩ ')};
 }
+const cardFacets=[
+ ['whoPick','角色',['叶麟','小芹','舒莎','艾米','彭透斯','熊瑶月','宫彩彩','庄妮','苏巧','小茵'],c=>c.who.split(' · ')],
+ ['skillPick','机制',skillGroups,cardGroups,true],
+ ['tierPick','稀有度',['初始','普通','罕见','稀有','事件','商店','生成'],c=>[c.rarity.includes('生成')?'生成':c.rarity.split(' ')[0]]]
+];
+
 function jinRule(c){
  switch(c.key){
   case 'C33':return '每个目标额外伤害为消耗点数的 60%，四舍五入';
@@ -2398,25 +2567,50 @@ function jinResult(c,u,balance,loss=0){
  if(c.key==='C32'&&paid>=2)effect='获得 '+Math.floor(paid/2)+' 化劲';
  return {paid,left:balance-paid,hit,effect};
 }
+// Events have no native rarity. Classify them by their rewards.
+function storyRank(c){
+ if(c.key.startsWith('E')){
+   if(c.key==='E03')return '条件结算';
+   if(c.link.startsWith('R'))return '特殊遗物';
+   if(c.link==='card-C88')return '稀有牌';
+   return '事件无色牌';
+ }
+ const rank={R01:'初始',R13:'商店',R14:'普通',R15:'罕见',R17:'罕见',R18:'罕见',R19:'首领',R22:'稀有',R46:'商店'};
+ return rank[c.key]||'特殊';
+}
+const storyWho=c=>c.who.split(' · ').map(s=>s==='任小芹'?'小芹':s);
+const storyAct=c=>c.origin.slice(0,3);
+const relicSource=c=>({特殊:'事件',普通:'常规',罕见:'常规',稀有:'常规'}[storyRank(c)]||storyRank(c));
+function storyFacets(relic){
+ const role=['storyRole','角色',['叶麟','小芹','舒莎','虚拟班长','艾米','熊瑶月','宫彩彩','庄妮','小茵','吴升','方信'],storyWho];
+ return relic?[role,
+  ['storyTier','稀有度',['初始','普通','罕见','稀有','首领','商店','特殊'],c=>[storyRank(c)]],
+  ['storySource','获取',['初始','常规','首领','商店','事件'],c=>[relicSource(c)]]]:
+ [role,['storyAct','幕次',['第一幕','第二幕','第三幕'],c=>[storyAct(c)]],
+  ['storyTier','奖励稀有度',['特殊遗物','稀有牌','事件无色牌','条件结算'],c=>[storyRank(c)]]];
+}
 // End shared card filters
-const picks=['whoPick','skillPick','scopePick','typePick','costPick','tierPick'];
+const picks=['scopePick','typePick','costPick'];
 const presets={'yl-hua':['叶麟','化劲相关'],'qin-hua':['小芹','化劲相关'],'all-jin':['','发劲攻击'],'order-cards':['','命令'],'test-changes':['','']};
 const changedNow=live.filter(c=>c.key==='C66'||cardGroups(c).includes('命令'));
 const whoOf=c=>c.who.split(' · ')[0], costOf=c=>c.cost.split(' ')[0]+' 费';
 const options=(id,title,rows)=>{for(const s of ['',...rows])el(id).add(new Option(s||title,s))};
-options('whoPick','全部角色',[...new Set(live.map(whoOf))]);
-buildSkills(el('skillPick'));
+
 options('scopePick','所有来源',['奖励牌','基础牌','特殊来源','事件','商店','生成']);
 options('typePick','所有类型',['攻击','技能','能力']);
 options('costPick','升级前费用',['0 费','1 费','2 费','3 费','X 费']);
-options('tierPick','全部稀有度',['普通','罕见','稀有']);
-const matchesPick=c=>{
- const [who,skill,scope,type,cost,tier]=picks.map(id=>el(id).value);
- return (!who||whoOf(c)===who)&&(!skill||cardGroups(c).includes(skill))&&(!type||type===c.type)&&(!cost||cost===costOf(c))&&(!tier||tier===c.rarity)
+const view=facetPicker(el('cardFinder'),live,cardFacets,draw);
+const matchesExtra=c=>{
+ const [scope,type,cost]=picks.map(id=>el(id).value);
+ return (!type||type===c.type)&&(!cost||cost===costOf(c))
    &&(!scope||(scope==='奖励牌'?rewards.includes(c):scope==='基础牌'?basics.includes(c):scope==='特殊来源'?!rewards.includes(c)&&!basics.includes(c):c.rarity.includes(scope)));
 };
+const picked=(id,key)=>view.get(id)?.has(key)??(el(id).value===key);
+const mathWanted=()=>[...view.get('skillPick')].some(s=>/阴阳散手|化劲|发劲/.test(s));
 function setPick(id,value){
- el(id).value=el(id).value===value?'':value;
+ const next=picked(id,value)?'':value;
+ if(view.get(id))view.set(id,next);
+ else el(id).value=next;
  draw();
 }
 function refreshPicks(){
@@ -2424,18 +2618,17 @@ function refreshPicks(){
  el('facets').hidden=el('shortcut').hidden=!active;
  el('kind').hidden=active;
  if(!active)return;
- for(const b of panel.querySelectorAll('button[data-filter]'))b.setAttribute('aria-pressed',String(el(b.dataset.filter).value===b.dataset.key));
- const [who,skill]=picks.map(id=>el(id).value);
- const topics=picks.map(id=>el(id).value).filter(Boolean);
+ for(const b of panel.querySelectorAll('button[data-filter]'))b.setAttribute('aria-pressed',String(picked(b.dataset.filter,b.dataset.key)));
+ const topics=[view.summary(),...picks.map(id=>el(id).value)].filter(Boolean);
  if(chosen)topics.unshift(chosen.size===changedNow.length&&changedNow.every(c=>chosen.has(c))?'本轮改动':'限定牌组');
  const rows=Array.from(el('cards').querySelectorAll('article'),a=>live.find(c=>c.key===a.id));
  const n=rows.filter(c=>rewards.includes(c)).length;
  el('choiceText').textContent=(topics.join(' × ')||'全部')+' ／ '+rows.length+' 张，奖励 '+n+' 张';
  for(const b of el('shortcut').querySelectorAll('[data-preset]')){
   const [w,s]=presets[b.dataset.preset];
-  b.setAttribute('aria-pressed',String(b.dataset.preset==='test-changes'?chosen&&chosen.has(live.find(c=>c.key==='C66'))&&chosen.size===changedNow.length:!chosen&&who===w&&skill===s));
+  b.setAttribute('aria-pressed',String(b.dataset.preset==='test-changes'?chosen&&chosen.has(live.find(c=>c.key==='C66'))&&chosen.size===changedNow.length:!chosen&&view.summary()===[w,s].filter(Boolean).join(' ∩ ')));
  }
- el('jinLab').hidden=!['阴阳散手','化劲相关','直接给化劲','化劲联动','发劲攻击'].includes(skill);
+ el('jinLab').hidden=!mathWanted();
  el('jinHelp').hidden=!rows.some(c=>c.cap);
  showMath();
 }
@@ -2508,6 +2701,7 @@ document.getElementById('resetView').onclick=()=>{
  onlyComments=false;el('marked').classList.remove('active');navigate('');
 };
 function switchTo(d,proposal=false){
+ view.reset();el('jinFold').open=false;el('archiveCards').open=d||proposal;el('advancedInfo').hidden=d||proposal;
  for(const id of picks)el(id).value='';
  showProposal=proposal;
  el('proposal').classList.toggle('active',proposal);
@@ -2527,13 +2721,19 @@ function draw(){
  const target=el('cards');target.replaceChildren();
  el('legend').replaceChildren();
  for(const title of (showDraft?['提案','旧稿效果','','你的批注']:['牌名与费用','升级前','升级后','你的批注']))tag(el('legend'),'div','',title);
- for(const c of (showDraft?drafts:showProposal?proposed:live)){
-   if(chosen&&!chosen.has(c))continue;
-   if(!showDraft&&!showProposal&&!matchesPick(c))continue;
-   if(onlyComments&&!comments[c.key])continue;
-   if(filter&&![c.who,c.rarity,c.type].some(val=>val&&val.includes(filter)))continue;
-   if(q&&!Object.values(c).join(' ').toLowerCase().includes(q))continue;
-   const row=tag(target,'article',showDraft?'draft':showProposal?'proposal':'');row.id=c.key;
+ const base=(showDraft?drafts:showProposal?proposed:live).filter(c=>{
+   if(chosen&&!chosen.has(c))return false;
+   if(!showDraft&&!showProposal&&!matchesExtra(c))return false;
+   if(onlyComments&&!comments[c.key])return false;
+   if(filter&&![c.who,c.rarity,c.type].some(val=>val&&val.includes(filter)))return false;
+   if(q&&!Object.values(c).join(' ').toLowerCase().includes(q))return false;
+   return true;
+ });
+ const active=!showDraft&&!showProposal;
+ if(active)view.paint(base);
+ for(const c of base){
+   if(active&&!view.matches(c))continue;
+   const row=tag(target,'article',showDraft?'draft':showProposal?'proposal':'');row.id=c.key;row.dataset.tier=c.rarity||'';
    row.classList.toggle('marked',!!comments[c.key]);
    const meta=tag(row,'div','meta');
    tag(meta,'small','',c.key+'　'+c.who);
@@ -2556,7 +2756,7 @@ function draw(){
      const equal=c.desc[0]===c.desc[1];
      const plus=tag(row,'div',equal?'text same':'text plus',equal?'效果不变，仅费用降低。':c.desc[1]);
      plus.dataset.prefix='升级后';
-     if(c.cap&&['阴阳散手','化劲相关','化劲联动','发劲攻击'].includes(el('skillPick').value)){
+     if(c.cap&&mathWanted()){
        [main,plus].forEach((cell,i)=>tag(cell,'div','previewJin','').dataset.up=i);
      }
    }
@@ -2662,7 +2862,7 @@ const bookEntries = [
  ["R43","三班的班服","候选","牛十力 · 庄妮 · 舒莎","纪念品 · 班级合照","数字 3 上的王冠有点歪。打出舒莎牌时，她会把它扶正。翻到背面，风吹起一缕头发。","第 368 章《班服》55378～55398 行，牛十力提议给数字 3 戴王冠。舒莎希望戴正，又不想强迫全班。第 400 章《斯巴达房东》61384 行，庄妮画出新设计。|第 579 章《莫名挨打》88921 行记载班服正反面。第 611 章《未来的约定》93957～93967 行，舒莎的长发被微风吹起，只露出「在一起」。|原著班服定稿的王冠已经戴正。先歪再扶是彩蛋改编。无战斗收益，优先作为班级事件的额外纪念。","find-舒莎"],
  ["R44","我去年买了个表","候选","舒哲 · 叶麟","纪念品 · 网店","进入商店，叶麟会抢在商人之前介绍自家生意。","第 210 章《菊之爱》35340～35350 行。叶麟亮出手腕上的表，向舒哲谎称自家网店卖表，还临时编了个店名。|原著里是叶麟已有的腕表，和小茵的智能手表无关。只冒对话框，价格、货物与金币不变。","find-叶麟"],
  ["R45","导演的扩音喇叭","候选","艾米 · 彭透斯","纪念品 · 翠松山","战斗开始时，远处传来艾米的喊话。遇上首领，她会喊得更大声。","第 602 章《灰机，灰机》92596～92598 行，第 603 章《从天而降》92613～92615、92669 行。彭透斯在直升机舱门抱住艾米，艾米用片场喇叭冲山顶喊话。|建议随艾米剧情赠送。只放一个短气泡，不下达命令，不中断出牌。首领战加大字号，文字为改编。","find-艾米"],
- ["R46","五块钱的蓝气球","已实装","叶麟 · 小芹","商店 · 固定 5 金币","每过一幕就瘪一点。没有战斗效果。","第一幕完整，第二幕缩小，第三幕起瘪掉。风味文字随幕数变化。折扣和进阶涨价都不会改变 5 金币的售价。|第 174 章《气球和棉花糖》30932～30936 行买下气球。第 181 章 31829～31835 行放弃戳破。第 409 章《又看到了气球》62941～62949 行只比拳头大一点。第 1359 章《你不要死》188259 行已经瘪掉。","find-小芹","wocai:BlueBalloon"],
+ ["R46","五块钱的蓝气球","已实装","叶麟 · 小芹","商店 · 随机上架，固定 5 金币","占用原有商店遗物位。每过一幕就瘪一点，没有战斗效果。","第一幕完整，第二幕缩小，第三幕起瘪掉。风味文字随幕数变化。折扣和进阶涨价都不会改变 5 金币的售价。|第 174 章《气球和棉花糖》30932～30936 行买下气球。第 181 章 31829～31835 行放弃戳破。第 409 章《又看到了气球》62941～62949 行只比拳头大一点。第 1359 章《你不要死》188259 行已经瘪掉。","find-小芹","wocai:BlueBalloon"],
  ["E42","妹妹的担心","候选","熊瑶月","第 503～504 章","陪跑获得「传球」，或先去检查回复 12 点生命。","传球草案　1 费技能，获得 6（9）点格挡。若本回合上一张是攻击牌，获得 1 点能量。","find-熊瑶月"]
 ].map(([key,name,state,who,origin,short,more,link,id])=>({key,name,state,who,origin,short,more,link,id,t:[state,origin,short,...more.split('|')].join('\n')}));
 
@@ -2748,24 +2948,27 @@ function previewSouvenir(box,id){
  ctl.onclick=()=>{step=(step+1)%(scene.length-1);show()};show();
 }
 function pickPage(b){
- const n=bookEntries.filter(c=>c.key[0]==='R').length;
+ const active=bookEntries.filter(c=>c.state==='已实装'),n=active.filter(c=>c.key[0]==='R').length;
  b.innerHTML=
- '<div class="bookHero"><div><small>三幕主表　/　已实装 16 件遗物 · 11 个问号事件 · 1 次结算</small><h1>遗物与事件选稿</h1><p><a href="player-guide.html#angels">清醒狂战士、灰天使与黑天使 ↗</a>　牛肉在第一幕，左轮在第二幕。虚拟班长独立于舒莎。括号内为升级值。试算只供挑选，来源事件与遗物可以分别取舍。</p></div><div><div class="bookNumbers"><div><b>'+n+'</b>件遗物</div><div><b>'+(bookEntries.length-n)+'</b>项事件及分支</div></div><p>总数含现有内容、补充备选和早期旧稿</p></div></div>'+
- '<div class="pickTools"><div class="bookRow"><select id="pScope" aria-label="方案范围"><option>三幕主表</option><option>补充备选</option><option>暂缓与旧稿</option><option>全部方案</option></select><select id="pKind" aria-label="内容类型"><option>遗物和事件</option><option>仅遗物</option><option>仅事件</option></select><select id="pWho" aria-label="人物"><option value="">全部人物</option></select><select id="pPhase" aria-label="开发进度"><option value="">全部进度</option><option>已实装</option><option>已注册 · 未投放</option><option>已定待做</option><option>候选</option><option>已舍弃</option><option>暂缓</option><option>转为药水</option><option>旧案需重做</option></select><select id="pState" aria-label="我的决定"><option value="">全部决定</option>'+pickTypes.map(v=>'<option>'+v+'</option>').join('')+'<option>已批注</option></select><input id="pQ" type="search" placeholder="名称、效果、章号、批注…" aria-label="搜索选稿"><button id="pAll">看全部</button></div><div class="bookRow"><strong id="pStat" role="status"></strong><button id="pSave">导出选稿 .md</button></div><small id="pHint"></small></div><div id="pBody"></div>';
+ bookHeader('我才　 /　批量校对','遗物与事件选稿','已实装 '+n+' 件遗物、'+(active.length-n)+' 项事件与结算。未实装方案分组折叠在下方。可分别标记取舍，导出时保留全部批注。')+
+ '<div class="pickTools"><div class="bookRow"><select id="pScope" aria-label="方案范围"><option>三幕主表</option><option>补充备选</option><option>暂缓与旧稿</option><option>全部方案</option></select><select id="pKind" aria-label="内容类型"><option>遗物和事件</option><option>仅遗物</option><option>仅事件</option></select><select id="pWho" aria-label="人物"><option value="">全部人物</option></select><select id="pTier" aria-label="稀有度与奖励"><option value="">稀有度与奖励</option></select><select id="pPhase" aria-label="开发进度"><option value="">全部进度</option><option>已实装</option><option>已注册 · 未投放</option><option>已定待做</option><option>候选</option><option>已舍弃</option><option>暂缓</option><option>转为药水</option><option>旧案需重做</option></select><select id="pState" aria-label="我的决定"><option value="">全部决定</option>'+pickTypes.map(v=>'<option>'+v+'</option>').join('')+'<option>已批注</option></select><input id="pQ" type="search" placeholder="名称、效果、章号、批注…" aria-label="搜索选稿"><button id="pAll">看全部</button></div><div class="bookRow"><strong id="pStat" role="status"></strong><button id="pSave">导出选稿 .md</button></div><small id="pHint"></small></div><div id="pBody"></div>';
  const scope=el('pScope'),kind=el('pKind'),who=el('pWho'),phase=el('pPhase'),state=el('pState'),q=el('pQ'),body=el('pBody');
  for(const person of new Set(bookEntries.flatMap(c=>c.who.split(' · '))))tag(who,'option','',person);
+ const tier=el('pTier');
+ for(const rank of new Set(bookEntries.filter(c=>c.state==='已实装').map(storyRank)))tag(tier,'option','',rank);
+ scope.selectedIndex=3;
  const entries=[];
  function updatePicks(){
-   let visible=0;
+   let visible=0,ready=0;
    const text=q.value.trim().toLowerCase();
    for(const {box,c,i} of entries){
      const scopeId=i<9?0:i<11?1:2;
      box.hidden=!(scope.selectedIndex===3||scope.selectedIndex===scopeId)
        || (kind.selectedIndex>0&&c.key[0]!==['','R','E'][kind.selectedIndex])
-       || !c.who.includes(who.value) || (phase.value&&phase.value!==c.state)
+       || (tier.value&&(c.state!=='已实装'||tier.value!==storyRank(c))) || !c.who.includes(who.value) || (phase.value&&phase.value!==c.state)
        || (state.value==='已批注'?!comments[c.key]:!!state.value&&state.value!==pickOf(c))
        || ![c.name,c.who,c.key,c.t,pickGroups[i][0],comments[c.key],...pickRelated(c).map(d=>d.name)].join(' ').toLowerCase().includes(text);
-     if(!box.hidden)visible++;
+     if(!box.hidden){visible++;if(c.state==='已实装')ready++}
      for(const btn of box.querySelectorAll('.pickVote button'))btn.setAttribute('aria-pressed',String(btn.textContent===pickOf(c)));
    }
    for(const area of body.children){
@@ -2774,11 +2977,15 @@ function pickPage(b){
    }
    const kept=bookEntries.filter(c=>pickOf(c)==='保留');
    const r=kept.filter(c=>c.key[0]==='R').length;
-   el('pStat').textContent='显示 '+visible+' 项　·　全部已留 '+r+' 件遗物 / '+(kept.length-r)+' 项事件　·　未选 '+bookEntries.filter(c=>pickOf(c)==='未选').length;
+   el('pStat').textContent='匹配实装 '+ready+' 项，未实装 '+(visible-ready)+' 项　·　全部已留 '+r+' 件遗物 / '+(kept.length-r)+' 项事件　·　未选 '+bookEntries.filter(c=>pickOf(c)==='未选').length;
    el('pHint').textContent=(visible?'':'本范围没有匹配项。试试「看全部」。')+(localOK?'选择与批注自动保存在此浏览器。':'浏览器暂存不可用，关闭前请导出。')+'导出含所有分组和未选项。';
  }
  pickGroups.forEach(([title,keys],i)=>{
-   const ids=keys.split(' '),area=tag(body,'section',''),heading=tag(area,'h2','pickTitle',title);
+   for(const done of [true,false]){
+   const ids=keys.split(' ').filter(id=>(pickIndex.get(id).state==='已实装')===done);
+   if(!ids.length)continue;
+   const area=tag(body,done?'section':'details',done?'':'reserve');
+   const heading=tag(area,done?'h2':'summary','pickTitle',(done?'':'未实装 · ')+title);
    tag(heading,'small','',ids.length+' 项');const grid=tag(area,'div','bookGrid');
    for(const id of ids){
      const c=pickIndex.get(id),box=tag(grid,'div','bookBox pickCell'+(id[0]==='E'?' story':''));
@@ -2793,7 +3000,7 @@ function pickPage(b){
      for(const s of c.more.split('|'))tag(detail,'p','',s);
      for(const d of pickRelated(c)){
        const pair=tag(box,'div','pair');const a=tag(pair,'a','',d.key+' '+d.name+' ↗');a.href='#'+d.key;
-       a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const dest=el('pick-'+d.key);if(dest.hidden)el('pAll').click();dest.scrollIntoView({block:'center'});dest.querySelector('button[aria-pressed=true]').focus({preventScroll:true})};
+       a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const dest=el('pick-'+d.key);if(dest.hidden)el('pAll').click();const group=dest.closest('details');if(group)group.open=true;dest.scrollIntoView({block:'center'});dest.querySelector('button[aria-pressed=true]').focus({preventScroll:true})};
        if(id[0]==='E')tag(pair,'p','',d.short);
      }
      const votes=tag(box,'div','pickVote');votes.setAttribute('role','group');votes.setAttribute('aria-label',c.name+'取舍');
@@ -2803,11 +3010,13 @@ function pickPage(b){
      }
      bookNote(box,c);
    }
+   }
  });
- for(const u of [scope,kind,who,phase,state])u.onchange=updatePicks;
+ for(const d of body.querySelectorAll(':scope > details'))body.append(d);
+ for(const u of [scope,kind,who,phase,state,tier])u.onchange=updatePicks;
  q.oninput=updatePicks;
  body.oninput=()=>{el('pHint').textContent=localOK?'批注已在本浏览器保存。导出含所有分组和未选项。':'暂存失败，请导出备份。'};
- el('pAll').onclick=()=>{scope.selectedIndex=3;kind.selectedIndex=0;who.value=phase.value=state.value=q.value='';updatePicks()};
+ el('pAll').onclick=()=>{scope.selectedIndex=3;kind.selectedIndex=0;tier.value=who.value=phase.value=state.value=q.value='';updatePicks()};
  el('pSave').onclick=()=>{
    const lines=['# 我才 · 遗物与事件选稿','',...pickLines(true)];
    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/markdown;charset=utf-8'}));a.download='我才-遗物与事件选稿.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
@@ -3629,14 +3838,14 @@ function bookStatus(state){
  return '<span class="badge '+cls+'">'+state+'</span>';
 }
 function bookHome(b){
- const party=['叶麟','小芹','舒莎','艾米','熊瑶月','庄妮','宫彩彩'];
+ const party=['叶麟','小芹','舒莎','艾米','熊瑶月','庄妮','宫彩彩','苏巧','小茵'];
  b.innerHTML=`<div class="bookHero"><div><small>杀戮尖塔 I　 /　 本地源码图鉴</small>
  <h1>我才 · 叶麟</h1><p>75 点生命　·　3 点能量　·　12 张起始牌</p>
  <p>5 张打击，5 张防御，化劲和先发制人各 1 张。<br>借相之法在每场战斗开始时另给 1 张狂战士模式。</p>
  ${bookLink('compare','对照小芹与舒莎')}</div>
  <div class="bookNumbers"><a href="#cards-list"><b>${live.length}</b>种卡牌</a><a href="#relics"><b>16</b>件已注册遗物</a>
  <a href="#events"><b>12</b>个实装事件</a><a href="player-guide.html#angels"><b>2</b>种专属药水</a></div></div>
- <div class="bookTitle"><h2>本轮新增 · 真正的名字</h2></div><div class="bookGrid"><div class="bookBox"><h2>风雪里的声音</h2><p>第二幕选择「野驴」获得手表。下一家商店可以用 50 金币购买驻留程序。</p>${bookLink('E43','真正的名字')} ${bookLink('R11','小茵的智能手表')} ${bookLink('card-C103','驻留程序')}</div><div class="bookBox"><h2>一只气球和一只河马</h2><p>蓝气球固定 5 金币，每过一幕瘪一点。河马平常只有一句话。</p>${bookLink('R46','五块钱的蓝气球')} ${bookLink('R22','紫色的河马')}</div></div>
+ <div class="bookTitle"><h2>本轮新增 · 真正的名字</h2></div><div class="bookGrid"><div class="bookBox"><h2>风雪里的声音</h2><p>第二幕选择「野驴」获得手表。下一家商店可以用 50 金币购买驻留程序。</p>${bookLink('E43','真正的名字')} ${bookLink('R11','小茵的智能手表')} ${bookLink('card-C103','驻留程序')}</div><div class="bookBox"><h2>一只气球和一只河马</h2><p>蓝气球在商店随机出现，固定 5 金币，每过一幕瘪一点。河马平常只有一句话。</p>${bookLink('R46','五块钱的蓝气球')} ${bookLink('R22','紫色的河马')}</div></div>
  <div class="bookTitle"><h2>常规与商店 · 上轮五件遗物</h2></div>
  <div class="bookGrid"><div class="bookBox"><h2>常规掉落</h2><p>军刀在首张攻击后回能，围巾在敌人准备攻击且你没有格挡时提供化劲。心形石和旧照片各给两张不同的升级牌。</p>${bookLink('R14','千夫长瑞士军刀')} ${bookLink('R17','试作体一号')} ${bookLink('R15','小心形石')} ${bookLink('R18','两张旧照片')}</div><div class="bookBox"><h2>商店 · 街机游戏币</h2><p>按折后买价起算，每胜一场存 15 金币，进入下一家商店兑现一次。花 150 金币，赢 5 场后可领 225 金币。</p>${bookLink('R13','街机游戏币')}</div></div>
  <div class="bookTitle"><h2>上轮换牌</h2></div><div class="bookGrid"><div class="bookBox qin"><h2>小芹 · 飞天之舞</h2><p>1 费稀有攻击，9（12）点伤害。本回合此前每次实际造成伤害，增加 2（3）点。消耗。</p>${bookLink('card-C101','查看飞天之舞')}</div><div class="bookBox sha"><h2>艾米 · 逃出生天</h2><p>1 费稀有技能，抽 2（3）张。再打两张技能牌，选择获得 10 点格挡或撤离。</p>${bookLink('card-C102','查看逃出生天')}</div></div><p>硬碰硬、火上浇油已从源码奖励池撤下，旧存档仍可读取。常规奖励 26 普通、35 罕见、14 稀有。</p>
@@ -3660,31 +3869,77 @@ function bookHome(b){
 }
 function bookList(b,group,focus){
  const relic=group==='relics', rows=bookEntries.filter(c=>c.key[0]===(relic?'R':'E'));
- b.innerHTML=bookHeader('叶麟　 /　 '+(relic?'持有物':'剧情'),relic?'遗物图鉴':'事件路线',relic?
- '已注册 16 件，含初始 1 件、首领替换 1 件、事件 7 件、常规 5 件和商店专属 2 件。拳击杂志和救生哨仍为候选。可搜章号、角色名或物品名核对出处。':
- '已实装 12 个。其中 11 个为问号房，断义酒是第二幕末的黑卡结算。其余是剧情方向，标题可能暂定。')+
- '<div class="bookFilters"><input id="bookQuery" type="search" aria-label="搜索图鉴" placeholder="搜名称、角色、效果、章号…"><select id="bookState" aria-label="筛选状态"><option value="">全部状态</option><option>已实装</option>'+(relic?'<option>已注册 · 未投放</option>':'')+'<option>已定待做</option><option value="待选">候选及旧案</option><option>已批注</option></select><button id="bookClear">重置</button></div><p id="bookResult" role="status"></p><div class="bookGrid" id="bookRows"></div>';
- el('bookRows').before(Object.assign(document.createElement('a'),{className:'bookLink',href:'#picks',textContent:'打开遗物与事件选稿 · 标记取舍并导出 ↗'}));
- const query=el('bookQuery'),state=el('bookState'),grid=el('bookRows');
- function render(){
-   const q=query.value.trim().toLowerCase(),v=state.value;
-   grid.replaceChildren();
-   for(const c of rows){
-     if(q&&![c.name,c.key,c.who,c.t,c.id,comments[c.key]].join(' ').toLowerCase().includes(q))continue;
-     if(v==='已批注'?!comments[c.key]:v==='待选'?!['候选','题材待定效果','旧案需重做'].includes(c.state):v&&c.state!==v)continue;
-     const box=tag(grid,'div','bookBox');box.id='entry-'+c.key;
-     const next=bookEntries.find(r=>r.key===c.link);
-     const title=next?next.name:c.link==='card-C88'?'你不准死':c.link==='card-C99'?'爱情魔药':c.link==='card-C90'?'唯一的保镖':c.link==='card-C86'?'警用左轮':c.link==='card-C10'?'土豆炖牛肉':c.link==='card-C05'?'狂战士模式':c.link==='card-C100'?'清醒狂战士':c.link.slice(5)+'相关牌';
-     box.innerHTML='<div class="bookRow">'+bookStatus(c.state)+'<small>'+c.key+'　'+c.who+'</small></div><h2>'+c.name+'</h2><small>'+c.origin+'</small><p><strong>'+c.short+'</strong></p>'+c.more.split('|').map(x=>'<p>'+x+'</p>').join('')+'<div class="bookRow">'+bookLink(c.link,title)+(c.id?'<code>'+c.id+'</code>':'')+'</div>';
-     if(installCheck.pending.some(([,link])=>link==='#'+c.key)) {
-       tag(box.querySelector('.bookRow'),'small','','待安装');
-     }
-     bookNote(box,c);
-   }
-   el('bookResult').textContent=grid.childElementCount?'显示 '+grid.childElementCount+' / '+rows.length+' 条':'没有匹配条目，请更换关键词或重置。';
+ const active=rows.filter(c=>c.state==='已实装'), archived=rows.filter(c=>c.state!=='已实装');
+ if(!relic)active.sort((a,b)=>['第一幕','第二幕','第三幕'].indexOf(storyAct(a))-['第一幕','第二幕','第三幕'].indexOf(storyAct(b))||Number(b.key==='E03')-Number(a.key==='E03'));
+ b.innerHTML=bookHeader('我才　 /　已实装 '+active.length+(relic?' 件':' 项'),relic?'遗物图鉴':'事件路线',relic?
+ '稀有度按游戏登记，获取按实际出处。蓝气球和街机游戏币都从商店专属遗物池随机抽取。':
+ '11 个问号事件，另有第二幕末的黑卡结算。事件本身没有稀有度，按可获得的牌或遗物分类。')+
+ '<div id="catalogTools"><input id="bookQuery" type="search" aria-label="搜索图鉴" placeholder="搜名称、编号、角色、章号或效果"><button id="bookClear">清空筛选</button><button id="bookMarked" aria-pressed="false">仅看批注</button>'+bookLink('picks','批量选稿与导出')+'</div>'+
+ '<div id="storyFinder"></div><p id="bookResult" role="status"></p><button class="archiveJump" id="archiveJump"></button><div class="bookGrid" id="bookRows"></div>'+
+ '<details id="archiveBook" class="reserve"><summary></summary><p>按进度归档。搜索和批注筛选也适用于归档，组合筛选只统计实装内容。</p><div id="reserveList"></div></details>';
+ const query=el('bookQuery'),grid=el('bookRows'),archive=el('archiveBook'),marked=el('bookMarked');
+ const filters=facetPicker(el('storyFinder'),active,storyFacets(relic),render);
+ el('archiveJump').onclick=()=>{archive.open=true;archive.scrollIntoView()};
+ const sections=new Map();
+ for(const state of ['已定待做','已注册 · 未投放','候选','题材待定效果','暂缓','旧案需重做','已舍弃','转为药水',...new Set(archived.map(c=>c.state))]){
+   if(sections.has(state)||!archived.some(c=>c.state===state))continue;
+   const d=tag(el('reserveList'),'details','');
+   sections.set(state,{d,label:tag(d,'summary','',state),list:tag(d,'div','bookGrid')});
  }
- query.oninput=state.onchange=render;el('bookClear').onclick=()=>{query.value=state.value='';render()};render();
- if(focus){const box=el('entry-'+focus);box.style.outline='2px solid #268275';box.scrollIntoView({block:'center'})}
+ function entry(parent,c){
+   const box=tag(parent,'div','bookBox');box.id='entry-'+c.key;
+   const row=tag(box,'div','bookRow');
+   if(c.state==='已实装'){
+     box.dataset.tier=storyRank(c);
+     tag(row,'span','rankTag',storyRank(c));
+     if(!relic)tag(row,'span','rankTag',storyAct(c));
+     else if(relicSource(c)!==storyRank(c))tag(row,'span','rankTag',relicSource(c));
+   }else row.innerHTML=bookStatus(c.state);
+   tag(row,'small','',c.key+'　'+c.who);
+   if(installCheck.pending.some(([,link])=>link==='#'+c.key))tag(row,'small','','待安装');
+   tag(box,'h2','',c.name);
+   tag(box,'small','',c.origin);
+   const text=tag(tag(box,'p',''),'strong','',c.short.replaceAll(' NL ','\n'));
+   text.style.whiteSpace='pre-line';
+   for(const p of c.more.split('|'))tag(box,'p','',p);
+   const links=tag(box,'div','bookRow');
+   const next=pickIndex.get(c.link)||live.find(k=>'card-'+k.key===c.link);
+   if(c.link)links.innerHTML=bookLink(c.link,next?.name||c.link.slice(5)+'相关牌');
+   if(c.id)tag(links,'code','',c.id);
+   bookNote(box,c);
+ }
+ function render(){
+   const q=query.value.trim().toLowerCase();
+   const matches=c=>(!marked.classList.contains('active')||comments[c.key])&&
+    [c.name,c.key,c.who,c.t,c.id,comments[c.key],c.state==='已实装'?storyRank(c):''].join(' ').toLowerCase().includes(q);
+   const base=active.filter(matches),found=base.filter(filters.matches);
+   filters.paint(base);
+   grid.replaceChildren();
+   for(const c of found)entry(grid,c);
+   const others=archived.filter(matches);
+   el('archiveJump').textContent='查看归档 '+others.length+' ↓';
+   archive.querySelector('summary').textContent='未实装 · 备选与历史方案　'+others.length+' / '+archived.length;
+   for(const [state,{d,label,list}] of sections){
+     const subset=others.filter(c=>c.state===state);
+     d.hidden=!subset.length;
+     label.textContent=state+'　'+subset.length+' 项';
+     list.replaceChildren();
+     for(const c of subset)entry(list,c);
+   }
+   el('bookResult').textContent='已实装　'+found.length+' / '+active.length+'　'+filters.summary()+(found.length?'':'　没有匹配项，试试清空筛选。');
+ }
+ query.oninput=render;
+ marked.onclick=()=>{marked.setAttribute('aria-pressed',String(marked.classList.toggle('active')));render()};
+ el('bookClear').onclick=()=>{
+   query.value='';filters.reset();marked.classList.remove('active');marked.setAttribute('aria-pressed','false');
+   archive.open=false;for(const {d} of sections.values())d.open=false;render();
+ };
+ render();
+ if(focus){
+   const box=el('entry-'+focus);
+   for(let p=box.parentElement;p!==b;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
+   box.style.outline='2px solid #268275';box.scrollIntoView({block:'center'});
+ }
 }
 function bookCompare(b){
  b.innerHTML=bookHeader('历史试算　 /　 旧版','并肩作战与远近配合','以下为旧版对照，保留原有批注。<a href="#compare">返回最新瞄准方案</a>。')+
@@ -3762,6 +4017,7 @@ function bookMods(b){
  bookNote(el('bookModNote'),bookNotes[2]);
 }
 function showBook(hash){
+ el('navArchive').open=false;
  const page=bookEntries.find(r=>r.key===hash), group=page?(hash[0]==='R'?'relics':'events'):hash;
  const enabled=bookSections.includes(group), b=el('atlas');
  el('reviewPane').hidden=enabled;b.hidden=!enabled;
@@ -3794,7 +4050,8 @@ function openGroup(group){
  switchTo(group==='draft',group==='old-shusha');
  if(Object.prototype.hasOwnProperty.call(presets,group)){
    const [who,skill]=presets[group];
-   el('whoPick').value=who;el('skillPick').value=skill;
+   view.set('whoPick',who);view.set('skillPick',skill);
+   el('jinFold').open=group==='all-jin';
    if(group==='test-changes')chosen=new Set(changedNow);
    draw();el('bar').scrollIntoView();
  }
@@ -3803,11 +4060,12 @@ function openGroup(group){
  if(group==='rage-new'){chosen=new Set(rageCards);draw()}
  if(group==='new-text'){chosen=new Set(recent);draw()}
  if(group==='aim-new'){chosen=new Set(revisedAim);draw()}
- if(group==='winnie'){el('kind').value='熊瑶月';draw()}
+ if(group==='winnie'){view.set('whoPick','熊瑶月');draw()}
  if(group.startsWith('find-')||group.startsWith('card-')){
    const key=decodeURIComponent(group.slice(5));
    if(drafts.some(c=>c.key===key))switchTo(true,false);
-   if(live.some(c=>whoOf(c)===key))el('whoPick').value=key;
+   if(group.startsWith('card-')&&live.some(c=>c.key===key))chosen=new Set(live.filter(c=>c.key===key));
+   else if(live.some(c=>c.who.split(' · ').includes(key)))view.set('whoPick',key);
    else el('q').value=key;
    draw();
  }
@@ -3835,5 +4093,8 @@ el('save').onclick=()=>{
  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
  const link=document.createElement('a');link.href=url;link.download='我才-卡牌文案修改意见.md';link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
+const jump=tag(document.body,'button','','↑ 顶部');jump.id='jumpTop';jump.hidden=true;
+window.addEventListener('scroll',()=>{jump.hidden=window.scrollY<550},{passive:true});
+jump.onclick=()=>window.scrollTo(0,0);
 openGroup(location.hash.slice(1));
 </script></body></html>

@@ -8,12 +8,12 @@ public class BlueBalloon extends SouvenirRelic {
     public static final String ID = "wocai:BlueBalloon";
     private int stage;
 
-    // Sold in a separate fixed-price slot, never sampled from the regular shop relics.
     public BlueBalloon() {
-        super(ID, RelicTier.SPECIAL, LandingSound.FLAT, SouvenirArt.FULL);
+        super(ID, RelicTier.SHOP, LandingSound.FLAT, SouvenirArt.FULL);
         refresh();
     }
 
+    @Override public int getPrice() { return SouvenirShop.BALLOON_PRICE; }
     @Override public AbstractRelic makeCopy() { return new BlueBalloon(); }
     @Override public String getUpdatedDescription() { return DESCRIPTIONS[stage]; }
     @Override public void onEquip() { refresh(); }
