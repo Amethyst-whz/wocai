@@ -82,6 +82,11 @@ function evaluate(pool,a,b,fights) {
   assert(Math.abs(sum-1)<1e-9 && both<=Math.min(first,second)+1e-9)
   return [first,second,both]
 }
+// 普通战三选一，统计奖励里见过的牌，不计初始、商店、药水与事件。
+for(const fights of [3,6]){
+  const [vulnerable,weak]=evaluate(pools[0],[1,2,0],[0,2,0],fights)
+  console.log(fights+" 场见易伤 / 虚弱", [vulnerable,weak].map(p=>(100*p).toFixed(1)+"%").join(" / "))
+}
 const current = pools.find(p=>p.label==="伙伴改版 76");
 for(const issuers of [[0,2,1],[2,3,1]]) {
   const rate=evaluate(current,issuers,[0,0,0],6)[0];
@@ -97,7 +102,7 @@ for(const pool of pools) {
 }
 
 // 下列旧样本只衡量完整化解。部分抵挡也能蓄劲，不计入此处的完整化解概率。
-// 12 张初始，加入指定奖励。敌人第一回合单击 8。
+// 历史样本用旧版 12 张初始（无发劲），加入指定奖励。敌人第一回合单击 8。
 // 假设本回合至多用两费化劲；除特别标明保留外起手的发劲牌照常弃掉，
 // 下一回合只看能否抽到至少一张发劲牌，不模拟击杀与其他牌的效果。
 function choose(n,k) {
@@ -146,11 +151,11 @@ for(const [name,extras,r,retain] of [
 
 // 20 张混合牌组，全牌重新洗匀时随机抽 5 张。只比较开启模式对散手的影响，不模拟能量。
 const sample=[
-  ...Array(5).fill("打击"),...Array(5).fill("防御"),"化劲","先发制人",
-  "陪练","顺水推舟","借力打力","殃及池鱼","硬碰硬","无痛无惧","飞石脱手","抢先一记手刀"
+  ...Array(5).fill("打击"),...Array(5).fill("防御"),"化劲","发劲",
+  "陪练","顺水推舟","借力打力","殃及池鱼","断骨飞踢","无痛无惧","飞石脱手","扫堂腿"
 ]
 for(const active of [false,true]){
-  const affected=sample.filter(card=>active && ["借力打力","殃及池鱼","化劲","陪练","顺水推舟"].includes(card))
+  const affected=sample.filter(card=>active && ["发劲","借力打力","殃及池鱼","化劲","陪练","顺水推舟"].includes(card))
   const count=affected.length
   const prob=1-choose(sample.length-count,5)/choose(sample.length,5)
   console.log((active?"狂战士":"常态")+"，散手效果受限",count,"张，五张中至少一张受限",(100*prob).toFixed(1)+"%，平均受限",5*count/sample.length)

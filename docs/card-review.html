@@ -302,7 +302,7 @@ article h2{font-size:20px;line-height:1.4}article small{font-size:12px}article d
 <small>按最近一次核对显示，实机效果待验证。</small>
 </aside>
 <script>
-const installCheck=/*installed*/{"date":"2026-12-26","game":"63E65830F342","missing":[],"changed":[],"pending":[],"retired":[],"art":["cards/attack/Strike_YeLin_p.png","cards/attack/OpeningStrike_p.png","cards/skill/DefendYeLin_p.png","cards/skill/HuaJin_p.png","cards/skill/BerserkerMode_p.png","cards/attack/BorrowForce_p.png","cards/attack/DelayedCounter_p.png","cards/attack/FarmersFists_p.png","cards/attack/FistOfFury_p.png","cards/attack/HeadOn_p.png","cards/attack/Intercept_p.png","cards/attack/KneeStrike_p.png","cards/attack/KneeStrike_b_p.png","cards/attack/LegSweep_p.png","cards/attack/OpeningGambit_p.png","cards/attack/RageRelease_p.png","cards/attack/RibKick_p.png","cards/power/Instinct_p.png","cards/power/KillingIntent_p.png","cards/skill/AmyCommission_p.png","cards/skill/FanTheFlames_p.png","cards/skill/FlyingStone_p.png","cards/skill/HugPillow_p.png","cards/skill/HugPillow_b_p.png","cards/skill/JustATip_p.png","cards/skill/KillerSerenade_p.png","cards/skill/KillerSerenade_b_p.png","cards/skill/RedirectForce_p.png","cards/skill/SeaOfBlood_p.png","cards/skill/Sparring_p.png","cards/skill/YieldForce_p.png","cards/skill/YieldToForce_p.png","relics/large/BorrowedImage.png","relics/large/yelin.png","relics/large/PlasticRing.png","relics/large/LittleRabbit.png","relics/large/ArcadeToken.png","relics/large/CenturionKnife.png","relics/large/HeartStone.png","relics/large/PrototypeScarf.png","relics/large/blackGold.png","relics/large/VirtualMonitor.png","relics/large/Successor.png","relics/large/XiaoyinWatch.png","relics/large/OldPhotographs.png","relics/large/AmyPanties.png","relics/large/PurpleHippo.png","relics/large/BlueBalloon.png","relics/large/BlueBalloonSmall.png","relics/large/BlueBalloonFlat.png"]}/*end-installed*/;
+const installCheck=/*installed*/{"date":"2026-12-26","game":"63E65830F342","missing":[],"changed":["OpeningStrike"],"pending":[["发劲","#card-C04"]],"retired":[],"art":["cards/attack/Strike_YeLin_p.png","cards/attack/OpeningStrike_p.png","cards/skill/DefendYeLin_p.png","cards/skill/HuaJin_p.png","cards/skill/BerserkerMode_p.png","cards/attack/BorrowForce_p.png","cards/attack/DelayedCounter_p.png","cards/attack/FarmersFists_p.png","cards/attack/FistOfFury_p.png","cards/attack/HeadOn_p.png","cards/attack/Intercept_p.png","cards/attack/KneeStrike_p.png","cards/attack/KneeStrike_b_p.png","cards/attack/LegSweep_p.png","cards/attack/OpeningGambit_p.png","cards/attack/RageRelease_p.png","cards/attack/RibKick_p.png","cards/power/Instinct_p.png","cards/power/KillingIntent_p.png","cards/skill/AmyCommission_p.png","cards/skill/FanTheFlames_p.png","cards/skill/FlyingStone_p.png","cards/skill/HugPillow_p.png","cards/skill/HugPillow_b_p.png","cards/skill/JustATip_p.png","cards/skill/KillerSerenade_p.png","cards/skill/KillerSerenade_b_p.png","cards/skill/RedirectForce_p.png","cards/skill/SeaOfBlood_p.png","cards/skill/Sparring_p.png","cards/skill/YieldForce_p.png","cards/skill/YieldToForce_p.png","relics/large/BorrowedImage.png","relics/large/yelin.png","relics/large/PlasticRing.png","relics/large/LittleRabbit.png","relics/large/ArcadeToken.png","relics/large/CenturionKnife.png","relics/large/HeartStone.png","relics/large/PrototypeScarf.png","relics/large/blackGold.png","relics/large/VirtualMonitor.png","relics/large/Successor.png","relics/large/XiaoyinWatch.png","relics/large/OldPhotographs.png","relics/large/AmyPanties.png","relics/large/PurpleHippo.png","relics/large/BlueBalloon.png","relics/large/BlueBalloonSmall.png","relics/large/BlueBalloonFlat.png"]}/*end-installed*/;
 function showInstallCheck(){
  const report=installCheck, host=document.getElementById('buildChanges');
  if(!report.game)return;
@@ -335,7 +335,7 @@ showInstallCheck();
 </div>
 <section id="shortcut">
  <div class="filterLine"><b>常用组合</b><button data-preset="yl-hua">叶麟 · 化劲</button><button data-preset="qin-hua">小芹 · 化劲</button><button data-preset="all-jin">发劲攻击</button><button data-preset="order-cards">命令</button></div>
- <div class="filterLine"><b>本轮调整</b><button data-preset="test-changes">全部 17 张</button><button data-preset="test-jin">阴阳散手</button><button data-preset="test-aim">瞄准</button><button data-preset="test-rage">狂战士</button><button data-preset="test-other">其他攻击</button></div>
+ <div class="filterLine"><b>本轮调整</b><button data-preset="test-changes">全部 18 张</button><button data-preset="test-jin">阴阳散手</button><button data-preset="test-aim">瞄准</button><button data-preset="test-rage">狂战士</button><button data-preset="test-other">其他攻击</button></div>
  <div id="jinLab" hidden><details id="jinFold"><summary>化劲与发劲试算</summary>
   <div class="filterLine"><strong>阴阳散手试算</strong>
    <label>现有化劲 <input type="number" min="0" max="999" value="12" id="huaInput"></label>
@@ -361,7 +361,7 @@ showInstallCheck();
 <div id="paths"></div>
 <details style="padding:14px;background:#edf5f1;border-radius:9px;margin-bottom:16px"><summary>上一批 · 10 张修改、1 张撤下、1 张事件牌，另有 3 条讨论</summary><p>彭透斯改为两张攻击牌，出处见第 1316 章。委托先得钱，完成后得格挡。小费按本战命令类型去重。你不准死、消消气、一个眼色、一杯不落、没让你当打手、围棋牌与保镖已更新。撤下一生的宿敌，增加爱情魔药。<a href="#picks">查看事件与遗物</a></p><p>待选 · 第 407～408 章舒莎掷石，叶麟借力让两敌相撞。远近配合可试 1 费打 6（9），给另一名敌人 5（7）层瞄准，单敌则给原目标。第 1138 章瞬间三杀是小芹救舒哲，保留原归属。艾米仍有攻技各一的你左我右。若缺纯技能命令，可试把哥哥真好骗的条件改为打出 1 张技能牌。</p></details><div id="edition"><span>本次校对</span><button id="orders-new">七张换牌与命令 · 12 张</button><button id="rage-new">狂战士 · 15 张在池</button><a href="berserker-review.html">狂战士改版 · 17 张对照 ↗</a><button id="new-text">艾米与苏巧 · 已加入</button><a href="#balance">强度与换牌提案</a><button id="aim-new">瞄准与左轮 · 5 张</button><a href="#E13">关键字是六 · 事件</a><button id="winnie">维尼四张 · 已加入</button><button id="shusha">舒莎五张 · 已加入</button></div>
 <details><summary>抓牌机会　·　六场普通战试算</summary>
-<p>本轮 75 张奖励池试算中，六场内见到直接化劲来源的概率为 97.5%，见到发劲攻击为 90.0%，能各选一张的概率约为 84.5%。初始卡组不含发劲攻击。六张普通化劲来源里，两张攻击牌是截击和铁板桥。</p>
+<p>本轮 75 张奖励池试算中，六场内见到直接化劲来源的概率为 97.5%，见到发劲攻击为 90.0%，能各选一张的概率约为 84.5%。这里只统计战斗奖励。初始已有「化劲」和「发劲」各一张。六张普通化劲来源里，两张攻击牌是截击和铁板桥。</p>
 <p>普通狂战士由借相之法每战提供一次。启动牌可保留，须作为任意回合首张牌打出。奖励牌不再负责启动。</p>
 <p>按三选一、初始稀有度偏移 5 计算，同时出现时优先拿缺少的化劲。包括低数值来源与怒意释放，不计商店、精英、首领或遗物修正。这是抓牌机会，不代表能在正确的回合抽到。可用 docs/combat-pool-check.cjs 复算。</p></details>
 </section>
@@ -443,18 +443,22 @@ const live=[
  },
  {
   "key": "C04",
-  "name": "先发制人",
+  "name": "发劲",
   "who": "叶麟",
   "rarity": "初始",
   "type": "攻击",
   "cost": "1",
   "id": "wocai:OpeningStrike",
   "desc": [
-   "造成6点伤害。\n若为本回合首张攻击牌，额外造成3点伤害。",
-   "造成9点伤害。\n若为本回合首张攻击牌，额外造成3点伤害。"
+   "造成6点伤害。\n发劲。",
+   "造成9点伤害。\n发劲。"
   ],
-  "raw": "造成 !D! 点伤害。 NL 若为本回合首张攻击牌，额外造成3点伤害。",
-  "note": "作为首张攻击打9（12）。先出技能不影响加伤。"
+  "raw": "造成 !D! 点伤害。 NL wocai:发劲 。",
+  "note": "替换先发制人。每点发劲加 1 点伤害，最多消耗 6（9）点。没有发劲也能打，满额打 12（18）。",
+  "cap": [
+   6,
+   9
+  ]
  },
  {
   "key": "C05",
@@ -1143,7 +1147,7 @@ const live=[
    "造成10点伤害。\n若为本回合首张攻击牌，给予1层易伤。"
   ],
   "raw": "造成 !D! 点伤害。 NL 若为本回合首张攻击牌，给予1层 易伤 。",
-  "note": "先伤害，再给易伤。首张攻击与先发制人争先手。"
+  "note": "先伤害，再给易伤。先出技能不影响判定，先出其他攻击牌则不再附加。"
  },
  {
   "key": "C65",
@@ -2760,7 +2764,7 @@ function storyFacets(relic){
 const picks=['scopePick','typePick','costPick'];
 const presets={'yl-hua':['叶麟','化劲相关'],'qin-hua':['小芹','化劲相关'],'all-jin':['','发劲攻击'],'order-cards':['','命令'],'test-changes':['',''],'test-jin':['',''],'test-aim':['',''],'test-rage':['',''],'test-other':['','']};
 const changesByRoute={
- 'test-jin':['阴阳散手',['C30','C32','C33','C40','C49','C54','C73','C101']],
+ 'test-jin':['阴阳散手',['C04','C30','C32','C33','C40','C49','C54','C73','C101']],
  'test-aim':['瞄准',['C06','C07','C92','C94']],
  'test-rage':['狂战士',['C27','C28','C45']],
  'test-other':['其他攻击',['C18','C39']]
@@ -3228,13 +3232,13 @@ function balancePage(b){
  b.innerHTML=bookHeader('校对台　 /　 牌池与能量','哪些牌值得先测？','伙伴改版已实装，旧牌仅供对照。清醒狂战士和两种天使药水已实装，待实机验证。点击条目下方可写修改意见。')+
  '<div class="bookRow"><a href="#card-C87">铁血孤狼</a><button id="watch">优先测试</button><button id="replaceCards">取材与替换</button><button id="newAmy">艾米与苏巧</button></div>'+
  '<div class="bookBox"><h2>同样的能量，换来多少伤害？</h2><p><a href="berserker-review.html#lab">血线和临时力量试算 ↗</a>　以下使用新版普通狂战士。</p><p>原版 1 费头槌 9（12）并将弃牌置顶，双重打击 10（14），御血术用 2 点生命换 15（20）。2 费残杀 20（28）有虚无，3 费重锤 32（42）。这些是比较点，不能当成固定上限。</p>'+
- '<p>单体无格挡，无易伤、发劲或受击奖励。先发制人按首张攻击计算。怒意释放按出牌前血线计算，狂战士下另扣4点生命。多段逐段取整。</p>'+
+ '<p>单体无格挡，无易伤、发劲或受击奖励。初始牌「发劲」按未消耗发劲计算。怒意释放按出牌前血线计算，狂战士下另扣4点生命。多段逐段取整。</p>'+
  '<div class="bookControls"><label>战斗状态 <select id="lv9"><option value="0">常态</option><option value="1">常态 · 低血</option><option value="2">狂战士</option><option value="3">狂战士 · 低血</option></select></label><label>力量 <select id="str9">'+Array.from({length:15},(_,i)=>'<option>'+i+'</option>').join('')+'</select></label><label><input id="up9" type="checkbox">升级</label></div><div id="cost9" aria-live="polite"></div>'+
  '<p class="bookNote">对照资料见 <a href="https://sts.huijiwiki.com/wiki/红色牌">一代红色牌表</a>、<a href="https://sts.huijiwiki.com/wiki/攻击牌">攻击牌表</a> 和 <a href="https://note.com/ryo_byo/n/nbe454f753a07?hl=en">A20H 战士单卡分析</a>。建议数值为本项目试算。</p></div>';
  const lv=el('lv9'),str=el('str9'),up=el('up9');lv.value='2';
  function draw(){
   const n=+lv.value,u=up.checked,s=+str.value;
-  const rows=[['打击',1,u?9:6],['先发制人',1,u?12:9],['断骨飞踢',2,u?17:13],['残血反杀',n%2?1:2,u?9:7,2],['怒意释放',2,(u?20:14)+(n>=2?12:0)],['除草机之刑',3,u?11:8,3],['彭透斯，动手！',1,u?18:14],['西瓜别跑',1,u?18:14],['卖个破绽',0,u?12:9]];
+  const rows=[['打击',1,u?9:6],['发劲',1,u?9:6],['断骨飞踢',2,u?17:13],['残血反杀',n%2?1:2,u?9:7,2],['怒意释放',2,(u?20:14)+(n>=2?12:0)],['除草机之刑',3,u?11:8,3],['彭透斯，动手！',1,u?18:14],['西瓜别跑',1,u?18:14],['卖个破绽',0,u?12:9]];
   el('cost9').innerHTML='<table><thead><tr><th>牌名</th><th>费</th><th>伤害</th><th>伤害 / 费</th></tr></thead><tbody>'+rows.map(([title,c,v,t=1])=>{let d=Math.floor((v+s)*[100,100,135,170][n]/100)*t;return '<tr><td>'+title+'</td><td>'+c+'</td><td>'+d+'</td><td>'+(c?+(d/c).toFixed(1):'—')+'</td></tr>'}).join('')+'</tbody></table>';
  }
  lv.onchange=str.onchange=up.onchange=draw;draw();
@@ -3815,8 +3819,8 @@ function partnerPage(b,live=beforeOrders,rewards=beforeRewards){
  const q=section(0,'旧版配对方案留档。现已撤掉一生的宿敌，保留并肩作战，戒指改为两人首张牌各 0 费。');
  partnerIdeas.slice(0,2).forEach(c=>item(q,c));
  const example=tag(b,'div','bookBox');
- tag(example,'h2','','试一手　先发制人 → 飞天之舞 → 先发制人');
- tag(example,'p','','无其他修正，三次分别打 9、5、6，合计 20 点。最后一拳已不是首攻。旧版「一生的宿敌」已撤下。若「并肩作战」也在场，三张攻击合计得 6 化劲。');
+ tag(example,'h2','','试一手　打击 → 飞天之舞 → 发劲');
+ tag(example,'p','','假设未升级、本场此前未造成伤害、没有发劲点数或其他修正，三次均打到生命，分别打 6、11、6，合计 23 点。若「并肩作战」也在场，三张攻击合计获得 12 点化劲。');
  tag(example,'p','bookLine','配对另一种用法　把「卸力」与「肋下追踢」配对只能让两张见面，不能当场发劲。更直接的是「借力打力」与「肋下追踢」，前一张实际花过发劲，后一张就能 0 费追击。');
  const s=section(1,'现行舒莎奖励牌有 9 张技能、2 张能力。保留飞石、袖中飞镖、准星偏了一度的技能身份。要主动补刀就出攻击，要让鹰眼全场射击就忍住。暂停体委职务期间仍不能使用攻击。');
  partnerIdeas.slice(2,4).forEach(c=>item(s,c));
@@ -4037,11 +4041,11 @@ function bookHome(b){
  const party=['叶麟','小芹','舒莎','艾米','熊瑶月','庄妮','宫彩彩','苏巧','小茵'];
  b.innerHTML=`<div class="bookHero"><div><small>杀戮尖塔 I　 /　 本地源码图鉴</small>
  <h1>我才 · 叶麟</h1><p>75 点生命　·　3 点能量　·　12 张起始牌</p>
- <p>5 张打击，5 张防御，化劲和先发制人各 1 张。先发制人作为本回合首张攻击时额外打 3，不消耗发劲。<br>借相之法在每场战斗开始时另给 1 张狂战士模式。</p>
+ <p>5 张打击，5 张防御，「化劲」和「发劲」各 1 张。「发劲」1 费打 6（9），最多再消耗 6（9）点发劲等量加伤。<br>借相之法在每场战斗开始时另给 1 张狂战士模式。</p>
  ${bookLink('compare','对照小芹与舒莎')} ${artSources.size?bookLink('art','看图批注'):''}</div>
  <div class="bookNumbers"><a href="#cards-list"><b>${live.length}</b>种卡牌</a><a href="#relics"><b>16</b>件已注册遗物</a>
  <a href="#events"><b>12</b>个实装事件</a><a href="player-guide.html#angels"><b>2</b>种专属药水</a></div></div>
- <div class="bookTitle"><h2>三条路线 · 本轮改动</h2></div><div class="bookGrid"><div class="bookBox"><h2>阴阳散手</h2><p>顺水推舟从抽牌堆找发劲牌，铁板桥从弃牌堆回收。借力打力、后发先至、飞天之舞都能用尽发劲。</p><a href="#all-jin">试算 10 张发劲牌 ↗</a></div><div class="bookBox"><h2>瞄准与狂战士</h2><p>瞄准在回合末无视格挡。粉笔头命中后叠瞄准，飞石可接任意攻击。挡我者死提供一次回复，无痛无惧在低血线免除新代价。</p><a href="#test-changes">对照全部 17 张调整 ↗</a></div></div><div class="bookTitle"><h2>真正的名字</h2></div><div class="bookGrid"><div class="bookBox"><h2>风雪里的声音</h2><p>第二幕选择「野驴」获得手表。下一家商店可以用 50 金币购买驻留程序。</p>${bookLink('E43','真正的名字')} ${bookLink('R11','小茵的智能手表')} ${bookLink('card-C103','驻留程序')}</div><div class="bookBox"><h2>一只气球和一只河马</h2><p>蓝气球在商店随机出现，固定 5 金币，每过一幕瘪一点。河马平常只有一句话。</p>${bookLink('R46','五块钱的蓝气球')} ${bookLink('R22','紫色的河马')}</div></div>
+ <div class="bookTitle"><h2>三条路线 · 本轮改动</h2></div><div class="bookGrid"><div class="bookBox"><h2>阴阳散手</h2><p>顺水推舟从抽牌堆找发劲牌，铁板桥从弃牌堆回收。借力打力、后发先至、飞天之舞都能用尽发劲。</p><a href="#all-jin">试算 11 张发劲牌 ↗</a></div><div class="bookBox"><h2>瞄准与狂战士</h2><p>瞄准在回合末无视格挡。粉笔头命中后叠瞄准，飞石可接任意攻击。挡我者死提供一次回复，无痛无惧在低血线免除新代价。</p><a href="#test-changes">对照全部 18 张调整 ↗</a></div></div><div class="bookTitle"><h2>真正的名字</h2></div><div class="bookGrid"><div class="bookBox"><h2>风雪里的声音</h2><p>第二幕选择「野驴」获得手表。下一家商店可以用 50 金币购买驻留程序。</p>${bookLink('E43','真正的名字')} ${bookLink('R11','小茵的智能手表')} ${bookLink('card-C103','驻留程序')}</div><div class="bookBox"><h2>一只气球和一只河马</h2><p>蓝气球在商店随机出现，固定 5 金币，每过一幕瘪一点。河马平常只有一句话。</p>${bookLink('R46','五块钱的蓝气球')} ${bookLink('R22','紫色的河马')}</div></div>
  <div class="bookTitle"><h2>常规与商店 · 上轮五件遗物</h2></div>
  <div class="bookGrid"><div class="bookBox"><h2>常规掉落</h2><p>军刀在首张攻击后回能，围巾在敌人准备攻击且你没有格挡时提供化劲。心形石和旧照片各给两张不同的升级牌。</p>${bookLink('R14','千夫长瑞士军刀')} ${bookLink('R17','试作体一号')} ${bookLink('R15','小心形石')} ${bookLink('R18','两张旧照片')}</div><div class="bookBox"><h2>商店 · 街机游戏币</h2><p>按折后买价起算，每胜一场存 15 金币，进入下一家商店兑现一次。花 150 金币，赢 5 场后可领 225 金币。</p>${bookLink('R13','街机游戏币')}</div></div>
  <div class="bookTitle"><h2>上轮换牌</h2></div><div class="bookGrid"><div class="bookBox qin"><h2>小芹 · 飞天之舞</h2><p>1 费稀有攻击，9（12）点伤害。本场此前每次实际造成伤害，增加 2（3）点，另加全部发劲。消耗。</p>${bookLink('card-C101','查看飞天之舞')}</div><div class="bookBox sha"><h2>艾米 · 逃出生天</h2><p>1 费稀有技能，抽 2（3）张。再打两张技能牌，选择获得 10 点格挡或撤离。</p>${bookLink('card-C102','查看逃出生天')}</div></div><p>硬碰硬、火上浇油已从源码奖励池撤下，旧存档仍可读取。常规奖励 26 普通、35 罕见、14 稀有。</p>

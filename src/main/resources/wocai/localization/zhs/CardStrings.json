@@ -92,8 +92,8 @@
     ]
   },
   "wocai:OpeningStrike": {
-    "NAME": "先发制人",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 若为本回合首张攻击牌，额外造成3点伤害。"
+    "NAME": "发劲",
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。"
   },
   "wocai:DefendYeLin": {
     "NAME": "防御",

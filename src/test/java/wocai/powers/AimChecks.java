@@ -10,8 +10,8 @@ import wocai.cards.OpeningStrike;
 
 public final class AimChecks {
     public static void main(String[] args) throws Exception {
-        if (FaJinAttack.class.isAssignableFrom(OpeningStrike.class))
-            throw new AssertionError("the starter must not spend Fa Jin");
+        if (!FaJinAttack.class.isAssignableFrom(OpeningStrike.class))
+            throw new AssertionError("the starter must support Fa Jin");
 
         AimPower.AimShot pierce = new AimPower.AimShot();
         if (!pierce.ignoresBlock(null) || !pierce.makeCopy().ignoresBlock(null))
