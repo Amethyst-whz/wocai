@@ -19,6 +19,8 @@ public class SideBySide extends DuelCard {
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        upgradeBaseCost(1);
+        isInnate = true;
+        rawDescription = com.megacrit.cardcrawl.core.CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
+        initializeDescription();
     }
 }

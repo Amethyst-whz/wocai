@@ -7,6 +7,7 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.powers.BerserkerModePower;
+import wocai.powers.BerserkerRules;
 import wocai.powers.DelayedPainPower;
 
 public class NumbPain extends DuelCard {
@@ -44,7 +45,7 @@ public class NumbPain extends DuelCard {
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         applyPowersToBlock();
         guard(player);
-        if (!BerserkerModePower.active(player)) return;
+        if (!BerserkerModePower.active(player) || BerserkerRules.belowHalf(player.currentHealth, player.maxHealth)) return;
         addToBot(new ApplyPowerAction(player, player, new DelayedPainPower(player, 3), 3));
     }
 

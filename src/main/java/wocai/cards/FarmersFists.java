@@ -1,7 +1,6 @@
 package wocai.cards;
 
-import com.megacrit.cardcrawl.actions.common.DrawCardAction;
-import com.megacrit.cardcrawl.characters.AbstractPlayer;
+import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.block.HuaJinCounter;
 
 public class FarmersFists extends FaJinCombo {
@@ -11,9 +10,8 @@ public class FarmersFists extends FaJinCombo {
         super(ID, 2, 5, 9, 3);
     }
 
-    @Override protected void afterRelease(AbstractPlayer player, int paid) {
-        int draw = HuaJinCounter.punchDraw(paid);
-        if (draw > 0) addToBot(new DrawCardAction(player, draw));
+    @Override protected int comboBonus(AbstractMonster target) {
+        return HuaJinCounter.farmersBonus(super.comboBonus(target));
     }
 
     @Override public void upgrade() {

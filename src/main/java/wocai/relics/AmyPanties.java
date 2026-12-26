@@ -16,6 +16,7 @@ public class AmyPanties extends CustomRelic {
     public AmyPanties() {
         super(ID, TextureLoader.getTexture("wocai/images/powers/large/huajin.png"),
                 RelicTier.BOSS, LandingSound.FLAT);
+        BaseRelic.loadPackagedArt(this, "AmyPanties");
     }
 
     @Override public boolean canSpawn() {

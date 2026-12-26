@@ -1,5 +1,7 @@
 package wocai.powers;
 
+import com.evacipated.cardcrawl.mod.stslib.damagemods.AbstractDamageModifier;
+import com.evacipated.cardcrawl.mod.stslib.damagemods.BindingHelper;
 import com.evacipated.cardcrawl.modthespire.lib.SpireField;
 import com.evacipated.cardcrawl.modthespire.lib.SpirePatch;
 import com.megacrit.cardcrawl.actions.AbstractGameAction;
@@ -15,7 +17,9 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
-/** One blockable shot per marked enemy at the end of the player's turn. */
+import java.util.Collections;
+
+/** One block-piercing shot per marked enemy at the end of the player's turn. */
 public class AimPower extends DuelPower {
     public static final String POWER_ID = "wocai:Aim";
 
@@ -69,6 +73,17 @@ public class AimPower extends DuelPower {
         }
     }
 
+    // Pierce only Block. Keep THORNS and the player source for damage caps and DanceHits.
+    static final class AimShot extends AbstractDamageModifier {
+        @Override public boolean ignoresBlock(AbstractCreature target) { return true; }
+        @Override public AbstractDamageModifier makeCopy() { return new AimShot(); }
+    }
+
+    static DamageInfo shot(AbstractCreature player, int stacks) {
+        return BindingHelper.makeInfo(Collections.singletonList(new AimShot()),
+                player, stacks, DamageInfo.DamageType.THORNS);
+    }
+
     private static class Volley extends AbstractGameAction {
         @Override public void update() {
             for (AbstractMonster enemy : AbstractDungeon.getMonsters().monsters) {
@@ -76,8 +91,8 @@ public class AimPower extends DuelPower {
                 if (aim == null || aim.amount <= 0 || enemy.isDeadOrEscaped() || enemy.halfDead) continue;
                 aim.flash();
                 addToTop(new RemoveSpecificPowerAction(enemy, AbstractDungeon.player, aim));
-                addToTop(new DamageAction(enemy, new DamageInfo(AbstractDungeon.player, aim.amount,
-                        DamageInfo.DamageType.THORNS), AttackEffect.SLASH_DIAGONAL));
+                addToTop(new DamageAction(enemy, shot(AbstractDungeon.player, aim.amount),
+                        AttackEffect.SLASH_DIAGONAL));
             }
             isDone = true;
         }

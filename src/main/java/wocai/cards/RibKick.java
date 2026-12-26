@@ -1,6 +1,7 @@
 package wocai.cards;
 
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import wocai.powers.FaJinCountPower;
 
 public class RibKick extends FaJinAttack {
     public RibKick() {
@@ -11,7 +12,8 @@ public class RibKick extends FaJinAttack {
         // The action manager snapshots freeToPlayOnce before appending this card.
         // When energy is billed after removal, this kick cannot discount itself.
         return super.freeToPlay() || (AbstractDungeon.player != null
-                && AbstractDungeon.player.hand.contains(this) && lastCardSpentJin());
+                && AbstractDungeon.player.hand.contains(this) && (lastCardSpentJin()
+                || (canRelease(AbstractDungeon.player) && FaJinCountPower.balance(AbstractDungeon.player) > 0)));
     }
 
     @Override public void upgrade() {

@@ -17,6 +17,7 @@ public class ChalkTip extends DuelCard {
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         boolean marked = target != null && target.hasPower(AimPower.POWER_ID);
         hit(player, target, damage);
+        AimPower.mark(player, target, upgraded ? 5 : 3);
         if (marked) addToBot(new DrawCardAction(1));
     }
 
@@ -24,5 +25,7 @@ public class ChalkTip extends DuelCard {
         if (upgraded) return;
         upgradeName();
         upgradeDamage(2);
+        rawDescription = com.megacrit.cardcrawl.core.CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
+        initializeDescription();
     }
 }

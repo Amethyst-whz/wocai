@@ -2,6 +2,8 @@ package wocai.relics;
 
 import basemod.abstracts.CustomRelic;
 import basemod.helpers.RelicType;
+import com.badlogic.gdx.graphics.Texture;
+import com.megacrit.cardcrawl.relics.AbstractRelic;
 import wocai.util.GeneralUtils;
 import wocai.util.TextureLoader;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -32,10 +34,31 @@ public abstract class BaseRelic extends CustomRelic {
     public BaseRelic(String id, String imageName, RelicTier tier, LandingSound sfx) {
         super(testStrings(id), notPng(imageName) ? "" : imageName, tier, sfx);
 
+        // Replace only the shared placeholder, and only when both icon sizes were packaged.
+        if ("example".equals(imageName)) {
+            String key = GeneralUtils.removePrefix(id);
+            if (loadPackagedArt(this, key)) {
+                this.imageName = key;
+                return;
+            }
+        }
         this.imageName = imageName;
         if (notPng(imageName)) {
             loadTexture();
         }
+    }
+
+    // Keep the fallback intact when a local set is absent or incomplete.
+    static boolean loadPackagedArt(AbstractRelic relic, String key) {
+        Texture icon = TextureLoader.getTextureNull(relicPath(key + ".png"));
+        if (icon == null) return false;
+        Texture large = TextureLoader.getTextureNull(relicPath("large/" + key + ".png"));
+        if (large == null) return false;
+        Texture outline = TextureLoader.getTextureNull(relicPath(key + "Outline.png"));
+        relic.img = icon;
+        relic.outlineImg = outline != null ? outline : icon;
+        relic.largeImg = large;
+        return true;
     }
 
     protected void loadTexture() {

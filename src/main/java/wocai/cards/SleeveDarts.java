@@ -10,7 +10,7 @@ public class SleeveDarts extends DuelCard {
 
     public SleeveDarts() {
         super(ID, CardType.SKILL, CardRarity.COMMON, CardTarget.ALL_ENEMY, 1, YeLinEnums.SHU_SHA);
-        baseMagicNumber = magicNumber = 8;
+        baseMagicNumber = magicNumber = 10;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
@@ -20,6 +20,6 @@ public class SleeveDarts extends DuelCard {
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        upgradeMagicNumber(3);
+        upgradeMagicNumber(4);
     }
 }

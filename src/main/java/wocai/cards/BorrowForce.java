@@ -6,11 +6,11 @@ import wocai.block.HuaJinCounter;
 
 public class BorrowForce extends FaJinAttack {
     public BorrowForce() {
-        super("wocai:BorrowForce", CardRarity.COMMON, false, 1, 8, 6);
+        super("wocai:BorrowForce", CardRarity.COMMON, false, 1, 7, ALL);
     }
 
     @Override protected void afterRelease(AbstractPlayer player, int paid) {
-        int guard = HuaJinCounter.borrowedGuard(paid);
+        int guard = HuaJinCounter.borrowedGuard(paid, upgraded);
         if (guard > 0) addToBot(new HuaJinBlock(player, guard, false));
     }
 
@@ -18,6 +18,7 @@ public class BorrowForce extends FaJinAttack {
         if (upgraded) return;
         upgradeName();
         upgradeDamage(3);
-        upgradeMagicNumber(2);
+        rawDescription = com.megacrit.cardcrawl.core.CardCrawlGame.languagePack.getCardStrings(cardID).UPGRADE_DESCRIPTION;
+        initializeDescription();
     }
 }

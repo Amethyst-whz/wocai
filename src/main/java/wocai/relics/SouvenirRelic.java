@@ -1,6 +1,7 @@
 package wocai.relics;
 
 import com.megacrit.cardcrawl.helpers.PowerTip;
+import wocai.util.GeneralUtils;
 
 abstract class SouvenirRelic extends YeLinRelic {
     SouvenirRelic(String id, RelicTier tier, LandingSound sound, int icon) {
@@ -9,6 +10,10 @@ abstract class SouvenirRelic extends YeLinRelic {
     }
 
     final void icon(int icon) {
+        String key = GeneralUtils.removePrefix(relicId);
+        if (icon == SouvenirArt.SMALL) key += "Small";
+        if (icon == SouvenirArt.FLAT) key += "Flat";
+        if (loadPackagedArt(this, key)) return;
         img = outlineImg = SouvenirArt.texture(icon, 128);
         largeImg = SouvenirArt.texture(icon, 256);
     }

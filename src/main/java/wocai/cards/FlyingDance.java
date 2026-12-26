@@ -1,7 +1,6 @@
 package wocai.cards;
 
 import com.evacipated.cardcrawl.modthespire.lib.*;
-import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.cards.AbstractCard;
 import com.megacrit.cardcrawl.cards.DamageInfo;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
@@ -9,13 +8,11 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import javassist.CtBehavior;
 
-public class FlyingDance extends ConditionalStrike {
+public class FlyingDance extends FaJinAttack {
     public static final String ID = "wocai:FlyingDance";
 
     public FlyingDance() {
-        super(ID, CardType.ATTACK, CardRarity.RARE, CardTarget.ENEMY, 1, true);
-        baseDamage = damage = 9;
-        baseMagicNumber = magicNumber = 2;
+        super(ID, CardRarity.RARE, false, 1, 9, ALL, true);
         exhaust = true;
     }
 
@@ -24,18 +21,15 @@ public class FlyingDance extends ConditionalStrike {
         if (p == null || AbstractDungeon.currMapNode == null || AbstractDungeon.getCurrRoom() == null
                 || AbstractDungeon.getCurrRoom().phase != com.megacrit.cardcrawl.rooms.AbstractRoom.RoomPhase.COMBAT)
             return 0;
-        return Counter.hits.get(p).bonus(GameActionManager.turn, magicNumber);
-    }
-
-    @Override public void use(AbstractPlayer player, AbstractMonster monster) {
-        hit(player, monster, damage);
+        return super.extraDamage(target) + Counter.hits.get(p).bonus(upgraded ? 3 : 2);
     }
 
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
         upgradeDamage(3);
-        upgradeMagicNumber(1);
+        rawDescription = com.megacrit.cardcrawl.core.CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
+        initializeDescription();
     }
 
     @SpirePatch(clz = AbstractPlayer.class, method = SpirePatch.CLASS)
@@ -55,8 +49,8 @@ public class FlyingDance extends ConditionalStrike {
         @SpireInsertPatch(locator = AfterLoss.class)
         public static void Insert(AbstractMonster enemy, DamageInfo info) {
             AbstractPlayer p = AbstractDungeon.player;
-            if (p == null || AbstractDungeon.actionManager == null || AbstractDungeon.actionManager.turnHasEnded
-                    || !Counter.hits.get(p).record(GameActionManager.turn, info.owner == p, enemy.lastDamageTaken)) return;
+            if (p == null || AbstractDungeon.actionManager == null
+                    || !Counter.hits.get(p).record(info.owner == p, enemy.lastDamageTaken)) return;
             for (AbstractCard card : p.hand.group) {
                 if (card instanceof FlyingDance) card.applyPowers();
             }

@@ -12,7 +12,7 @@ public class LaserSight extends DuelCard {
 
     public LaserSight() {
         super(ID, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.ENEMY, 1, YeLinEnums.SHU_SHA);
-        baseMagicNumber = magicNumber = 6;
+        baseMagicNumber = magicNumber = 9;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {

@@ -43,7 +43,40 @@ assert.equal(latest.angels, src.includes('wocai.potions.AngelShop.register('));
 assert.equal(latest.trueName, read('src/main/java/wocai/events/StoryEvent.java').includes('event(TrueName.ID,'));
 const game = registry(installed);
 const missing = registered.filter(x => !game.cards.includes(x));
-const pending = live.filter(c => missing.includes(c.id.slice(6))).map(c => [c.name,'#card-'+c.key]);
+// Registration alone cannot detect revisions to cards that kept the same ID.
+const comparison=fs.mkdtempSync(path.join(root,'target','check-cards-'));
+function readCards(jarPath,folder) {
+    const cwd = path.join(comparison,folder);
+    fs.mkdirSync(cwd);
+    const name = 'wocai/localization/zhs/CardStrings.json';
+    const jar = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME,'bin','jar') : 'jar';
+    execFileSync(jar,['xf',path.resolve(jarPath),name,'wocai/cards','wocai/powers'],{cwd,windowsHide:true});
+    const file=path.join(cwd,name);
+    const descriptions=fs.existsSync(file) ? JSON.parse(fs.readFileSync(file,'utf8')) : {};
+    function classHash(folder,id,strings) {
+        const classes = path.join(cwd,'wocai',folder);
+        const files = fs.existsSync(classes) ? fs.readdirSync(classes) : [];
+        const hash=crypto.createHash('sha256').update(JSON.stringify(strings||null));
+        for(const entry of files.filter(n=>n===id+'.class'||n.startsWith(id+'$')).sort())
+            hash.update(fs.readFileSync(path.join(classes,entry)));
+        return hash.digest('hex');
+    }
+    return {
+        card: card=>classHash('cards',card.id.slice(6),descriptions[card.id]),
+        aim: classHash('powers','AimPower')
+    };
+}
+let changed, aimChanged;
+try {
+    const before=readCards(installed,'installed'),after=readCards(built,'built');
+    aimChanged=before.aim!==after.aim;
+    changed=live.filter(c=>!missing.includes(c.id.slice(6))&&before.card(c)!==after.card(c)).map(c=>c.id.slice(6));
+} finally {
+    fs.rmSync(comparison,{recursive:true,force:true});
+}
+const pending = live.filter(c => missing.includes(c.id.slice(6)) || changed.includes(c.id.slice(6)))
+    .map(c => [c.name,'#card-'+c.key]);
+if (aimChanged) pending.push(['瞄准无视格挡','#compare']);
 for (const row of relicRows) {
     if (!game.relics.includes(row[8].slice(6))) pending.push([row[1], '#' + row[0]]);
 }
@@ -54,9 +87,24 @@ if (latest.angels && !game.angels) {
 const retired = game.cards.filter(x => !registered.includes(x)).map(x => text['wocai:'+x]?.NAME || x);
 const date = new Date().toLocaleDateString('sv-SE');
 const hash = crypto.createHash('sha256').update(fs.readFileSync(installed)).digest('hex').slice(0,12).toUpperCase();
-const status = {date, game:hash, missing, pending, retired};
+const status = {date, game:hash, missing, changed, pending, retired};
 console.log('核对注册项',status);
+// Only copy selected review sizes from the installed package. The artwork itself stays git-ignored.
+function installedArt() {
+    const prefix = 'wocai/images/';
+    const files = read('docs/local-art.txt').split(/\r?\n/).filter(name =>
+        /^(?:cards\/(attack|skill|power)\/\w+_p|relics\/large\/\w+)\.png$/.test(name));
+    if (!files.length) return [];
+    const cwd = path.join(root, 'local-art', 'installed', hash);
+    fs.mkdirSync(cwd, {recursive:true});
+    const jar = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME,'bin','jar') : 'jar';
+    execFileSync(jar, ['xf', path.resolve(installed), ...files.map(name => prefix+name)],
+        {cwd, windowsHide:true});
+    return files.filter(name => fs.existsSync(path.join(cwd, prefix, name)));
+}
 if (process.argv.includes('--write')) {
+    status.art = installedArt();
+    console.log('本机图鉴预览',status.art.length,'张');
     const line = [date+' 核对游戏包 '+hash,
         pending.length ? '已实装，待安装　'+pending.map(x=>x[0]).join('、') : '本批新增内容已安装',
         retired.length ? '旧包仍有　'+retired.join('、') : '', '卡牌指令按源码列出。'].filter(Boolean).join('　·　');

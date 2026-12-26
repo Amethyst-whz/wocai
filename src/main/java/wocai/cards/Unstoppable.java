@@ -10,6 +10,7 @@ public class Unstoppable extends DuelCard {
 
     public Unstoppable() {
         super(ID, CardType.POWER, CardRarity.RARE, CardTarget.SELF, 1, false);
+        tags.add(CardTags.HEALING);
         baseMagicNumber = magicNumber = 3;
     }
 

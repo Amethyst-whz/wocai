@@ -2,6 +2,8 @@
 // 三列依次是普通、罕见、稀有。每条路线单独统计，已有起始牌不计入新增牌。
 const assert = require("node:assert/strict")
 const pools = [
+  {label:"三路调整 75", sizes:[26,35,14], shield:[6,4,0], release:[3,4,3]},
+  {label:"调整前 75", sizes:[26,35,14], shield:[6,4,0], release:[2,4,2]},
   {label:"首轮 35", sizes:[15,16,4], shield:[2,0,0], release:[1,1,0]},
   {label:"第二轮 43", sizes:[19,20,4], shield:[3,1,0], release:[2,2,0]},
   {label:"散手 48", sizes:[20,23,5], shield:[5,3,0], release:[2,2,0]},

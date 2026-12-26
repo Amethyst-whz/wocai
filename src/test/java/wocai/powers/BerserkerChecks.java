@@ -8,6 +8,10 @@ public class BerserkerChecks {
     }
 
     public static void main(String[] args) {
+        check(!AttackHistory.openingPair(0, false), "no energy on first attack");
+        check(AttackHistory.openingPair(1, true), "first two attacks adjacent");
+        check(!AttackHistory.openingPair(1, false) && !AttackHistory.openingPair(2, true),
+                "a broken pair cannot be repaired, and a third attack cannot pay again");
         check(canStart(false, 0) && !canStart(false, 1) && !canStart(true, 0), "only first card, once");
         check(!belowHalf(36,72) && belowHalf(35,72), "strict threshold");
         check(belowHalf(36,73) && !belowHalf(37,73), "odd max health");

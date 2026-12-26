@@ -11,6 +11,7 @@ public class Lawnmower extends DuelCard {
     public Lawnmower() {
         super(ID, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY, -1, false);
         baseDamage = damage = 8;
+        exhaust = true;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {

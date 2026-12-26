@@ -89,34 +89,26 @@ public final class HuaJinChecks {
         hits(12, 6, 2, 2);
         hits(12, 7, 2, 1);
         hits(12, 15, 1, 0);
-        int[] areaBonus = {0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 7, 8, 8, 9};
         for (int n = 0; n <= 60; ++n) {
-            check(HuaJinCounter.payment(n, Integer.MAX_VALUE) == n, "retained counter spends all");
+            int all = HuaJinCounter.payment(n, Integer.MAX_VALUE);
+            check(all == n, "X expends the balance once");
             for (boolean upgraded : new boolean[]{false, true}) {
-                int single = HuaJinCounter.payment(n, upgraded ? 8 : 6);
-                check(HuaJinCounter.borrowedGuard(single) == Math.min(n / 2, upgraded ? 4 : 3),
-                        "only paid points grant Hua Jin");
-                int area = HuaJinCounter.payment(n, upgraded ? 15 : 10);
-                check(HuaJinCounter.areaBonus(area) == areaBonus[Math.min(n, upgraded ? 15 : 10)],
-                        "area bonus " + n);
+                int cap = upgraded ? 9 : 6;
+                check(HuaJinCounter.borrowedGuard(all, upgraded) == Math.min(n / 2, cap),
+                        "Borrow Force caps defense, not damage");
+                int area = HuaJinCounter.payment(n, cap);
+                check(area == Math.min(n, cap), "one point per target, one payment");
                 int paid = HuaJinCounter.payment(n, upgraded ? 12 : 9);
                 int sum = 0;
-                for (int i = 0; i < 3; i++) sum += HuaJinCounter.punchBonus(paid, i, 3);
-                check(sum == Math.min(n, upgraded ? 12 : 9), "punches share one payment");
-                check(HuaJinCounter.punchDraw(paid) == Math.min(n / 4, upgraded ? 3 : 2),
-                        "draw once per four points");
+                for (int i = 0; i < 3; ++i)
+                    sum += HuaJinCounter.punchBonus(HuaJinCounter.farmersBonus(paid), i, 3);
+                check(sum == 2 * paid, "both bonus points distributed once");
             }
         }
-        check(HuaJinCounter.punchBonus(4, 0, 3) == 2 && HuaJinCounter.punchBonus(4, 1, 3) == 1
-                && HuaJinCounter.punchBonus(4, 2, 3) == 1, "4 points split 2/1/1");
-        int left = 10 - HuaJinCounter.payment(10, 6);
-        check(left == 4 && 3 + HuaJinCounter.areaBonus(left) == 5, "single before area");
-        check(left - HuaJinCounter.payment(left, 10) == 0, "use remainder");
-        int first = HuaJinCounter.payment(12, 8);
-        check(HuaJinCounter.borrowedGuard(first) == 4 && HuaJinCounter.punchDraw(12 - first) == 1,
-                "Borrow Force first");
-        check(HuaJinCounter.punchDraw(12) == 3 && HuaJinCounter.borrowedGuard(0) == 0,
-                "Farmers Fists first");
+        check(HuaJinCounter.punchBonus(8, 0, 3) == 3 && HuaJinCounter.punchBonus(8, 1, 3) == 3
+                && HuaJinCounter.punchBonus(8, 2, 3) == 2, "4 spent splits 3/3/2");
+        int left = 50 - HuaJinCounter.payment(50, 6);
+        check(left == 44 && HuaJinCounter.payment(left, Integer.MAX_VALUE) == 44, "area then X");
         check(HuaJinCounter.payment(6, 6) == 6, "exact payment");
         check(HuaJinCounter.payment(12, 10) == 10, "remainder");
         HuaJinCounter retained = new HuaJinCounter();

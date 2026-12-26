@@ -72,8 +72,8 @@
   },
   "wocai:FlyingStone": {
     "NAME": "飞石脱手",
-    "DESCRIPTION": "给予 !M! 层 wocai:瞄准 。 NL 若目标意图攻击，本回合使其失去 1 点 力量 。",
-    "UPGRADE_DESCRIPTION": "给予 !M! 层 wocai:瞄准 。 NL 若目标意图攻击，本回合使其失去 2 点 力量 。"
+    "DESCRIPTION": "给予 !M! 层 wocai:瞄准 。本回合打过攻击牌则多给4层。 NL 若目标意图攻击，本回合使其失去 1 点 力量 。",
+    "UPGRADE_DESCRIPTION": "给予 !M! 层 wocai:瞄准 。本回合打过攻击牌则多给4层。 NL 若目标意图攻击，本回合使其失去 2 点 力量 。"
   },
   "wocai:Strike_YeLin": {
     "NAME": "打击",
@@ -124,7 +124,7 @@
   },
   "wocai:Lawnmower": {
     "NAME": "除草机之刑",
-    "DESCRIPTION": "对一名敌人造成 !D! 点伤害 X 次。"
+    "DESCRIPTION": "对一名敌人造成 !D! 点伤害 X 次。 NL 消耗 。"
   },
   "wocai:IronShoulder": {
     "NAME": "铁山靠",
@@ -160,14 +160,14 @@
   },
   "wocai:NumbPain": {
     "NAME": "无痛无惧",
-    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 模式下改为获得 !M! 点 格挡 ，下回合开始时失去3点生命。",
+    "DESCRIPTION": "获得 !B! 点 格挡 。 NL wocai:狂战士 模式下改为获得 !M! 点。若此时生命不低于一半，下回合失去3点生命。",
     "EXTENDED_DESCRIPTION": [
-      "获得 !B! 点 格挡 。 NL 下回合开始时失去3点生命。"
+      "获得 !B! 点 格挡 。 NL 若当前生命不低于一半，下回合失去3点生命。"
     ]
   },
   "wocai:Unstoppable": {
     "NAME": "挡我者死",
-    "DESCRIPTION": "每回合打出的前2张攻击牌各使你获得 !M! 点 格挡 。"
+    "DESCRIPTION": "每回合前2张攻击牌各获得 !M! 点 格挡 。 NL wocai:狂战士 模式下，受伤时首次触发还回复5点生命。"
   },
   "wocai:LightParry": {
     "NAME": "轻轻一拨",
@@ -175,7 +175,7 @@
   },
   "wocai:RedirectForce": {
     "NAME": "顺水推舟",
-    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。"
+    "DESCRIPTION": "获得 !B! 点 wocai:化劲 。 NL 将抽牌堆中最靠上的1张 wocai:发劲 牌置于牌堆顶。"
   },
   "wocai:DisarmCounter": {
     "NAME": "反手夺械",
@@ -183,12 +183,12 @@
   },
   "wocai:BorrowForce": {
     "NAME": "借力打力",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。每消耗2点，获得1点 wocai:化劲 。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。每消耗2点，获得1点 wocai:化劲 ，最多6点。",
+    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。每消耗2点，获得1点 wocai:化劲 ，最多9点。"
   },
   "wocai:CollateralDamage": {
     "NAME": "殃及池鱼",
-    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 ：额外伤害为消耗量的60%。",
-    "UPGRADE_DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 ：额外伤害为消耗量的60%。"
+    "DESCRIPTION": "对所有敌人造成 !D! 点伤害。 NL wocai:发劲 。"
   },
   "wocai:Instinct": {
     "NAME": "融入本能",
@@ -213,11 +213,11 @@
   },
   "wocai:DiaryHero": {
     "NAME": "瞬间三杀",
-    "DESCRIPTION": "对目标造成 !D! 点伤害，对其他敌人各造成 !M! 点伤害。"
+    "DESCRIPTION": "对目标造成 !D! 点伤害，对至多2名其他敌人各造成 !M! 点伤害。"
   },
   "wocai:PincerAttack": {
     "NAME": "前后夹击",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 若本回合上一张打出的是叶麟牌，再造成5点伤害。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。若上一张是叶麟牌，伤害增加5点。"
   },
   "wocai:LifelongRival": {
     "NAME": "一生的宿敌",
@@ -265,7 +265,7 @@
   },
   "wocai:KillingIntent": {
     "NAME": "纯粹的杀意",
-    "DESCRIPTION": "每回合打出第2张攻击牌时，获得 [R] 。 NL 不叠加。"
+    "DESCRIPTION": "每回合前2张攻击牌若连续打出，获得 [R] 。 NL 不叠加。"
   },
   "wocai:YieldForce": {
     "NAME": "卸力",
@@ -292,7 +292,7 @@
   },
   "wocai:RibKick": {
     "NAME": "肋下追踢",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。若本回合上一张牌消耗过发劲，耗能为0。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL wocai:发劲 。有可用发劲或上一张牌消耗过发劲时，耗能为0。"
   },
   "wocai:PenetratingPalm": {
     "NAME": "浸透劲",
@@ -310,9 +310,9 @@
   },
   "wocai:FarmersFists": {
     "NAME": "农夫三拳",
-    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 。每消耗4点，抽1张牌。",
+    "DESCRIPTION": "造成 !D! 点伤害3次。 NL wocai:发劲 ：每点增加2点总伤害。",
     "EXTENDED_DESCRIPTION": [
-      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 。每消耗4点，抽1张牌。"
+      "依次造成 !D! 、%d、%d 点伤害。 NL wocai:发劲 ：每点增加2点总伤害。"
     ]
   },
   "wocai:Intercept": {
@@ -333,7 +333,8 @@
   },
   "wocai:SideBySide": {
     "NAME": "并肩作战",
-    "DESCRIPTION": "每打出1张攻击牌，获得2点 wocai:化劲 。 NL 每打出1张提供 格挡 或 wocai:化劲 的技能牌，对随机敌人造成3点伤害。"
+    "DESCRIPTION": "每打出1张攻击牌，获得4点 wocai:化劲 。 NL 每打出1张提供 格挡 或 wocai:化劲 的技能牌，对随机敌人造成3点伤害。",
+    "UPGRADE_DESCRIPTION": "固有 。 NL 每打出1张攻击牌，获得4点 wocai:化劲 。 NL 每打出1张提供 格挡 或 wocai:化劲 的技能牌，对随机敌人造成3点伤害。"
   },
   "wocai:MayICapture": {
     "NAME": "我能吃掉这个子吗？",
@@ -422,7 +423,8 @@
   },
   "wocai:ChalkTip": {
     "NAME": "粉笔头",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 若目标已有 wocai:瞄准 ，抽1张牌。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 给予3层 wocai:瞄准 。若目标原本已有瞄准，抽1张牌。",
+    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害。 NL 给予5层 wocai:瞄准 。若目标原本已有瞄准，抽1张牌。"
   },
   "wocai:PoliceThrow": {
     "NAME": "警用过肩摔",
@@ -459,7 +461,8 @@
   },
   "wocai:FlyingDance": {
     "NAME": "飞天之舞",
-    "DESCRIPTION": "造成 !D! 点伤害。 NL 本回合你每造成过1次伤害，此牌伤害增加 !M! 点。 NL 消耗 。"
+    "DESCRIPTION": "造成 !D! 点伤害。 NL 本场战斗你此前每造成1次伤害，伤害增加2点。 NL wocai:发劲 。 消耗 。",
+    "UPGRADE_DESCRIPTION": "造成 !D! 点伤害。 NL 本场战斗你此前每造成1次伤害，伤害增加3点。 NL wocai:发劲 。 消耗 。"
   },
   "wocai:SafeExtraction": {
     "NAME": "逃出生天",

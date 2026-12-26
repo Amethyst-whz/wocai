@@ -15,9 +15,12 @@ public class DiaryHero extends DuelCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         hit(player, target, damage);
+        int remaining = 2;
         for (AbstractMonster other : AbstractDungeon.getMonsters().monsters) {
-            if (other != target && !other.isDeadOrEscaped() && !other.halfDead)
+            if (other != target && !other.isDeadOrEscaped() && !other.halfDead) {
                 hit(player, other, secondaryDamage(other, magicNumber));
+                if (--remaining == 0) break;
+            }
         }
     }
 

@@ -88,11 +88,8 @@ public final class HuaJinCounter {
     }
 
     /** Each reward uses the points actually spent on this card, without carry. */
-    public static int borrowedGuard(int paid) { return paid / 2; }
-    public static int punchDraw(int paid) { return paid / 4; }
-
-    /** Round once before applying Strength and per-target modifiers. */
-    public static int areaBonus(int paid) { return Math.round(0.6f * paid); }
+    public static int borrowedGuard(int paid, boolean upgraded) { return Math.min(paid / 2, upgraded ? 9 : 6); }
+    public static int farmersBonus(int paid) { return paid * 2; }
 
     /** Cycle extra points from the first punch, giving earlier hits the remainder. */
     public static int punchBonus(int bonus, int index, int count) {
