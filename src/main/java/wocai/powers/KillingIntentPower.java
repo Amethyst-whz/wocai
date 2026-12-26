@@ -14,7 +14,7 @@ public class KillingIntentPower extends DuelPower {
 
     @Override public void onPlayCard(AbstractCard card, AbstractMonster target) {
         // onPlayCard precedes insertion into cardsPlayedThisTurn.
-        if (card.type != AbstractCard.CardType.ATTACK || !AttackHistory.openingPair()) return;
+        if (card.type != AbstractCard.CardType.ATTACK || !AttackHistory.inOpeningChain()) return;
         flash();
         addToBot(new GainEnergyAction(1));
     }

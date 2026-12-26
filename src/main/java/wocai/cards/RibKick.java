@@ -9,11 +9,9 @@ public class RibKick extends FaJinAttack {
     }
 
     @Override public boolean freeToPlay() {
-        // The action manager snapshots freeToPlayOnce before appending this card.
-        // When energy is billed after removal, this kick cannot discount itself.
         return super.freeToPlay() || (AbstractDungeon.player != null
-                && AbstractDungeon.player.hand.contains(this) && (lastCardSpentJin()
-                || (canRelease(AbstractDungeon.player) && FaJinCountPower.balance(AbstractDungeon.player) > 0)));
+                && AbstractDungeon.player.hand.contains(this) && canRelease(AbstractDungeon.player)
+                && FaJinCountPower.balance(AbstractDungeon.player) > 0);
     }
 
     @Override public void upgrade() {

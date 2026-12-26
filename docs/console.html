@@ -30,8 +30,9 @@ article h2{margin-top:0}ol{margin:0;padding-left:22px}li+li{margin-top:6px}
 <main>
 <header><img src="../src/main/resources/wocai/images/relics/blackGold.png" alt="运通黑卡"><div><small>我才 · 叶麟　/　SLAY THE SPIRE Ⅰ</small><h1>实机测试指令</h1></div></header>
 <p>用叶麟开测试局。按 <kbd>&#96;</kbd> 打开 BaseMod 控制台，按 <kbd>Ctrl</kbd> + <kbd>V</kbd> 粘贴一条命令，按 <kbd>Enter</kbd> 执行。切换房间或幕会中断当前流程。</p>
-<p id="installInfo"><!--build-state-->2026-12-26 核对游戏包 63E65830F342　·　已实装，待安装　发劲　·　卡牌指令按源码列出。<!--end-build-state--></p>
+<p id="installInfo"><!--build-state-->2026-12-26 核对游戏包 D08276EC8C13　·　本批新增内容已安装　·　卡牌指令按源码列出。<!--end-build-state--></p>
 <h2>卡牌</h2>
+<p><a href="card-review.html#installed-cards">对照本次实测的 16 张牌</a>　新开叶麟应自带「化劲」和「发劲」。旧档中的「前后夹击」「凑个整」仍可读取。</p>
 <p>战斗中选「手牌」可以立即试用。选「牌组」会把牌加入本局永久牌组。升级版命令末尾的两个 1 分别表示一张、升级一次。</p>
 <div class="controls">
 <select id="target" aria-label="添加位置"><option value="hand">加入手牌</option><option value="deck">加入牌组</option></select>
@@ -64,19 +65,19 @@ const groups = [
 ["宫彩彩 · 常规奖励",[["我能吃掉这个子吗？","wocai:MayICapture"],["杀人小夜曲","wocai:KillerSerenade"],["虔诚祈祷","wocai:QuietPrayer"]]],
 ["宫彩彩 · 祈祷后续（战斗生成）",[["吸引力定律","wocai:LawOfAttraction"],["心愿成真","wocai:WishGranted"]]],
 ["阴阳散手 · 部分抵挡与连携",[["陪练","wocai:Sparring"],["截击","wocai:Intercept"],["以柔克刚","wocai:YieldToForce"],["绵绵不绝","wocai:EndlessFlow"],["并肩作战","wocai:SideBySide"]]],
-["狂战士 · 受击与连击",[["扫堂腿","wocai:LegSweep"],["人肉盾牌","wocai:HumanShield"],["断片","wocai:Blackout"],["残血反杀","wocai:LastStand"],["凑个整","wocai:RoundTen"],["怒意释放","wocai:RageRelease"]]],
+["狂战士 · 受击与连击",[["扫堂腿","wocai:LegSweep"],["人肉盾牌","wocai:HumanShield"],["断片","wocai:Blackout"],["残血反杀","wocai:LastStand"],["怒意释放","wocai:RageRelease"]]],
 ["阴阳散手 · 新增四张",[["铁板桥","wocai:IronBridge"],["连退五步","wocai:FiveStepRetreat"],["肋下追踢","wocai:RibKick"],["浸透劲","wocai:PenetratingPalm"]]],
 ["狂战士与阴阳散手",[["纯粹的杀意","wocai:KillingIntent"],["卸力","wocai:YieldForce"],["拆招","wocai:CounterMove"],["后发先至","wocai:DelayedCounter"],["农夫三拳","wocai:FarmersFists"],["饱含愤怒之拳","wocai:FistOfFury"]]],
-["叶麟 · 街头格斗",[["铁血孤狼","wocai:LoneWolf"],["除草机之刑","wocai:Lawnmower"],["断骨飞踢","wocai:BoneBreakingKick"],["膝撞","wocai:KneeStrike"],]],
+["叶麟 · 街头格斗",[["刑部五虎","wocai:FiveTigers"],["铁血孤狼","wocai:LoneWolf"],["除草机之刑","wocai:Lawnmower"],["断骨飞踢","wocai:BoneBreakingKick"],["膝撞","wocai:KneeStrike"],]],
 ["叶麟 · 狂战士",[["卖个破绽","wocai:OpeningGambit"],["血海尸山","wocai:SeaOfBlood"],["无痛无惧","wocai:NumbPain"],["挡我者死","wocai:Unstoppable"]]],
 ["叶麟 · 阴阳散手",[["顺水推舟","wocai:RedirectForce"],["借力打力","wocai:BorrowForce"],["殃及池鱼","wocai:CollateralDamage"],["融入本能","wocai:Instinct"]]],
-["任小芹",[["分筋错骨手","wocai:JointLock"],["手刀","wocai:QuickChop"],["祸水东引","wocai:Diversion"],["瞬间三杀","wocai:DiaryHero"],["前后夹击","wocai:PincerAttack"]]],
+["任小芹",[["分筋错骨手","wocai:JointLock"],["手刀","wocai:QuickChop"],["祸水东引","wocai:Diversion"],["瞬间三杀","wocai:DiaryHero"]]],
  ['初始牌', [['打击','wocai:Strike_YeLin'],['防御','wocai:DefendYeLin'],['化劲','wocai:HuaJin'],['发劲','wocai:OpeningStrike']]],
  ['遗物生成', [['狂战士模式','wocai:BerserkerMode'],['清醒狂战士','wocai:ClearBerserker']]],
  ['舒莎', [['准星偏了一度','wocai:OffCenter'],['两本相册','wocai:TwoAlbums'],['接住！','wocai:CatchThis'],['有备无患','wocai:StockUp'],['鹰眼','wocai:EagleEye'],['没让你当打手！','wocai:ComeToYourSenses'],['暂停体委职务','wocai:MedicalLeave'],['飞石脱手','wocai:FlyingStone'],['袖中飞镖','wocai:SleeveDarts'],['抱枕？！','wocai:HugPillow'],['无名的子弹','wocai:NamelessBullet'],['警用左轮（事件牌）','wocai:PoliceRevolver'],['土豆炖牛肉（事件牌）','wocai:BeefStew']]],
  ['小茵', [['驻留程序（商店牌）','wocai:ResidentProgram']]],
  ['庄妮', [['吐血给你们看','wocai:BloodBluff'],['西瓜别跑','wocai:RunawayMelon'],['后门','wocai:Backdoor'],['爱情魔药','wocai:LovePotion']]],
- ['艾米与彭透斯', [['艾米的委托','wocai:AmyCommission'],['彭透斯，动手！','wocai:PentosStrike'],['这是小费！','wocai:JustATip'],["你不准死","wocai:DontYouDie"],["所有人火力全开！","wocai:AllOutFire"],["唯一的保镖","wocai:OnlyBodyguard"]]],
+ ['艾米与彭透斯', [['艾米的委托','wocai:AmyCommission'],['解决他们','wocai:DealWithThem'],['彭透斯，动手！','wocai:PentosStrike'],['这是小费！','wocai:JustATip'],["你不准死","wocai:DontYouDie"],["所有人火力全开！","wocai:AllOutFire"],["唯一的保镖","wocai:OnlyBodyguard"]]],
  ['苏巧', [['一杯不落','wocai:CatchEveryCup']]]
 ];
 const get=id=>document.getElementById(id);

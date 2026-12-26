@@ -3,7 +3,7 @@ package wocai.cards;
 import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
-import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
+import com.megacrit.cardcrawl.actions.GameActionManager;
 import com.megacrit.cardcrawl.localization.CardStrings;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
@@ -25,13 +25,11 @@ public class BerserkerMode extends CharacterCard {
         exhaust = true;
     }
 
-    protected boolean requiresFirst() { return true; }
     protected BerserkerRules.Mode mode() { return BerserkerRules.Mode.ORDINARY; }
 
     @Override public boolean canUse(AbstractPlayer player, AbstractMonster target) {
-        int played = AbstractDungeon.actionManager == null ? 0 : AbstractDungeon.actionManager.cardsPlayedThisTurn.size();
         boolean active = BerserkerModePower.active(player);
-        if (!BerserkerRules.canStart(active, requiresFirst() ? played : 0)) {
+        if (!BerserkerRules.canStart(active, mode(), GameActionManager.damageReceivedThisTurn)) {
             cantUseMessage = TEXT.EXTENDED_DESCRIPTION[active ? 1 : 0];
             return false;
         }
@@ -40,7 +38,7 @@ public class BerserkerMode extends CharacterCard {
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         // Also guard forced plays that bypass canUse.
-        if ((!requiresFirst() || AbstractDungeon.actionManager.cardsPlayedThisTurn.size() <= 1) && !BerserkerModePower.active(player))
+        if (BerserkerRules.canStart(BerserkerModePower.active(player), mode(), GameActionManager.damageReceivedThisTurn))
             addToBot(new ApplyPowerAction(player, player, new BerserkerModePower(player, mode())));
     }
 

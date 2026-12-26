@@ -10,7 +10,7 @@ import com.megacrit.cardcrawl.powers.ArtifactPower;
 import wocai.enums.YeLinEnums;
 import wocai.powers.AimPower;
 
-public class OffCenter extends DuelCard {
+public class OffCenter extends DuelCard implements AimCard {
     public static final String ID = "wocai:OffCenter";
 
     public OffCenter() {

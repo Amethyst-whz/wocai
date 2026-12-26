@@ -6,10 +6,10 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 import wocai.powers.EagleEyePower;
 
-public class EagleEye extends DuelCard {
+public class EagleEye extends DuelCard implements AimCard {
     public EagleEye() {
         super("wocai:EagleEye", CardType.POWER, CardRarity.RARE, CardTarget.SELF, 2, YeLinEnums.SHU_SHA);
-        baseMagicNumber = magicNumber = 6;
+        baseMagicNumber = magicNumber = 8;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
@@ -19,6 +19,6 @@ public class EagleEye extends DuelCard {
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        upgradeMagicNumber(3);
+        upgradeMagicNumber(4);
     }
 }

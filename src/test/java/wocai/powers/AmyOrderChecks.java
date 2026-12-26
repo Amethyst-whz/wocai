@@ -61,6 +61,21 @@ public final class AmyOrderChecks {
         book.play(false, true, true, "YE_LIN");
         book.finish();
         check(book.play(false, true, true, "YE_LIN").isEmpty() && book.pending().isEmpty(), "no carry");
+        book.issue(EXPOSE, 2);
+        book.issue(ATTACKS, 6);
+        check(book.play(true, false, true, "YE_LIN").isEmpty(), "first attack advances both");
+        check(book.hit().isEmpty() && book.hit().isEmpty(), "hits do not count as cards");
+        check(book.play(false, true, false, "AMY").isEmpty(), "intervening skill allowed");
+        done = book.play(true, false, false, "AMY");
+        check(done.size() == 2 && done.get(0).kind == EXPOSE && done.get(0).reward == 2
+                && done.get(1).kind == ATTACKS && done.get(1).reward == 6, "both rewards");
+        check(book.play(true, false, false, null).isEmpty(), "no repeated vulnerability");
+        book.issue(EXPOSE, 1);
+        check(book.assist(book.pending().get(0)).get(0).reward == 1, "assist grants base vulnerability");
+        book.finish();
+        AmyOrders.Tips shared = new AmyOrders.Tips();
+        shared.complete(EXPOSE);
+        check(shared.activate() == 10 && shared.complete(ATTACKS) == 0, "two attacks share a tip");
         AmyOrders.Tips tips = new AmyOrders.Tips();
         check(tips.complete(TEAM) == 0 && tips.complete(TEAM) == 0, "record before playing tips");
         check(tips.activate() == 10 && tips.activate() == 0, "one payout even with duplicate tips");
@@ -68,7 +83,7 @@ public final class AmyOrderChecks {
         int total = 20;
         for (int i = 0; i < 20; i++)
             for (AmyOrders.Kind k : AmyOrders.Kind.values()) total += tips.complete(k);
-        check(total == AmyOrders.Kind.values().length * 10, "bounded gold");
+        check(total == 70, "bounded gold");
         check(new AmyOrders.Tips().activate() == 0, "fresh combat");
         for (int i = 1; i <= 30; i++) {
             check((wocai.relics.SupportClock.untilVolley(i) == 0) == (i % 5 == 3), "volley turn " + i);

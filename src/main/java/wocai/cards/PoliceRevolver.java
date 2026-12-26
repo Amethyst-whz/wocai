@@ -7,7 +7,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 import wocai.powers.AimPower;
 
-public class PoliceRevolver extends CharacterCard {
+public class PoliceRevolver extends CharacterCard implements AimCard {
     public static final String ID = "wocai:PoliceRevolver";
     private static final CardStrings TEXT = CardCrawlGame.languagePack.getCardStrings(ID);
 

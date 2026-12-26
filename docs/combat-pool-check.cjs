@@ -2,6 +2,8 @@
 // 三列依次是普通、罕见、稀有。每条路线单独统计，已有起始牌不计入新增牌。
 const assert = require("node:assert/strict")
 const pools = [
+  {label:"艾米威慑 75", sizes:[26,35,14], shield:[6,4,0], release:[2,4,3]},
+  {label:"出牌顺序调整 74", sizes:[25,35,14], shield:[6,4,0], release:[2,4,3]},
   {label:"三路调整 75", sizes:[26,35,14], shield:[6,4,0], release:[3,4,3]},
   {label:"调整前 75", sizes:[26,35,14], shield:[6,4,0], release:[2,4,2]},
   {label:"首轮 35", sizes:[15,16,4], shield:[2,0,0], release:[1,1,0]},
@@ -84,11 +86,14 @@ function evaluate(pool,a,b,fights) {
 }
 // 普通战三选一，统计奖励里见过的牌，不计初始、商店、药水与事件。
 for(const fights of [3,6]){
-  const [vulnerable,weak]=evaluate(pools[0],[1,2,0],[0,2,0],fights)
+  // 解决他们与刑部五虎同时挂两种减益，分开求边际概率，避免把同一张牌算成两个牌位。
+  const seen=counts=>evaluate(pools[0],counts,[0,0,0],fights)[0]
+  const vulnerable=seen([2,2,1]), weak=seen([2,2,1])
   console.log(fights+" 场见易伤 / 虚弱", [vulnerable,weak].map(p=>(100*p).toFixed(1)+"%").join(" / "))
 }
-const current = pools.find(p=>p.label==="伙伴改版 76");
-for(const issuers of [[0,2,1],[2,3,1]]) {
+const current = pools[0];
+// 现行命令来源，普通三张、罕见四张、稀有一张。对比同池中缺少解决他们的情况。
+for(const issuers of [[2,4,1],[3,4,1]]) {
   const rate=evaluate(current,issuers,[0,0,0],6)[0];
   console.log("前六场见发令牌",issuers.join("/"),(rate*100).toFixed(1)+"%");
 }

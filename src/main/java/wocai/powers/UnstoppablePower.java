@@ -22,7 +22,6 @@ public class UnstoppablePower extends DuelPower {
 
     @Override public void onPlayCard(AbstractCard card, AbstractMonster target) {
         if (card.type != AbstractCard.CardType.ATTACK) return;
-        if (AttackHistory.count() >= 2) return;
         flash();
         addToBot(new GainBlockAction(owner, owner, amount));
         if (!recovered && owner.currentHealth < owner.maxHealth && BerserkerModePower.active(owner)) {

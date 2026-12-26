@@ -7,7 +7,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 import wocai.powers.AimPower;
 
-public class LaserSight extends DuelCard {
+public class LaserSight extends DuelCard implements AimCard {
     public static final String ID = "wocai:LaserSight";
 
     public LaserSight() {

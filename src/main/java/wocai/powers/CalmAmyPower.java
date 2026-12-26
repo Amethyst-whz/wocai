@@ -106,6 +106,9 @@ public class CalmAmyPower extends AbstractPower {
             int bonus = tips.complete(order.kind);
             if (bonus > 0) addToBot(new GainGoldAction(bonus));
             switch (order.kind) {
+                case EXPOSE:
+                    DuelCard.weakenAndExposeAll(player, 0, n);
+                    break;
                 case ATTACKS:
                     addToBot(new DamageAllEnemiesAction(player, DamageInfo.createDamageMatrix(n, true),
                             DamageInfo.DamageType.THORNS, AttackEffect.BLUNT_HEAVY));
@@ -150,6 +153,7 @@ public class CalmAmyPower extends AbstractPower {
             case MIX:    return t[4 + o.progress()];
             case TEAM:   return String.format(t[7], o.progress());
             case EXTRACT: return String.format(t[10], o.progress(), o.reward);
+            case EXPOSE: return String.format(t[11], o.progress(), o.reward);
             default: throw new AssertionError(o.kind);
         }
     }

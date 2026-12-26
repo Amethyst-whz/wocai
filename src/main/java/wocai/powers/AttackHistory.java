@@ -7,14 +7,12 @@ import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 public final class AttackHistory {
     private AttackHistory() {}
 
-    static boolean openingPair() {
-        java.util.List<AbstractCard> history = AbstractDungeon.actionManager.cardsPlayedThisTurn;
-        return openingPair(count(), !history.isEmpty()
-                && history.get(history.size() - 1).type == AbstractCard.CardType.ATTACK);
+    static boolean inOpeningChain() {
+        return inOpeningChain(AbstractDungeon.actionManager.cardsPlayedThisTurn.size(), count());
     }
 
-    static boolean openingPair(int previousAttacks, boolean previousIsAttack) {
-        return previousAttacks == 1 && previousIsAttack;
+    static boolean inOpeningChain(int played, int attacks) {
+        return played > 0 && played == attacks;
     }
 
     public static int count() {

@@ -6,8 +6,10 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.powers.RoundTenPower;
 
 public class RoundTen extends DuelCard {
+    public static final String ID = "wocai:RoundTen";
+
     public RoundTen() {
-        super("wocai:RoundTen", CardType.POWER, CardRarity.RARE, CardTarget.SELF, 1, false);
+        super(ID, CardType.POWER, CardRarity.RARE, CardTarget.SELF, 1, false);
         baseMagicNumber = magicNumber = 20;
     }
 

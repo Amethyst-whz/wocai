@@ -76,7 +76,7 @@ try {
 }
 const pending = live.filter(c => missing.includes(c.id.slice(6)) || changed.includes(c.id.slice(6)))
     .map(c => [c.name,'#card-'+c.key]);
-if (aimChanged) pending.push(['瞄准无视格挡','#compare']);
+if (aimChanged) pending.push(['瞄准结算与接住！联动','#compare']);
 for (const row of relicRows) {
     if (!game.relics.includes(row[8].slice(6))) pending.push([row[1], '#' + row[0]]);
 }

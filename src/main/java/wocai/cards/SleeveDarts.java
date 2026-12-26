@@ -5,7 +5,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
 import wocai.powers.AimPower;
 
-public class SleeveDarts extends DuelCard {
+public class SleeveDarts extends DuelCard implements AimCard {
     public static final String ID = "wocai:SleeveDarts";
 
     public SleeveDarts() {

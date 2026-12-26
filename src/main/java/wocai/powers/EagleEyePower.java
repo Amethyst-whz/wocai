@@ -21,7 +21,7 @@ public class EagleEyePower extends DuelPower {
 
     @Override public void updateDescription() {
         String[] parts = CardCrawlGame.languagePack.getPowerStrings(ID).DESCRIPTIONS;
-        description = parts[0] + amount + parts[1] + (3 * copies) + parts[2];
+        description = parts[0] + amount + parts[1] + (4 * copies) + parts[2];
     }
 
     void aim(AbstractPlayer player, boolean attacked, boolean scried) {
@@ -29,6 +29,6 @@ public class EagleEyePower extends DuelPower {
         flash();
         // Independent applications so one Artifact only blocks the first bonus.
         if (!attacked) AimPower.markAll(player, amount);
-        if (scried) AimPower.markAll(player, 3 * copies);
+        if (scried) AimPower.markAll(player, 4 * copies);
     }
 }

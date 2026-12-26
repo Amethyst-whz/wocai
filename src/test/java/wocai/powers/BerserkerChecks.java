@@ -8,11 +8,12 @@ public class BerserkerChecks {
     }
 
     public static void main(String[] args) {
-        check(!AttackHistory.openingPair(0, false), "no energy on first attack");
-        check(AttackHistory.openingPair(1, true), "first two attacks adjacent");
-        check(!AttackHistory.openingPair(1, false) && !AttackHistory.openingPair(2, true),
-                "a broken pair cannot be repaired, and a third attack cannot pay again");
-        check(canStart(false, 0) && !canStart(false, 1) && !canStart(true, 0), "only first card, once");
+        check(!AttackHistory.inOpeningChain(0, 0), "first attack");
+        check(AttackHistory.inOpeningChain(1, 1) && AttackHistory.inOpeningChain(2, 2), "AAA returns two");
+        check(!AttackHistory.inOpeningChain(2, 1) && !AttackHistory.inOpeningChain(3, 2), "non-attack breaks chain for turn");
+        check(canStart(false, Mode.ORDINARY, 0) && !canStart(false, Mode.ORDINARY, 1), "damage this turn");
+        check(canStart(false, Mode.CLEAR, 1) && !canStart(true, Mode.CLEAR, 0)
+                && !canStart(true, Mode.ORDINARY, 0), "clear ignores damage, no re-entry");
         check(!belowHalf(36,72) && belowHalf(35,72), "strict threshold");
         check(belowHalf(36,73) && !belowHalf(37,73), "odd max health");
         check((int)damage(6,72,72) == 8 && (int)damage(6,35,72) == 10, "strike");

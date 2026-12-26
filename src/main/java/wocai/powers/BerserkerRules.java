@@ -31,8 +31,8 @@ public final class BerserkerRules {
         return active ? (Math.max(0, limit - paid) + 2) / 3 : 0;
     }
 
-    public static boolean canStart(boolean active, int earlierCards) {
-        return !active && earlierCards == 0;
+    public static boolean canStart(boolean active, Mode mode, int damageThisTurn) {
+        return !active && (mode != Mode.ORDINARY || damageThisTurn == 0);
     }
 
     public static final class Hits {

@@ -8,7 +8,8 @@ import java.util.List;
 public final class AmyOrders {
     public enum Kind {
         ATTACKS("PentosStrike"), HITS("AllOutFire"), COMMISSION("AmyCommission"),
-        YELIN("EasyToFool"), MIX("LeftAndRight"), TEAM("CommanderAmy"), EXTRACT("SafeExtraction");
+        YELIN("EasyToFool"), MIX("LeftAndRight"), TEAM("CommanderAmy"), EXTRACT("SafeExtraction"),
+        EXPOSE("DealWithThem");
 
         final String card;
         Kind(String card) { this.card = "wocai:" + card; }
@@ -29,6 +30,7 @@ public final class AmyOrders {
 
         private boolean play(boolean attack, boolean skill, boolean yeLin, String character) {
             switch (kind) {
+                case EXPOSE:
                 case ATTACKS: return attack && ++progress == 2;
                 case EXTRACT: return skill && ++progress == 2;
                 case COMMISSION: return attack;
@@ -94,7 +96,8 @@ public final class AmyOrders {
         }
 
         public int complete(Kind kind) {
-            return done.add(kind) && active ? 10 : 0;
+            // Different rewards, same requirement: two attacks earn one tip per battle.
+            return done.add(kind == Kind.EXPOSE ? Kind.ATTACKS : kind) && active ? 10 : 0;
         }
     }
 }

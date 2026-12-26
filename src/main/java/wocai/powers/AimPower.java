@@ -18,6 +18,7 @@ import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import com.megacrit.cardcrawl.powers.AbstractPower;
 
 import java.util.Collections;
+import java.util.IdentityHashMap;
 
 /** One block-piercing shot per marked enemy at the end of the player's turn. */
 public class AimPower extends DuelPower {
@@ -40,12 +41,27 @@ public class AimPower extends DuelPower {
     // Track the actual vanilla scry action, including scries before Eagle Eye was played.
     @SpirePatch(clz = AbstractPlayer.class, method = SpirePatch.CLASS)
     public static class History {
+        // Only the exact card retrieved by Catch This, never another copy of its ID.
+        public static SpireField<IdentityHashMap<AbstractCard, Integer>> retrieved = new SpireField<>(IdentityHashMap::new);
         public static SpireField<Boolean> scried = new SpireField<>(() -> false);
     }
 
     @SpirePatch(clz = AbstractPlayer.class, method = "preBattlePrep")
     public static class Reset {
-        public static void Prefix(AbstractPlayer player) { History.scried.set(player, false); }
+        public static void Prefix(AbstractPlayer player) { clearHistory(player); }
+    }
+
+    private static void clearHistory(AbstractPlayer player) {
+        History.scried.set(player, false);
+        History.retrieved.get(player).clear();
+    }
+
+    public static void onCardUsed(AbstractPlayer player, AbstractCard card) {
+        if (player == null) return;
+        Integer bonus = History.retrieved.get(player).remove(card);
+        if (bonus != null && !AbstractDungeon.getMonsters().areMonstersBasicallyDead()) {
+            mark(player, AbstractDungeon.getMonsters().getRandomMonster(null, true, AbstractDungeon.cardRandomRng), bonus);
+        }
     }
 
     @SpirePatch(clz = ScryAction.class, method = "update")
@@ -59,7 +75,7 @@ public class AimPower extends DuelPower {
             if (creature != AbstractDungeon.player) return;
             AbstractPlayer player = AbstractDungeon.player;
             boolean scried = History.scried.get(player);
-            History.scried.set(player, false);
+            clearHistory(player);
             EagleEyePower eye = (EagleEyePower) player.getPower(EagleEyePower.POWER_ID);
             if (eye != null) {
                 boolean attacked = AbstractDungeon.actionManager.cardsPlayedThisTurn.stream()

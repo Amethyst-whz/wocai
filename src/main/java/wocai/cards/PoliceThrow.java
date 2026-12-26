@@ -15,18 +15,20 @@ public class PoliceThrow extends DuelCard {
     public PoliceThrow() {
         super(ID, CardType.ATTACK, CardRarity.UNCOMMON, CardTarget.ENEMY, 1, YeLinEnums.SHU_SHA);
         baseDamage = damage = 6;
+        baseMagicNumber = magicNumber = 6;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
         hit(player, target, damage);
         AbstractMonster enemy = target;
+        final int loss = magicNumber;
         addToBot(new AbstractGameAction() {
             @Override public void update() {
                 isDone = true;
                 if (enemy == null || enemy.isDeadOrEscaped() || enemy.halfDead) return;
                 if (!enemy.hasPower(ArtifactPower.POWER_ID))
-                    addToTop(new ApplyPowerAction(enemy, player, new GainStrengthPower(enemy, 2), 2));
-                addToTop(new ApplyPowerAction(enemy, player, new StrengthPower(enemy, -2), -2));
+                    addToTop(new ApplyPowerAction(enemy, player, new GainStrengthPower(enemy, loss), loss));
+                addToTop(new ApplyPowerAction(enemy, player, new StrengthPower(enemy, -loss), -loss));
             }
         });
     }

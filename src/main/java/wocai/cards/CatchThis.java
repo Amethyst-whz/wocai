@@ -9,31 +9,30 @@ import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
 import wocai.enums.YeLinEnums;
+import wocai.powers.AimPower;
 
-public class CatchThis extends DuelCard {
+public class CatchThis extends DuelCard implements AimCard {
     public static final String ID = "wocai:CatchThis";
 
     public CatchThis() {
         super(ID, CardType.SKILL, CardRarity.UNCOMMON, CardTarget.SELF, 0, YeLinEnums.SHU_SHA);
+        baseMagicNumber = magicNumber = 6;
         selfRetain = true;
         exhaust = true;
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster target) {
-        boolean attacked = played().stream().anyMatch(c -> c.type == CardType.ATTACK);
-        addToBot(new Retrieve(player, attacked ? CardType.SKILL : CardType.ATTACK, upgraded));
+        addToBot(new Retrieve(player, magicNumber));
     }
 
     private static class Retrieve extends AbstractGameAction {
         private final AbstractPlayer player;
-        private final CardType wanted;
-        private final boolean discount;
+        private final int aim;
         private boolean opened;
 
-        Retrieve(AbstractPlayer player, CardType wanted, boolean discount) {
+        Retrieve(AbstractPlayer player, int aim) {
             this.player = player;
-            this.wanted = wanted;
-            this.discount = discount;
+            this.aim = aim;
         }
 
         @Override public void update() {
@@ -45,12 +44,11 @@ public class CatchThis extends DuelCard {
                     return;
                 }
                 CardGroup choices = new CardGroup(CardGroup.CardGroupType.UNSPECIFIED);
-                for (AbstractCard option : discard.group)
-                    if (option.type == wanted) choices.addToTop(option);
+                for (AbstractCard option : discard.group) choices.addToTop(option);
                 if (choices.size() > 1) {
                     opened = true;
                     String[] prompts = CardCrawlGame.languagePack.getCardStrings(ID).EXTENDED_DESCRIPTION;
-                    AbstractDungeon.gridSelectScreen.open(choices, 1, prompts[wanted == CardType.ATTACK ? 0 : 1], false);
+                    AbstractDungeon.gridSelectScreen.open(choices, 1, prompts[0], false);
                     return;
                 }
                 if (!choices.isEmpty()) card = choices.getTopCard();
@@ -61,7 +59,8 @@ public class CatchThis extends DuelCard {
             if (card != null && discard.contains(card) && player.hand.size() < BaseMod.MAX_HAND_SIZE) {
                 card.unhover();
                 discard.moveToHand(card);
-                if (discount && card.costForTurn > 0) card.setCostForTurn(card.costForTurn - 1);
+                if (card instanceof AimCard && card.costForTurn > 0) card.setCostForTurn(card.costForTurn - 1);
+                AimPower.History.retrieved.get(player).merge(card, aim, Integer::sum);
             }
             isDone = true;
         }
@@ -70,7 +69,6 @@ public class CatchThis extends DuelCard {
     @Override public void upgrade() {
         if (upgraded) return;
         upgradeName();
-        rawDescription = CardCrawlGame.languagePack.getCardStrings(ID).UPGRADE_DESCRIPTION;
-        initializeDescription();
+        upgradeMagicNumber(3);
     }
 }

@@ -9,9 +9,8 @@ import com.megacrit.cardcrawl.powers.GainStrengthPower;
 import com.megacrit.cardcrawl.powers.StrengthPower;
 import wocai.enums.YeLinEnums;
 import wocai.powers.AimPower;
-import wocai.powers.AttackHistory;
 
-public class FlyingStone extends DuelCard {
+public class FlyingStone extends DuelCard implements AimCard {
     public static final String ID = "wocai:FlyingStone";
 
     public FlyingStone() {
@@ -20,7 +19,7 @@ public class FlyingStone extends DuelCard {
     }
 
     @Override public void use(AbstractPlayer player, AbstractMonster enemy) {
-        AimPower.mark(player, enemy, magicNumber + (AttackHistory.count() > 0 ? 4 : 0));
+        AimPower.mark(player, enemy, magicNumber);
         if (enemy.getIntentBaseDmg() < 0) return;
         final int loss = upgraded ? 2 : 1;
         // The mark may have just consumed the last Artifact. Check only after it resolves.

@@ -1,6 +1,7 @@
 package wocai.cards;
 
 import com.megacrit.cardcrawl.actions.AbstractGameAction.AttackEffect;
+import com.megacrit.cardcrawl.actions.common.ApplyPowerAction;
 import com.megacrit.cardcrawl.actions.common.DamageAction;
 import com.megacrit.cardcrawl.actions.common.GainBlockAction;
 import com.megacrit.cardcrawl.cards.AbstractCard;
@@ -9,6 +10,8 @@ import com.megacrit.cardcrawl.characters.AbstractPlayer;
 import com.megacrit.cardcrawl.core.CardCrawlGame;
 import com.megacrit.cardcrawl.dungeons.AbstractDungeon;
 import com.megacrit.cardcrawl.monsters.AbstractMonster;
+import com.megacrit.cardcrawl.powers.VulnerablePower;
+import com.megacrit.cardcrawl.powers.WeakPower;
 import wocai.enums.YeLinEnums;
 
 import java.util.List;
@@ -42,6 +45,17 @@ public abstract class DuelCard extends CharacterCard {
 
     protected void hit(AbstractPlayer player, AbstractMonster enemy, int value) {
         addToBot(new DamageAction(enemy, new DamageInfo(player, value, damageTypeForTurn), AttackEffect.BLUNT_HEAVY));
+    }
+
+    /** Weak resolves first, so one Artifact blocks only Weak. */
+    public static void weakenAndExposeAll(AbstractPlayer player, int weak, int vulnerable) {
+        for (AbstractMonster enemy : AbstractDungeon.getMonsters().monsters) {
+            if (enemy.isDeadOrEscaped() || enemy.halfDead) continue;
+            if (weak > 0) AbstractDungeon.actionManager.addToBottom(
+                    new ApplyPowerAction(enemy, player, new WeakPower(enemy, weak, false), weak));
+            if (vulnerable > 0) AbstractDungeon.actionManager.addToBottom(
+                    new ApplyPowerAction(enemy, player, new VulnerablePower(enemy, vulnerable, false), vulnerable));
+        }
     }
 
     protected void guard(AbstractPlayer player) {

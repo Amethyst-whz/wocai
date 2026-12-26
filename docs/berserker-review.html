@@ -4,7 +4,7 @@
 @media(max-width:770px){.tri,.pair{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tools{position:static}.card,.panel,.tri article{padding:14px}.row{gap:7px}nav{gap:10px}nav a:first-child{width:100%}main,header>div{width:92%}.meta{width:100%;order:5}.col{padding:10px}.top h3{font-size:17px}}
 @media print{header{background:#fff;color:#222}header p{color:#222}.tools,nav,button,.card details:not([open]){display:none}.card{break-inside:avoid}.tri,.pair{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
-<header><div><nav><a href="card-review.html">← 返回卡牌校对台</a><a href="#modes">形态规则</a><a href="#lab">伤害试算</a><a href="#cards">逐牌对照</a><small>普通模式已实装 · 未实机验证</small></nav>
+<header><div><nav><a href="card-review.html">← 返回卡牌校对台</a><a href="#modes">形态规则</a><a href="#lab">伤害试算</a><a href="#cards">逐牌对照</a><small>历史快照 · 现行规则见卡牌图鉴</small></nav>
 <h1>借相之法 · 狂战士改版</h1><p>本页保留改版时的 17 张牌。不管不顾和护住要害已退池，见<a href="card-review.html#rage-new">现行 15 张</a>与<a href="card-review.html#partner-lab">伙伴改版</a>。</p><p>一场战斗只决定一次何时开启。17 张直接关联牌，22 张散手关联牌。左侧保留改版前的牌面，右侧为本地源码效果。括号内为升级数值。</p></div></header>
 <main><h2 id="modes">01　从叠层改为一次选择</h2>
 <p class="minor">旧版每层攻击增伤 20%，无上限。1 层停常规发劲，2 层化劲转格挡并免疫脆弱，3 层免疫虚弱。结束战斗按层扣最大生命，最多 5 点。普通模式已改，其余两种为后续设计。</p>
@@ -25,7 +25,7 @@
 <div class="row"><button data-set="start">开局打击</button><button data-set="old">独行反杀</button><button data-set="amy">孤狼 + 火力全开⁺</button><button data-set="clear">满额浸透劲⁺</button><span id="math" class="minor"></span></div>
 <div class="stats" id="stats"></div><p id="explain"></p><p class="minor">清醒和真形态仅供试算。无易伤、虚弱、敌方格挡和其他修正。勾选受击后，试算自动给普通模式加 1 力量。真形态只计本次攻击，未计多出的 3 点能量或残留的临时增益。除草机固定按 3 能量。浸透劲和借力打力在允许发劲时按满额。</p>
 <p class="note">满血、0 力量，每轮只留 2 费打未升级打击。不开模式累计伤害为 12、24、36。首轮花 1 费开启后为 8、24、40。第二轮刚好追平。只比较出伤，不代表实际胜率。</p></div>
-<h2 id="cards">03　逐牌对照</h2><p class="minor">左侧是改版前的牌面，右侧是本地实装效果。散手栏仅写开普通模式后的表现，清醒与真形态按原散手规则。可逐张写意见，批注只保存在本浏览器，换设备前请导出。</p>
+<h2 id="cards">03　逐牌对照</h2><p class="minor">左侧是改版前的牌面，右侧是当时的实装效果。<a href="card-review.html#order-review">查看最新启动条件和牌面</a>。散手栏仅写开普通模式后的表现，清醒与真形态按原散手规则。可逐张写意见，批注只保存在本浏览器，换设备前请导出。</p>
 <div class="tools"><div class="row" id="filters"></div><div class="row"><input type="search" id="search" placeholder="查牌名、编号或效果" aria-label="查牌名、编号或效果"><button id="noted">只看批注</button><button id="save">导出意见 .md</button></div><div id="status"></div></div>
 <div id="list" class="grid"></div><footer><a href="#modes">回到形态规则 ↑</a>　·　<a href="berserker-trial.html">查看原有倍率对照试算</a></footer></main>
 <script>
@@ -95,7 +95,7 @@ function display(c){
  const pair=el(box,'div',null,'pair'),a=el(pair,'div',null,'col'),b=el(pair,'div',null,'col new');
  el(a,'b','改版前　'+cost+' 费'+(cap?'　发劲上限 '+(cap[0]===cap[1]?cap[0]:cap.join(' → ')):''));
  a.append(desc[0]+(desc[0]!==desc[1]?'\n升级后　'+desc[1]:''));
- el(b,'b',plan?'已实装　'+plan[1]:yin?'普通狂战士下　·　原牌面不变':'不改牌面');
+ el(b,'b',plan?'当时实装　'+plan[1]:yin?'普通狂战士下　·　原牌面不变':'不改牌面');
  b.append(plan?.[2]||yin||note||(type==='攻击'?'攻击直接伤害照常受形态倍率影响。':'无专属联动，保留原效果。'));
  if(plan)el(box,'p',plan[3],'why');
  if(key==='C75')el(box,'p','新牌取材　第391章《当班长的好处》 · 漫画第267话第6、9页借构图','meta');

@@ -38,6 +38,7 @@ public class WocaiMod implements
         EditKeywordsSubscriber,
         AddAudioSubscriber,
         PostInitializeSubscriber,
+        basemod.interfaces.OnCardUseSubscriber,
         basemod.interfaces.EditCardsSubscriber,
         basemod.interfaces.EditCharactersSubscriber,
         basemod.interfaces.EditRelicsSubscriber{
@@ -56,6 +57,10 @@ public class WocaiMod implements
     //This will be called by ModTheSpire because of the @SpireInitializer annotation at the top of the class.
     public static void initialize() {
         new WocaiMod();
+    }
+
+    @Override public void receiveCardUsed(com.megacrit.cardcrawl.cards.AbstractCard card) {
+        wocai.powers.AimPower.onCardUsed(com.megacrit.cardcrawl.dungeons.AbstractDungeon.player, card);
     }
 
     public WocaiMod() {
@@ -336,6 +341,7 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.RunawayMelon());
         YeLinRewards.register(new wocai.cards.AmyCommission());
         YeLinRewards.register(new wocai.cards.PentosStrike());
+        YeLinRewards.register(new wocai.cards.DealWithThem());
         YeLinRewards.register(new wocai.cards.JustATip());
         YeLinRewards.register(new wocai.cards.DontYouDie());
         YeLinRewards.register(new wocai.cards.AllOutFire());
@@ -368,7 +374,6 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.QuickChop());
         YeLinRewards.register(new wocai.cards.Diversion());
         YeLinRewards.register(new wocai.cards.DiaryHero());
-        YeLinRewards.register(new wocai.cards.PincerAttack());
         YeLinRewards.register(new wocai.cards.ChalkTip());
         YeLinRewards.register(new wocai.cards.LeftAndRight());
         YeLinRewards.register(new wocai.cards.SafeExtraction());
@@ -377,7 +382,7 @@ public class WocaiMod implements
         YeLinRewards.register(new wocai.cards.HumanShield());
         YeLinRewards.register(new wocai.cards.Blackout());
         YeLinRewards.register(new wocai.cards.LastStand());
-        YeLinRewards.register(new wocai.cards.RoundTen());
+        YeLinRewards.register(new wocai.cards.FiveTigers());
         YeLinRewards.register(new wocai.cards.RageRelease());
         YeLinRewards.register(new wocai.cards.YieldForce());
         YeLinRewards.register(new wocai.cards.CounterMove());

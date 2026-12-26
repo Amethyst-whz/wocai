@@ -10,13 +10,8 @@ public class ClearBerserker extends BerserkerMode {
 
     public ClearBerserker() { super(ID, TEXT, 0); }
 
-    @Override protected boolean requiresFirst() { return !upgraded; }
     @Override protected BerserkerRules.Mode mode() { return BerserkerRules.Mode.CLEAR; }
 
-    @Override public void upgrade() {
-        if (upgraded) return;
-        upgradeName();
-        rawDescription = TEXT.UPGRADE_DESCRIPTION;
-        initializeDescription();
-    }
+    @Override public boolean canUpgrade() { return false; }
+    @Override public void upgrade() {}
 }

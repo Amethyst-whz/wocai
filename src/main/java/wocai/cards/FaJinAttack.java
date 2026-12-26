@@ -54,12 +54,6 @@ public abstract class FaJinAttack extends ConditionalStrike {
         if (paid > 0) afterRelease(player, paid);
     }
 
-    static boolean lastCardSpentJin() {
-        if (AbstractDungeon.actionManager == null || played().isEmpty()) return false;
-        Object last = played().get(played().size() - 1);
-        return last instanceof FaJinAttack && ((FaJinAttack) last).spentOnLastUse;
-    }
-
     protected void beforeRelease(AbstractPlayer player, int paid) {}
 
     /** Once per card, after queuing all hits. Only this payment counts. */
